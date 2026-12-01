@@ -47,7 +47,7 @@
     "dompurify": "^3.4.17",
     "marked": "^18.1.2",
     "qrcode": "^1.5.4",
-    "simple-git": "^4.0.2",
+    "simple-git": "^4.1.0",
     "swagger-ui-dist": "^5.34.1"
   },
   "devDependencies": {
