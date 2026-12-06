@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "acorn": "^8.19.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "marked": "^18.1.2",
     "qrcode": "^1.5.4",
     "simple-git": "^4.0.2",
