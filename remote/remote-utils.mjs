@@ -295,10 +295,7 @@ Object.assign(
       }
     },
 
-    createSymbolText(symbol, text, eventListener, element) {
-      if (element === undefined) {
-        element = 'div'
-      }
+    createSymbolText(symbol, text, eventListener, element = 'div') {
       const wrapper = document.createElement(element)
       if (eventListener) {
         wrapper.className = 'button'

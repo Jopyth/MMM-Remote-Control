@@ -751,7 +751,7 @@ function registerMenuElementBuilders(remote) {
           this.action(content.action.toUpperCase(), {
             ...content.content,
             payload: {
-              ...content.content !== undefined && (typeof content.content.payload === 'string' ? { string: content.content.payload } : content.content.payload),
+              ...(content.content !== undefined && (typeof content.content.payload === 'string' ? { string: content.content.payload } : content.content.payload)),
               value: slide.value,
             },
             value: slide.value,
@@ -776,7 +776,7 @@ function registerMenuElementBuilders(remote) {
           this.action(content.action.toUpperCase(), {
             ...content.content,
             payload: {
-              ...content.content !== undefined && (typeof content.content.payload === 'string' ? { string: content.content.payload } : content.content.payload),
+              ...(content.content !== undefined && (typeof content.content.payload === 'string' ? { string: content.content.payload } : content.content.payload)),
               value: input.value,
             },
             value: input.value,

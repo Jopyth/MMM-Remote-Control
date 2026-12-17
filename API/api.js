@@ -396,12 +396,9 @@ module.exports = {
     const query = { success: true, data: [] }
 
     for (const module_ of modules) {
-      if (extensionApiRoutes[module_.name] === undefined) {
-        query.data.push(module_)
-      }
-      else {
-        query.data.push({ ...module_, actions: extensionApiRoutes[module_.name].actions, urlPath: extensionApiRoutes[module_.name].path })
-      }
+      query.data.push(extensionApiRoutes[module_.name] === undefined
+        ? module_
+        : { ...module_, actions: extensionApiRoutes[module_.name].actions, urlPath: extensionApiRoutes[module_.name].path })
     }
 
     return query
@@ -605,12 +602,19 @@ module.exports = {
         items: [],
       }
       for (const [a, action] of Object.entries(r.actions)) {
-        const item = { id: `mc-${r.path}-${a}`,
+        const text = 'prettyName' in action
+          ? this.translate(action.prettyName)
+          : this.translate(action.notification)
+              .toLowerCase()
+              .replaceAll(/(^|_)(\w)/g, ($0, $1, $2) => ($1 && ' ') + $2.toUpperCase())
+        const item = {
+          id: `mc-${r.path}-${a}`,
           menu: 'item',
           icon: 'dot-circle-o',
           action: 'NOTIFICATION',
           content: action,
-          text: 'prettyName' in action ? this.translate(action.prettyName) : this.translate(action.notification).toLowerCase().replaceAll(/(^|_)(\w)/g, ($0, $1, $2) => ($1 && ' ') + $2.toUpperCase()) }
+          text,
+        }
         sub.items.push(item)
       }
       this.moduleApiMenu.items.push(sub)

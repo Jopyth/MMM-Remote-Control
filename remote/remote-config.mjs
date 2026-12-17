@@ -905,10 +905,7 @@ Object.assign(
             'span',
           )
           repositoryButton.className = 'button'
-          buttonsContainer.insertBefore(
-            repositoryButton,
-            buttonsContainer.firstChild,
-          )
+          buttonsContainer.prepend(repositoryButton)
         }
 
         const editButton = this.createSymbolText(

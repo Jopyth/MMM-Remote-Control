@@ -4,48 +4,40 @@
  * Safe to call multiple times — modules are cached after first import.
  */
 
-import {Window} from "happy-dom";
+import { Window } from 'happy-dom'
 
-let remoteInstance;
+let remoteInstance
 
-export async function setupRemote () {
-
+export async function setupRemote() {
   if (remoteInstance) {
-
-    return remoteInstance;
-
+    return remoteInstance
   }
 
-  const window = new Window({"url": "http://localhost:8080"});
+  const window = new Window({ url: 'http://localhost:8080' })
 
   globalThis.MMSocket = class {
-
-    constructor (name) {
-
-      this.name = name;
-
+    constructor(name) {
+      this.name = name
     }
 
-    setNotificationCallback () {}
+    setNotificationCallback() {}
 
-    sendNotification () {}
+    sendNotification() {}
+  }
 
-  };
+  globalThis.document = window.document
+  globalThis.window = window
+  globalThis.location = { hash: '' }
+  globalThis.localStorage = { getItem: () => {}, setItem: () => {} }
 
-  globalThis.document = window.document;
-  globalThis.window = window;
-  globalThis.location = {"hash": ""};
-  globalThis.localStorage = {"getItem": () => {}, "setItem": () => {}};
+  const { Remote } = await import('../../remote/remote.mjs')
+  await import('../../remote/remote-utils.mjs')
+  await import('../../remote/remote-socket.mjs')
+  await import('../../remote/remote-modules.mjs')
+  await import('../../remote/remote-config.mjs')
+  await import('../../remote/remote-menu.mjs')
 
-  const {Remote} = await import("../../remote/remote.mjs");
-  await import("../../remote/remote-utils.mjs");
-  await import("../../remote/remote-socket.mjs");
-  await import("../../remote/remote-modules.mjs");
-  await import("../../remote/remote-config.mjs");
-  await import("../../remote/remote-menu.mjs");
+  remoteInstance = Remote
 
-  remoteInstance = Remote;
-
-  return remoteInstance;
-
+  return remoteInstance
 }

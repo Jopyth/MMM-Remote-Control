@@ -18,8 +18,8 @@ const nodeHelperFactory = require('../../node_helper.js')
 function makeHelper() {
   const helper = Object.assign({}, nodeHelperFactory)
   helper.delayedQueryTimers = {}
-  helper.executeQuery = (q) => { helper.__executed = [...helper.__executed || [], q] }
-  helper.sendResponse = (_res, _error, data) => data || {}
+  helper.executeQuery = (q) => { helper.__executed = [...(helper.__executed || []), q] }
+  helper.sendResponse = (_res, _error, data = {}) => data
   return helper
 }
 
