@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [6.2.1](https://github.com/jopyth/MMM-Remote-Control/compare/v6.2.0...v6.2.1) (2026-12-17)
+
+### Fixed
+
+- support ESM MagicMirror defaults ([6a163f6](https://github.com/jopyth/MMM-Remote-Control/commit/6a163f6a4ac0bd23de7c4baa74f50608a23a5b10))
+
+### Chores
+
+- update dependencies ([8c53eb1](https://github.com/jopyth/MMM-Remote-Control/commit/8c53eb123ba92afdce69333315c9b685ff521dd8))
+
+### Code Refactoring
+
+- simplify eslint config and apply rules to code base ([f328791](https://github.com/jopyth/MMM-Remote-Control/commit/f328791a2657a76f935772ef51190bd554e9fc08))
+
 ## [6.2.0](https://github.com/jopyth/MMM-Remote-Control/compare/v6.1.1...v6.2.0) (2026-11-01)
 
 ### Added
