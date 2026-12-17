@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const { describe, test, beforeEach, afterEach } = require('node:test')
 const path = require('node:path')
 const fs = require('node:fs')
+const os = require('node:os')
 
 // Add tests/shims to module resolution
 const ModuleLib = require('node:module')
@@ -50,6 +51,73 @@ describe('configManager.getConfigPath', () => {
     }
     else {
       globalThis.configuration_file = originalConfigFile
+    }
+  })
+})
+
+const createFixture = (defaultsExtension) => {
+  const rootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'mmm-remote-defaults-'))
+  const moduleDirectory = path.join(rootDirectory, 'modules', 'MMM-Remote-Control')
+  fs.mkdirSync(moduleDirectory, { recursive: true })
+  fs.mkdirSync(path.join(rootDirectory, 'config'))
+  fs.mkdirSync(path.join(rootDirectory, 'js'))
+
+  const defaults = '{ language: "de", port: 8080 }'
+  const defaultsSource = defaultsExtension === '.mjs'
+    ? `export default ${defaults}`
+    : `module.exports = ${defaults}`
+  fs.writeFileSync(path.join(rootDirectory, 'js', `defaults${defaultsExtension}`), defaultsSource)
+  fs.writeFileSync(
+    path.join(rootDirectory, 'config', 'config.js'),
+    'module.exports = { port: 18080, modules: [{ module: "MMM-Remote-Control", config: { apiKey: "test" } }] }',
+  )
+  return { moduleDirectory, rootDirectory }
+}
+
+const restoreConfigurationFile = (originalConfigurationFile) => {
+  if (originalConfigurationFile === undefined) delete globalThis.configuration_file
+  else globalThis.configuration_file = originalConfigurationFile
+}
+
+describe('configManager.combineConfig', () => {
+  for (const defaultsExtension of ['.js', '.mjs']) {
+    test(`loads MagicMirror defaults from defaults${defaultsExtension}`, () => {
+      const { moduleDirectory, rootDirectory } = createFixture(defaultsExtension)
+      const originalConfigurationFile = globalThis.configuration_file
+      delete globalThis.configuration_file
+      let loadedLanguage
+
+      try {
+        const result = configManager.combineConfig(moduleDirectory, (language) => {
+          loadedLanguage = language
+        })
+
+        assert.equal(result.configOnHd.port, 18_080)
+        assert.equal(result.configOnHd.language, 'de')
+        assert.deepEqual(result.thisConfig, { apiKey: 'test' })
+        assert.equal(loadedLanguage, 'de')
+      }
+      finally {
+        restoreConfigurationFile(originalConfigurationFile)
+        fs.rmSync(rootDirectory, { recursive: true, force: true })
+      }
+    })
+  }
+
+  test('reloads ESM defaults when removing default values', () => {
+    const { moduleDirectory, rootDirectory } = createFixture('.mjs')
+
+    try {
+      const result = configManager.removeDefaultValues(
+        moduleDirectory,
+        { language: 'de', port: 8080, modules: [] },
+        { moduleData: [] },
+      )
+
+      assert.deepEqual(result, { modules: [] })
+    }
+    finally {
+      fs.rmSync(rootDirectory, { recursive: true, force: true })
     }
   })
 })
