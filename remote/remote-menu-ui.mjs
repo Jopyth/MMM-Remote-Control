@@ -453,6 +453,11 @@ function registerHeaderAndNavigation(remote) {
       return MENU_TITLE_MAP[menuName]
     },
 
+    setDocumentLocale(language = 'en') {
+      document.documentElement.lang = language
+      document.documentElement.dir = /^(ar|fa|he|ur)\b/.test(language) ? 'rtl' : 'ltr'
+    },
+
     updateHeaderTitle(menuName) {
       try {
         const headerTitleElement = document.querySelector('.header .header-title')

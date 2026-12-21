@@ -134,6 +134,7 @@ describe('answerGet contract coverage', () => {
     assert.equal(typeof payload.data, 'object')
     assert.equal(typeof payload.data.en, 'object')
     assert.equal(payload.data.en.HELLO, 'hi')
+    assert.equal(payload.language, 'en')
   })
 
   test('classes returns MMM-Remote-Control classes config', () => {

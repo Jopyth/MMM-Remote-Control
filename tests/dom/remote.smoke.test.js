@@ -107,6 +107,32 @@ describe('remote.js DOM smoke tests', () => {
     })
   })
 
+  test('socketNotificationReceived applies locale from translations response', () => {
+    const originalOnTranslationsLoaded = Remote.onTranslationsLoaded,
+      originalTranslations = Remote.translations
+
+    Remote.onTranslationsLoaded = () => {}
+
+    try {
+      Remote.socketNotificationReceived('REMOTE_ACTION_RESULT', {
+        query: { data: 'translations' },
+        data: { BACK: 'Translated back' },
+        language: 'ar',
+      })
+
+      assert.deepEqual(Remote.translations, { BACK: 'Translated back' })
+      assert.equal(document.documentElement.lang, 'ar')
+      assert.equal(document.documentElement.dir, 'rtl')
+
+      Remote.setDocumentLocale('de')
+      assert.equal(document.documentElement.dir, 'ltr')
+    }
+    finally {
+      Remote.onTranslationsLoaded = originalOnTranslationsLoaded
+      Remote.translations = originalTranslations
+    }
+  })
+
   test('createDynamicMenu replaces old nested menu entries', () => {
     document.body.innerHTML = `
       <div id="back-button"></div>

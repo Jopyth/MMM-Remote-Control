@@ -592,7 +592,11 @@ module.exports = NodeHelper.create({
     return {
       moduleAvailable: (q, r) => this.handleGetModuleAvailable(q, r),
       moduleInstalled: (q, r) => this.handleGetModuleInstalled(q, r),
-      translations: (q, r) => this.sendResponse(r, undefined, { query: q, data: this.translation }),
+      translations: (q, r) => this.sendResponse(r, undefined, {
+        query: q,
+        data: this.translation,
+        language: this.configOnHd?.language || 'en',
+      }),
       mmUpdateAvailable: (q, r) => this.handleGetMmUpdateAvailable(q, r),
       config: (q, r) => this.sendResponse(r, undefined, { query: q, data: configManager.getConfig(this.configOnHd, this.configData) }),
       classes: (q, r) => this.handleGetClasses(q, r),

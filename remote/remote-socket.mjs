@@ -95,6 +95,7 @@ Object.assign(
             case 'translations':
 
               this.translations = payload.data
+              this.setDocumentLocale(payload.language)
               this.onTranslationsLoaded()
               break
 
