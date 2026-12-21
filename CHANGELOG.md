@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [6.3.0](https://github.com/jopyth/MMM-Remote-Control/compare/v6.2.1...v6.3.0) (2026-12-21)
+
+### Added
+
+- **translations:** add Arabic translation ([#441](https://github.com/jopyth/MMM-Remote-Control/issues/441)) ([c3bc1b5](https://github.com/jopyth/MMM-Remote-Control/commit/c3bc1b5e2999d6923a8e293c76ab57164d409d8a))
+
+### Fixed
+
+- **remote:** set document lang and dir from active language ([d92ba53](https://github.com/jopyth/MMM-Remote-Control/commit/d92ba53dd2ee37e7e37adaed3d9a783e4774afce))
+
+### Chores
+
+- update dependencies ([6666df9](https://github.com/jopyth/MMM-Remote-Control/commit/6666df9fcab28fe1edddbd0f55f8bedaa2a705ae))
+
 ## [6.2.1](https://github.com/jopyth/MMM-Remote-Control/compare/v6.2.0...v6.2.1) (2026-12-17)
 
 ### Fixed
