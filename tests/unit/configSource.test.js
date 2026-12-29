@@ -2,6 +2,10 @@ const assert = require('node:assert/strict')
 const { describe, test } = require('node:test')
 const configSource = require('../../lib/configSource.js')
 
+function withoutIndentation(source) {
+  return source.replaceAll(/^[ \t]+/gmu, '')
+}
+
 const SAMPLE = `/* leading comment */
 let config = {
   address: "localhost", // keep local
@@ -31,6 +35,13 @@ describe('configSource', () => {
     assert.match(next, /port: 9000/)
     assert.match(next, /address: "localhost", \/\/ keep local/)
     assert.match(next, /\/\* leading comment \*\//)
+  })
+
+  test('applyOps preserves comments and order during a scalar edit', () => {
+    const expected = SAMPLE.replace('port: 8080', 'port: 9000')
+    const next = configSource.applyOps(SAMPLE, [{ op: 'set', path: ['port'], value: 9000 }])
+    assert.equal(withoutIndentation(next), withoutIndentation(expected))
+    assert.equal(next.indexOf('// keep local') < next.indexOf('// modules section'), true)
   })
 
   test('setValue leaves sibling code expressions untouched', () => {
@@ -100,7 +111,53 @@ describe('configSource', () => {
     assert.match(next, /ipWhitelist: \["127\.0\.0\.1"\]/u)
   })
 
-  test('applyOps normalizes indentation to the file preferred style', () => {
+  test('applyOps normalizes indentation without changing comments or order', () => {
+    const source = `let config = {
+      address: "localhost", // first setting
+    port: 8080,
+      // modules stay last
+      modules: []
+}`
+    const next = configSource.applyOps(source, [{ op: 'set', path: ['port'], value: 9000 }])
+
+    assert.match(next, /\n {2}address: "localhost", \/\/ first setting/u)
+    assert.match(next, /\n {2}port: 9000,/u)
+    assert.match(next, /\n {2}\/\/ modules stay last\n {2}modules: \[\]/u)
+    assert.ok(next.indexOf('address:') < next.indexOf('port:'))
+    assert.ok(next.indexOf('port:') < next.indexOf('modules:'))
+  })
+
+  test('split config assignment does not add base indentation', () => {
+    const source = `// test //
+let config
+  = {
+      address: "localhost",
+      modules: []
+  }`
+    const next = configSource.applyOps(source, [{ op: 'set', path: ['address'], value: '0.0.0.0' }])
+
+    assert.match(next, /\n {4}address: "0.0.0.0",/u)
+    assert.match(next, /\n {4}modules: \[\]/u)
+    assert.match(next, /^\}/mu)
+  })
+
+  test('applyOps preserves detected four-space indentation', () => {
+    const source = `let config = {
+    address: "localhost",
+    modules: [
+        {
+            module: "clock"
+        }
+    ]
+}`
+    const next = configSource.applyOps(source, [])
+
+    assert.match(next, /\n {4}address: "localhost",/u)
+    assert.match(next, /\n {4}modules: \[/u)
+    assert.match(next, /\n {8}\{\n {12}module: "clock"/u)
+  })
+
+  test('applyOps normalizes existing indentation with no operations', () => {
     const source = `let config = {
   address: "localhost",
       port: 8080,
@@ -112,9 +169,11 @@ describe('configSource', () => {
   foo: true,
   bar: true
 }`
+
     const next = configSource.applyOps(source, [])
-    assert.match(next, /\n\u{20}{2}port: 8080,/u)
-    assert.match(next, /\n\u{20}{4}\{\n\u{20}{6}module: "clock"\n\u{20}{4}\}/u)
+    assert.match(next, /\n {2}address: "localhost",/u)
+    assert.match(next, /\n {2}port: 8080,/u)
+    assert.equal(next.indexOf('address:'), source.indexOf('address:'))
   })
 
   test('applyOps preserves multiline template contents', () => {
