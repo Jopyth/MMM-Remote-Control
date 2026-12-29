@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "Contraseña predeterminada activa",
   "AUTH_SECURITY_DETAILS": "Detalles de seguridad",
   "AUTH_SECURITY_OPEN_SETTINGS": "Abrir ajustes",
-  "AUTH_UNSECURE_SHORT": "Acceso remoto sin autenticación"
+  "AUTH_UNSECURE_SHORT": "Acceso remoto sin autenticación",
+  "BACKUPS": "Copias de seguridad"
 }

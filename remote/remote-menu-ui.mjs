@@ -461,6 +461,9 @@ function registerMenuRendering(remote) {
       if (/^module-config-\d+$/u.test(newMenu)) {
         await this.renderModuleConfigEditor(Number(newMenu.slice('module-config-'.length)))
       }
+      if (/^backup-diff-\d+$/u.test(newMenu)) {
+        await this.loadBackupDiff(Number(newMenu.slice('backup-diff-'.length)))
+      }
 
       this.setStatus('none')
 
@@ -514,6 +517,14 @@ function registerHeaderAndNavigation(remote) {
           titleKey = this.getMenuTitleKey(key)
         if (/^module-config-\d+$/u.test(key)) {
           headerTitleElement.textContent = this.currentConfig?.module || this.translate('CONFIGURE_MENU_NAME')
+          return
+        }
+        if (key === 'backup-menu') {
+          headerTitleElement.textContent = 'Configuration backups'
+          return
+        }
+        if (/^backup-diff-\d+$/u.test(key)) {
+          headerTitleElement.textContent = `Diff: ${this.backupDiffName || key.replace('backup-diff-', 'Backup ')}`
           return
         }
         let titleText = titleKey

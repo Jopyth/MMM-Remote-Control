@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "كلمة المرور الافتراضية مفعلة",
   "AUTH_SECURITY_DETAILS": "تفاصيل الأمان",
   "AUTH_SECURITY_OPEN_SETTINGS": "فتح الإعدادات",
-  "AUTH_UNSECURE_SHORT": "وصول بعيد بلا مصادقة"
+  "AUTH_UNSECURE_SHORT": "وصول بعيد بلا مصادقة",
+  "BACKUPS": "النسخ الاحتياطية"
 }

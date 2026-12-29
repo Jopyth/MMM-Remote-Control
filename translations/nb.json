@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "Standardpassord aktivt",
   "AUTH_SECURITY_DETAILS": "Sikkerhetsdetaljer",
   "AUTH_SECURITY_OPEN_SETTINGS": "Åpne innstillinger",
-  "AUTH_UNSECURE_SHORT": "Ekstern tilgang uten autentisering"
+  "AUTH_UNSECURE_SHORT": "Ekstern tilgang uten autentisering",
+  "BACKUPS": "Sikkerhetskopier"
 }

@@ -457,9 +457,11 @@ describe('schema descriptions', () => {
 describe('backup manager requests', () => {
   test('renaming sends an uppercase PATCH request', async () => {
     const originalFetch = fetch
-    const originalRefresh = Remote.restoreConfigMenu
-    const originalSetStatus = Remote.setStatus
+    const originalRefresh = Remote.loadBackupManager
     let request
+    let didSetStatus = false
+    const originalSetStatus = Remote.setStatus
+    document.body.innerHTML = '<div class="backup-page-content"></div>'
     Object.defineProperty(globalThis, 'fetch', {
       configurable: true,
       value: async (url, options) => {
@@ -467,11 +469,12 @@ describe('backup manager requests', () => {
         return Response.json({ success: true }, { status: 200 })
       },
     })
-    Remote.restoreConfigMenu = async () => {}
-    Remote.setStatus = () => {}
+    Remote.loadBackupManager = async () => {}
+    Remote.setStatus = () => { didSetStatus = true }
 
     try {
       await Remote.updateBackup(7, { name: 'Before update' })
+      assert.equal(didSetStatus, false)
       assert.equal(request.options.method, 'PATCH')
       assert.equal(request.url, './api/backups/7')
       assert.deepEqual(JSON.parse(request.options.body), { name: 'Before update' })
@@ -481,8 +484,9 @@ describe('backup manager requests', () => {
         configurable: true,
         value: originalFetch,
       })
-      Remote.restoreConfigMenu = originalRefresh
+      Remote.loadBackupManager = originalRefresh
       Remote.setStatus = originalSetStatus
+      document.body.replaceChildren()
     }
   })
 
@@ -495,8 +499,9 @@ describe('backup manager requests', () => {
 
   test('renders aligned backup and current lines side by side', async () => {
     const originalFetch = fetch
-    const originalSetStatus = Remote.setStatus
-    let rendered
+    const originalNavigateToMenu = Remote.navigateToMenu
+    document.body.innerHTML = '<div class="backup-diff-page-content"></div>'
+    let route
     Object.defineProperty(globalThis, 'fetch', {
       configurable: true,
       value: async () => Response.json({
@@ -513,12 +518,13 @@ describe('backup manager requests', () => {
         },
       }),
     })
-    Remote.setStatus = (_status, _message, content) => {
-      if (content) rendered = content
-    }
+    Remote.navigateToMenu = (menu) => { route = menu }
 
     try {
       await Remote.showBackupDiff(2, 'Before update')
+      assert.equal(route, 'backup-diff-2')
+      await Remote.loadBackupDiff(2)
+      const rendered = document.querySelector('.backup-diff-page-content')
       const cells = rendered.querySelectorAll('.backup-diff-cell')
       assert.equal(cells.length, 2)
       assert.match(cells[0].textContent, /4old value/u)
@@ -531,7 +537,8 @@ describe('backup manager requests', () => {
         configurable: true,
         value: originalFetch,
       })
-      Remote.setStatus = originalSetStatus
+      Remote.navigateToMenu = originalNavigateToMenu
+      document.body.replaceChildren()
     }
   })
 })

@@ -121,10 +121,118 @@ describe('remote config operation builder', () => {
     }
   })
 
-  test('renders global settings and saves changed fields as root operations', async () => {
+  test('clears save busy state when no acknowledgement arrives', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')
     await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    document.body.innerHTML = '<button id="save-config"></button><div class="settings-save-notice hidden"></div>'
+    Remote.savedData = { config: { modules: [] } }
+    Remote.configModulesOriginal = []
+    Remote.generalConfigOriginal = {}
+    Remote.generalConfigChanged = new Set()
+    Remote.deletedModules = []
+    Remote.sendSocketNotification = () => {}
+    Remote.saving = false
+
+    try {
+      await Remote.saveConfig()
+      assert.equal(document.querySelector('#save-config').classList.contains('saving'), true)
+      Remote.handleConfigSaveTimeout()
+      assert.equal(Remote.saving, false)
+      assert.equal(document.querySelector('#save-config').classList.contains('saving'), false)
+      assert.equal(document.querySelector('.settings-save-notice').classList.contains('hidden'), false)
+    }
+    finally {
+      clearTimeout(Remote.configSaveTimeout)
+      Remote.saving = false
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
+  test('blocks a short remote password before sending config', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-utils.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    document.body.innerHTML = '<button id="save-config"></button><div class="settings-save-notice hidden"></div>'
+    const originalSend = Remote.sendSocketNotification
+    const originalAuthText = Remote.authText
+    let wasSent = false
+    Remote.sendSocketNotification = () => { wasSent = true }
+    Remote.authText = () => 'Please use at least 6 characters.'
+    Remote.savedData = { config: { modules: [{ module: 'MMM-Remote-Control', config: { remotePassword: '123' } }] } }
+    Remote.configModulesOriginal = structuredClone(Remote.savedData.config.modules)
+    Remote.generalConfigOriginal = {}
+    Remote.generalConfigChanged = new Set()
+    Remote.deletedModules = []
+    Remote.saving = false
+
+    try {
+      await Remote.saveConfig()
+      assert.equal(wasSent, false)
+      assert.equal(Remote.saving, false)
+      assert.equal(document.querySelector('#save-config').classList.contains('saving'), false)
+      assert.equal(document.querySelector('.settings-save-notice').classList.contains('hidden'), false)
+    }
+    finally {
+      clearTimeout(Remote.configSaveTimeout)
+      Remote.sendSocketNotification = originalSend
+      Remote.authText = originalAuthText
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
+  test('waits for config data before saving', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    const originalLoadList = Remote.loadList
+    const originalSend = Remote.sendSocketNotification
+    let notification
+    Remote.savedData = {}
+    Remote.loadList = async () => ({ data: { modules: [] } })
+    Remote.setConfigSaveBusy = () => {}
+    Remote.sendSocketNotification = (name, payload) => { notification = { name, payload } }
+    Remote.saving = false
+    Remote.deletedModules = []
+    Remote.generalConfigChanged = new Set()
+
+    try {
+      await Remote.saveConfig()
+      assert.equal(notification.name, 'NEW_CONFIG')
+      assert.equal(Array.isArray(Remote.savedData.config.modules), true)
+    }
+    finally {
+      Remote.loadList = originalLoadList
+      Remote.sendSocketNotification = originalSend
+      Remote.saving = false
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
+  test('renders global settings and saves changed fields as root operations', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-utils.mjs')
+    await import('../../remote/remote-config.mjs')
+    Remote.buttons = { 'restart-mm-button': () => {}, 'refresh-mm-button': () => {} }
+    const originalLoadConfigModules = Remote.loadConfigModules
+    Remote.loadConfigModules = async () => {}
     const window = new Window()
     const previousDocument = Reflect.get(globalThis, 'document')
     Reflect.set(globalThis, 'document', window.document)
@@ -134,6 +242,7 @@ describe('remote config operation builder', () => {
     saveButton.id = 'save-config'
     document.body.append(container, saveButton)
     let notification
+    let didSetStatus = false
     Remote.generalConfigChanged = new Set()
     Remote.generalConfigOriginal = {
       address: 'localhost',
@@ -151,9 +260,10 @@ describe('remote config operation builder', () => {
     Remote.sendSocketNotification = (name, payload) => {
       notification = { name, payload }
     }
-    Remote.setStatus = () => {}
+    Remote.setStatus = () => { didSetStatus = true }
 
     try {
+      document.body.insertAdjacentHTML('afterbegin', '<div class="settings-save-notice hidden"></div>')
       Remote.renderGeneralConfigSettings(Remote.savedData.config)
       const address = document.querySelector('[data-config-key="address"]')
       const warning = document.querySelector('.general-config-warning')
@@ -185,8 +295,11 @@ describe('remote config operation builder', () => {
       useHttps.checked = true
       useHttps.dispatchEvent(new window.Event('input'))
 
-      Remote.saveConfig()
+      await Remote.saveConfig()
       assert.equal(notification.name, 'NEW_CONFIG')
+      Remote.handleSaveConfig({ success: true })
+      assert.equal(didSetStatus, false)
+      assert.equal(document.querySelector('.settings-save-notice').classList.contains('hidden'), false)
       assert.deepEqual(notification.payload.operations, [
         { op: 'set', path: ['address'], value: '0.0.0.0' },
         { op: 'set', path: ['language'], value: 'de' },
@@ -194,6 +307,7 @@ describe('remote config operation builder', () => {
       ])
     }
     finally {
+      Remote.loadConfigModules = originalLoadConfigModules
       if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
       else Reflect.set(globalThis, 'document', previousDocument)
       window.happyDOM.abort()

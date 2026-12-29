@@ -32,16 +32,28 @@
   --letter-spacing: 0.05em;
 }
 
+.backup-page,
+.backup-diff-page {
+  width: min(1200px, 95%);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.backup-page-content,
+.backup-diff-page-content {
+  width: 100%;
+  min-width: 0;
+}
+
 .backup-manager {
-  max-height: 75vh;
-  overflow: auto;
+  width: 100%;
 }
 
 .backup-diff-view {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  height: 100%;
+  height: calc(100dvh - 180px);
 }
 
 .backup-diff-view h2 {
@@ -429,6 +441,57 @@ a {
   text-align: left;
 }
 
+.settings-save-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(900px, 95%);
+  min-height: 44px;
+  margin: 0 auto 8px;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(76, 175, 80, 0.42);
+  border-radius: var(--border-radius);
+  background: rgba(30, 80, 30, 0.82);
+  color: #e8ffe8;
+}
+
+.settings-save-notice.error {
+  border-color: rgba(255, 110, 110, 0.42);
+  background: rgba(116, 30, 30, 0.82);
+  color: #ffd8d8;
+}
+
+.settings-save-notice-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.settings-save-notice-actions .button {
+  min-height: 36px;
+  margin: 0;
+}
+
+:is(#save-config, .config-editor-save-button).saving {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+:is(#save-config, .config-editor-save-button).saving > .fa {
+  animation: save-icon-spin 1s infinite linear;
+}
+
+:is(#save-config, .config-editor-save-button) > .fa {
+  flex: 0 0 auto;
+}
+
+@keyframes save-icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .settings-sticky-controls {
   position: sticky;
   z-index: 10;
@@ -767,7 +830,7 @@ a {
 .security-warning-bar {
   flex: 0 0 auto;
   position: sticky;
-  z-index: 1000;
+  z-index: 50;
   top: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -913,6 +976,7 @@ a {
 
 .overlay {
   position: absolute;
+  z-index: 200;
   width: 100%;
   height: 100%;
   background: var(--bg-color-base);
@@ -922,6 +986,7 @@ a {
 
 .result {
   position: absolute;
+  z-index: 300;
   width: 70%;
   height: 70%;
   left: 15%;
@@ -938,9 +1003,16 @@ a {
 }
 
 #result-contents {
-  padding: 0.5em;
+  padding: 1.25em 0.5em 0.5em;
   min-height: 0;
   overflow-y: auto;
+}
+
+#close-result {
+  position: absolute;
+  z-index: 2;
+  top: 0.35em;
+  right: 0.35em;
 }
 
 .result:has(.backup-diff-view) {
@@ -1369,7 +1441,7 @@ nav.notification-menu {
 
 .popup {
   position: absolute;
-  z-index: 100;
+  z-index: 300;
   left: 50%;
   top: 5%;
   transform: translateX(-50%);

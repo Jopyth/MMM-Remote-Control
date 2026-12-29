@@ -639,6 +639,7 @@
                     "SHOWALL": "Show all",
                     "HIDEALL": "Hide all",
                     "RESTORE": "Restore",
+                    "BACKUPS": "Backups",
                     "ADD_MODULE": "Add module",
                     "SEARCH": "Search …",
                     "INSTALLED": "Installed",

@@ -5,6 +5,7 @@ export const STATIC_MENU_NAMES = new Set([
   'power-menu',
   'edit-menu',
   'settings-menu',
+  'backup-menu',
   'classes-menu',
   'update-menu',
   'alert-menu',
@@ -25,6 +26,9 @@ export const MENU_SIDE_EFFECTS = {
   },
   'settings-menu'() {
     this.loadConfigModules()
+  },
+  'backup-menu'() {
+    this.loadBackupManager()
   },
   'classes-menu'() {
     this.loadClasses()
@@ -98,7 +102,8 @@ export function registerRemoteMenuRouting(remote = Remote) {
     resolveRoute(menuName = 'main-menu') {
       const targetMenu = menuName,
         isModuleConfigMenu = /^module-config-\d+$/u.test(targetMenu),
-        isKnownMenu = isModuleConfigMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
+        isBackupDiffMenu = /^backup-diff-\d+$/u.test(targetMenu),
+        isKnownMenu = isModuleConfigMenu || isBackupDiffMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
       if (isKnownMenu) {
         return {
           targetMenu: targetMenu,

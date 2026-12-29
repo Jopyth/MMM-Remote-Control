@@ -1069,6 +1069,10 @@ Object.assign(
             .map(([key, value]) => [key, structuredClone(value)]),
         )
         this.renderGeneralConfigSettings(configData)
+        if (this.pendingConfigSaveNotice) {
+          this.pendingConfigSaveNotice = false
+          this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
+        }
         if (this.addModule) {
           const name = this.addModule
           // We came here from adding a module
@@ -1174,18 +1178,28 @@ Object.assign(
       container.replaceChildren(heading, warning, fields)
     },
 
-    async restoreConfigMenu() {
+    restoreConfigMenu() {
       if (this.saving) return
       document.querySelector('#restore-config')?.classList.remove('highlight')
-      this.setStatus('loading')
+      this.navigateToMenu('backup-menu')
+    },
+
+    async loadBackupManager() {
+      const target = document.querySelector('.backup-page-content')
+      if (!target) return
+      target.replaceChildren()
+      target.setAttribute('aria-busy', 'true')
       try {
         const response = await fetch('./api/backups')
         const result = await this.parseBackupResponse(response)
-        this.renderBackupManager(result.data)
+        this.renderBackupManager(result.data, target)
       }
       catch (error) {
         console.error(error)
-        this.setStatus('error', error.message)
+        target.textContent = error.message
+      }
+      finally {
+        target.removeAttribute('aria-busy')
       }
     },
 
@@ -1207,11 +1221,10 @@ Object.assign(
       return button
     },
 
-    renderBackupManager(backups) {
+    renderBackupManager(backups, target = document.querySelector('.backup-page-content')) {
+      if (!target) return
       const content = document.createElement('section')
       content.className = 'backup-manager'
-      const heading = document.createElement('h2')
-      heading.textContent = 'Configuration backups'
       const table = document.createElement('table')
       table.className = 'backup-table'
       table.innerHTML = '<thead><tr><th>Created</th><th>Name</th><th>Size</th><th>Actions</th></tr></thead><tbody></tbody>'
@@ -1243,8 +1256,8 @@ Object.assign(
         row.append(created, name, size, actions)
         body.append(row)
       }
-      content.append(heading, table)
-      this.setStatus('success', undefined, content)
+      content.append(table)
+      target.replaceChildren(content)
     },
 
     async parseBackupResponse(response) {
@@ -1263,7 +1276,8 @@ Object.assign(
     },
 
     async updateBackup(id, changes) {
-      this.setStatus('loading')
+      const target = document.querySelector('.backup-page-content')
+      target?.setAttribute('aria-busy', 'true')
       try {
         const response = await fetch(`./api/backups/${id}`, {
           method: ['PAT', 'CH'].join(''),
@@ -1271,11 +1285,14 @@ Object.assign(
           body: JSON.stringify(changes),
         })
         await this.parseBackupResponse(response)
-        await this.restoreConfigMenu()
+        await this.loadBackupManager()
       }
       catch (error) {
         console.error(error)
-        this.setStatus('error', error.message)
+        target && (target.textContent = error.message)
+      }
+      finally {
+        target?.removeAttribute('aria-busy')
       }
     },
 
@@ -1292,14 +1309,20 @@ Object.assign(
     },
 
     async showBackupDiff(id, name) {
-      this.setStatus('loading')
+      this.backupDiffName = name
+      this.navigateToMenu(`backup-diff-${id}`)
+    },
+
+    async loadBackupDiff(id) {
+      const target = document.querySelector('.backup-diff-page-content')
+      if (!target) return
+      target.replaceChildren()
+      target.setAttribute('aria-busy', 'true')
       try {
         const response = await fetch(`./api/backups/${id}/diff`)
         const result = await this.parseBackupResponse(response)
         const content = document.createElement('section')
         content.className = 'backup-diff-view'
-        const heading = document.createElement('h2')
-        heading.textContent = `Diff: ${name}`
         const comparison = document.createElement('div')
         comparison.className = 'backup-diff-comparison'
         const oldHeading = document.createElement('div')
@@ -1315,12 +1338,15 @@ Object.assign(
             this.createBackupDiffCell(row.afterNumber, row.after, 'after', row.type),
           )
         }
-        content.append(heading, comparison)
-        this.setStatus('success', undefined, content)
+        content.append(comparison)
+        target.replaceChildren(content)
       }
       catch (error) {
         console.error(error)
-        this.setStatus('error', error.message)
+        target.textContent = error.message
+      }
+      finally {
+        target.removeAttribute('aria-busy')
       }
     },
 
@@ -1348,14 +1374,78 @@ Object.assign(
       }
     },
 
-    saveConfig() {
+    setConfigSaveBusy(isBusy) {
+      for (const button of document.querySelectorAll('#save-config, .config-editor-save-button')) {
+        button.classList.toggle('saving', isBusy)
+        button.setAttribute('aria-busy', String(isBusy))
+      }
+    },
+
+    renderConfigSaveNotice(message, options = {}) {
+      const target = document.querySelector('.settings-save-notice')
+      if (!target) return
+      target.replaceChildren()
+      target.classList.remove('hidden', 'error')
+      if (options.error) target.classList.add('error')
+      const text = document.createElement('span')
+      text.textContent = message
+      target.append(text)
+      if (!options.actions) return
+      const actions = document.createElement('div')
+      actions.className = 'settings-save-notice-actions'
+      actions.append(
+        this.createSymbolText('fa fa-fw fa-recycle', this.translate('RESTARTMM'), this.buttons['restart-mm-button']),
+        this.createSymbolText('fa fa-fw fa-globe', this.translate('REFRESHMM'), this.buttons['refresh-mm-button']),
+      )
+      target.append(actions)
+    },
+
+    handleConfigSaveTimeout() {
+      if (!this.saving) return
+      this.saving = false
+      this.setConfigSaveBusy(false)
+      this.renderConfigSaveNotice('No response from MagicMirror. Check the connection and try again.', { error: true })
+    },
+
+    async saveConfig() {
       // Prevent saving before current saving is finished
       if (this.saving) {
         return
       }
       this.saving = true
-      this.setStatus('loading')
+      this.setConfigSaveBusy(true)
+      clearTimeout(this.configSaveTimeout)
+      this.configSaveTimeout = setTimeout(() => this.handleConfigSaveTimeout(), 30_000)
+      if (!this.savedData?.config?.modules) {
+        try {
+          const { data } = await this.loadList('save-config-load', 'config')
+          this.savedData.config = data
+          this.configModulesOriginal = structuredClone(data.modules)
+          this.generalConfigOriginal = Object.fromEntries(
+            Object.entries(data)
+              .filter(([key]) => key !== 'modules')
+              .map(([key, value]) => [key, structuredClone(value)]),
+          )
+        }
+        catch (error) {
+          clearTimeout(this.configSaveTimeout)
+          this.saving = false
+          this.setConfigSaveBusy(false)
+          this.renderConfigSaveNotice(error.message, { error: true })
+          return
+        }
+      }
       const configData = this.savedData.config
+      const remoteModule = configData.modules.find(module_ => module_.module === 'MMM-Remote-Control')
+      const remotePassword = remoteModule?.config?.remotePassword
+      if (Object.hasOwn(remoteModule?.config ?? {}, 'remotePassword')
+        && (typeof remotePassword !== 'string' || remotePassword.length < 6)) {
+        clearTimeout(this.configSaveTimeout)
+        this.saving = false
+        this.setConfigSaveBusy(false)
+        this.renderConfigSaveNotice(this.authText('AUTH_PASSWORD_TOO_SHORT'), { error: true })
+        return
+      }
       const originalModules = this.configModulesOriginal || []
       const currentModules = configData.modules
       const deletedModules = new Set(this.deletedModules)
@@ -1382,7 +1472,8 @@ Object.assign(
         const input = globalInputs.find(element => element.dataset.configKey === key)
         if (!input || !input.reportValidity()) {
           this.saving = false
-          this.setStatus('error')
+          this.setConfigSaveBusy(false)
+          this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
           return
         }
         try {
@@ -1390,7 +1481,8 @@ Object.assign(
         }
         catch (error) {
           this.saving = false
-          this.setStatus('error', `${key}: ${error.message}`)
+          this.setConfigSaveBusy(false)
+          this.renderConfigSaveNotice(`${key}: ${error.message}`, { error: true })
           return
         }
       }
@@ -1421,15 +1513,20 @@ Object.assign(
     },
 
     handleSaveConfig(result) {
+      clearTimeout(this.configSaveTimeout)
+      this.setConfigSaveBusy(false)
       if (result.success) {
         document.querySelector('#save-config')?.classList.remove('highlight')
         this.clearSaveButtonDirty('#save-config')
         this.clearSaveButtonDirty('.config-editor-save-button')
-        this.offerReload(this.translate('DONE'))
-        if (/^module-config-\d+$/u.test(this.currentMenu)) this.navigateToMenu('settings-menu')
+        if (/^module-config-\d+$/u.test(this.currentMenu)) {
+          this.pendingConfigSaveNotice = true
+          this.navigateToMenu('settings-menu')
+        }
+        else this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
       }
       else {
-        this.setStatus('error')
+        this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
       }
       this.saving = false
       this.loadConfigModules()

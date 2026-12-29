@@ -44,8 +44,12 @@ const buttons = {
   'back-button'() {
     const activeMenu = Remote.getCurrentHashMenu()
 
-    if (/^module-config-\d+$/u.test(activeMenu)) {
+    if (activeMenu === 'backup-menu' || /^module-config-\d+$/u.test(activeMenu)) {
       Remote.navigateToMenu('settings-menu')
+      return
+    }
+    if (/^backup-diff-\d+$/u.test(activeMenu)) {
+      Remote.navigateToMenu('backup-menu')
       return
     }
     if (activeMenu === 'add-module-menu') {

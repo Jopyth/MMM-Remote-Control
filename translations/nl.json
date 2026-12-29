@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "Standaardwachtwoord actief",
   "AUTH_SECURITY_DETAILS": "Beveiligingsdetails",
   "AUTH_SECURITY_OPEN_SETTINGS": "Instellingen openen",
-  "AUTH_UNSECURE_SHORT": "Externe toegang zonder verificatie"
+  "AUTH_UNSECURE_SHORT": "Externe toegang zonder verificatie",
+  "BACKUPS": "Back-ups"
 }

@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "默认密码已启用",
   "AUTH_SECURITY_DETAILS": "安全详情",
   "AUTH_SECURITY_OPEN_SETTINGS": "打开设置",
-  "AUTH_UNSECURE_SHORT": "未认证的远程访问"
+  "AUTH_UNSECURE_SHORT": "未认证的远程访问",
+  "BACKUPS": "备份"
 }

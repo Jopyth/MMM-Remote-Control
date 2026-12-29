@@ -105,5 +105,6 @@
   "AUTH_DEFAULT_PASSWORD_SHORT": "Palavra-passe padrão ativa",
   "AUTH_SECURITY_DETAILS": "Detalhes de segurança",
   "AUTH_SECURITY_OPEN_SETTINGS": "Abrir definições",
-  "AUTH_UNSECURE_SHORT": "Acesso remoto sem autenticação"
+  "AUTH_UNSECURE_SHORT": "Acesso remoto sem autenticação",
+  "BACKUPS": "Backups"
 }

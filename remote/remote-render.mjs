@@ -87,11 +87,13 @@ Object.assign(Remote, {
    */
   renderMenu(menuName) {
     if (/^module-config-\d+$/u.test(menuName)) return this.renderModuleConfigMenu()
+    if (/^backup-diff-\d+$/u.test(menuName)) return this.renderBackupDiffMenu()
     const renderers = {
       'main-menu': () => this.renderMainMenu(),
       'power-menu': () => this.renderPowerMenu(),
       'edit-menu': () => this.renderEditMenu(),
       'settings-menu': () => this.renderSettingsMenu(),
+      'backup-menu': () => this.renderBackupMenu(),
       'classes-menu': () => this.renderClassesMenu(),
       'update-menu': () => this.renderUpdateMenu(),
       'alert-menu': () => this.renderAlertMenu(),
@@ -155,7 +157,20 @@ Object.assign(Remote, {
 
   renderModuleConfigMenu() {
     return `<section class="menu-content module-config-page">
+      <div class="settings-save-notice hidden" role="status" aria-live="polite"></div>
       <div class="module-config-editor"></div>
+    </section>`
+  },
+
+  renderBackupMenu() {
+    return `<section class="menu-content backup-page">
+      <div class="backup-page-content"></div>
+    </section>`
+  },
+
+  renderBackupDiffMenu() {
+    return `<section class="menu-content backup-diff-page">
+      <div class="backup-diff-page-content"></div>
     </section>`
   },
 
@@ -166,6 +181,7 @@ Object.assign(Remote, {
   renderSettingsMenu() {
     const t = key => this.translate(key)
     return `<section class="menu-content">
+        <div class="settings-save-notice hidden" role="status" aria-live="polite"></div>
         <div class="settings-sticky-controls">
           ${this.renderSettingsMenuContent()}
           <div class="settings-tabs" role="tablist" aria-label="Configuration sections">
@@ -412,9 +428,9 @@ Object.assign(Remote, {
           <span class="fa fa-fw fa-save" aria-hidden="true"></span>
           <span class="text">${t('SAVE')}</span>
         </div>
-        <div id="restore-config" class="button" role="button" tabindex="0" aria-label="${t('RESTORE')}" title="${t('RESTORE')}">
-          <span class="fa fa-fw fa-undo" aria-hidden="true"></span>
-          <span class="text">${t('RESTORE')}</span>
+        <div id="restore-config" class="button" role="button" tabindex="0" aria-label="${t('BACKUPS')}" title="${t('BACKUPS')}">
+          <span class="fa fa-fw fa-archive" aria-hidden="true"></span>
+          <span class="text">${t('BACKUPS')}</span>
         </div>
         <div id="add-module" class="button" role="button" tabindex="0" data-hash="add-module-menu" aria-label="${t('ADD_MODULE')}" title="${t('ADD_MODULE')}">
           <span class="fa fa-fw fa-plus" aria-hidden="true"></span>
