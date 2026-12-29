@@ -100,6 +100,7 @@ export function registerRemoteMenuRouting(remote = Remote) {
     getBackMenu(menuName) {
       if (/^module-config-\d+$/u.test(menuName)) return 'installed-modules-menu'
       if (/^module-details-\d+$/u.test(menuName)) return 'add-module-menu'
+      if (/^changelog-.+$/u.test(menuName)) return 'update-menu'
       if (/^backup-diff-\d+$/u.test(menuName)) return 'backup-menu'
       return BACK_TARGETS[menuName] ?? 'main-menu'
     },
@@ -130,8 +131,9 @@ export function registerRemoteMenuRouting(remote = Remote) {
       const targetMenu = menuName,
         isModuleConfigMenu = /^module-config-\d+$/u.test(targetMenu),
         isModuleDetailsMenu = /^module-details-\d+$/u.test(targetMenu),
+        isChangelogMenu = /^changelog-.+$/u.test(targetMenu),
         isBackupDiffMenu = /^backup-diff-\d+$/u.test(targetMenu),
-        isKnownMenu = isModuleConfigMenu || isModuleDetailsMenu || isBackupDiffMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
+        isKnownMenu = isModuleConfigMenu || isModuleDetailsMenu || isChangelogMenu || isBackupDiffMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
       if (isKnownMenu) {
         return {
           targetMenu: targetMenu,

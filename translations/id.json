@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Modul ini disembunyikan oleh LIST_OF_MODULES, tidak dapat ditampilkan.",
   "FORCE_SHOW": "Lakukan saja.",
   "UPDATE_MENU_NAME": "Pembaharuan",
+  "UPDATE": "Perbarui",
   "ALERT_MENU_NAME": "Peringatan",
   "SENDALERT": "Kirim",
   "HIDEALERT": "Sembunyikan",

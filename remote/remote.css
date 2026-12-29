@@ -1799,6 +1799,52 @@ nav.notification-menu {
   }
 }
 
+.changelog-page {
+  width: var(--content-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.changelog-toolbar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 6px 0;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.94);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.28);
+}
+
+.changelog-toolbar > .button {
+  min-width: 180px;
+  margin: 0;
+  justify-content: center;
+}
+
+.changelog-content {
+  width: 100%;
+  min-height: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--surface-radius);
+  background: var(--glass-bg);
+}
+
+@media (max-width: 600px) {
+  .changelog-toolbar > .button {
+    width: 100%;
+  }
+
+  .changelog-content {
+    padding: 14px;
+  }
+}
+
 .module-details-page {
   width: var(--content-width);
   min-width: 0;

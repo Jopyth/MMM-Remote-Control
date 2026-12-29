@@ -735,28 +735,33 @@ Object.assign(
     },
 
     showChangelog(moduleName) {
-      this.setStatus('loading')
+      this.navigateToMenu(`changelog-${encodeURIComponent(moduleName)}`)
+    },
+
+    loadChangelogPage(moduleName) {
+      this.changelogModule = moduleName
+      const updateButton = document.querySelector('#changelog-update')
+      updateButton?.addEventListener('click', () => this.updateModule(moduleName), { once: true })
       this.action('GET_CHANGELOG', { module: moduleName })
     },
 
     handleShowChangelog(result) {
+      const loading = document.querySelector('.changelog-loading')
+      const content = document.querySelector('.changelog-content')
+      if (!loading || !content) return
+
+      content.replaceChildren()
       if (result.success && result.changelog) {
-        const wrapper = createSanitizedMarkdownBlock(
-          result.module || 'Changelog',
+        content.append(createSanitizedMarkdownBlock(
+          result.module || this.changelogModule || 'Changelog',
           marked.parse(result.changelog),
-        )
-        this.setStatus(
-          'success',
-          false,
-          wrapper,
-        )
+        ))
       }
       else {
-        this.setStatus(
-          'error',
-          'Changelog not found',
-        )
+        content.textContent = this.translate('ERROR')
       }
+      content.classList.remove('hidden')
+      loading.classList.add('hidden')
     },
 
   },

@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Questo modulo è stato nascosto da LIST_OF_MODULES e non può essere mostrato.",
   "FORCE_SHOW": "Procedi comunque.",
   "UPDATE_MENU_NAME": "Aggiornamenti",
+  "UPDATE": "Aggiorna",
   "ALERT_MENU_NAME": "Avviso",
   "SENDALERT": "Invia",
   "HIDEALERT": "Nascondi",

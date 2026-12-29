@@ -88,6 +88,7 @@ Object.assign(Remote, {
   renderMenu(menuName) {
     if (/^module-config-\d+$/u.test(menuName)) return this.renderModuleConfigMenu()
     if (/^module-details-\d+$/u.test(menuName)) return this.renderModuleDetailsMenu()
+    if (/^changelog-.+$/u.test(menuName)) return this.renderChangelogMenu()
     if (/^backup-diff-\d+$/u.test(menuName)) return this.renderBackupDiffMenu()
     const renderers = {
       'main-menu': () => this.renderMainMenu(),
@@ -212,6 +213,23 @@ Object.assign(Remote, {
     return `<section class="menu-content module-visibility-page">
       ${this.renderEditMenuContent(true)}
       ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+    </section>`
+  },
+
+  renderChangelogMenu() {
+    const t = key => this.translate(key)
+    return `<section class="menu-content changelog-page">
+      <div class="changelog-toolbar">
+        <div id="changelog-update" class="button" role="button" tabindex="0">
+          <span class="fa fa-fw fa-toggle-up" aria-hidden="true"></span>
+          <span class="text">${t('UPDATE') || 'Update'}</span>
+        </div>
+      </div>
+      <div class="changelog-loading route-state">
+        <span class="fa fa-fw fa-spinner fa-pulse" aria-hidden="true"></span>
+        <span class="text">${t('LOADING')}</span>
+      </div>
+      <div class="changelog-content hidden"></div>
     </section>`
   },
 

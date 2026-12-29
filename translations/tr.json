@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Bu modül LIST_OF_MODULES kısmında gizlendiği için gösterilemez.",
   "FORCE_SHOW": "Yine de göster.",
   "UPDATE_MENU_NAME": "Güncellemeler",
+  "UPDATE": "Güncelle",
   "ALERT_MENU_NAME": "Uyarı",
   "SENDALERT": "Gönder",
   "HIDEALERT": "Gizle",

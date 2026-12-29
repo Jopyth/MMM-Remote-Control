@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Deze module is verborgen door LIST_OF_MODULES en kan niet worden weergegeven.",
   "FORCE_SHOW": "Doe het toch.",
   "UPDATE_MENU_NAME": "Updates",
+  "UPDATE": "Bijwerken",
   "ALERT_MENU_NAME": "Waarschuwing",
   "SENDALERT": "Verstuur",
   "HIDEALERT": "Verberg",

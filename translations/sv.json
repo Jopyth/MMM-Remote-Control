@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Denna modul doldes av LIST_OF_MODULES, den kan inte visas.",
   "FORCE_SHOW": "Gör det ändå.",
   "UPDATE_MENU_NAME": "Uppdateringar",
+  "UPDATE": "Uppdatera",
   "ALERT_MENU_NAME": "Larm",
   "SENDALERT": "Skicka",
   "HIDEALERT": "Göm",

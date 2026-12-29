@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "Ce module a été masqué par LIST_OF_MODULES, il ne peut pas être affiché.",
   "FORCE_SHOW": "Fais-le quand même.",
   "UPDATE_MENU_NAME": "Mises à jour",
+  "UPDATE": "Mettre à jour",
   "ALERT_MENU_NAME": "Alerte",
   "SENDALERT": "Envoyer",
   "HIDEALERT": "Cacher",

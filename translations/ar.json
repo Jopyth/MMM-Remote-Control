@@ -61,6 +61,7 @@
   "LOCKSTRING_WARNING": "أُخفيت هذه الوحدة بواسطة LIST_OF_MODULES ولا يمكن إظهارها.",
   "FORCE_SHOW": "افعل ذلك على أي حال.",
   "UPDATE_MENU_NAME": "التحديثات",
+  "UPDATE": "تحديث",
   "ALERT_MENU_NAME": "تنبيه",
   "SENDALERT": "إرسال",
   "NOTIFICATION_MENU_NAME": "إشعار",

@@ -446,6 +446,9 @@ function registerMenuRendering(remote) {
       if (/^module-config-\d+$/u.test(newMenu)) {
         await this.renderModuleConfigEditor(Number(newMenu.slice('module-config-'.length)))
       }
+      if (/^changelog-.+$/u.test(newMenu)) {
+        this.loadChangelogPage(decodeURIComponent(newMenu.slice('changelog-'.length)))
+      }
       if (/^module-details-\d+$/u.test(newMenu)) {
         await this.renderModuleDetails(Number(newMenu.slice('module-details-'.length)))
       }
@@ -484,6 +487,22 @@ function registerHeaderAndNavigation(remote) {
       return menuName === 'main-menu' ? null : MENU_TITLE_MAP[menuName]
     },
 
+    getSpecialHeaderTitle(menuName) {
+      if (/^module-config-\d+$/u.test(menuName)) {
+        const index = Number(menuName.slice('module-config-'.length))
+        const moduleName = this.currentConfig?.module || this.savedData?.config?.modules?.[index]?.module || this.translate('CONFIGURE_MENU_NAME')
+        return `${moduleName} (#${index + 1})`
+      }
+      if (/^module-details-\d+$/u.test(menuName)) {
+        const index = Number(menuName.slice('module-details-'.length))
+        return this.savedData?.moduleAvailable?.[index]?.name || this.translate('ADD_MODULE')
+      }
+      if (/^changelog-.+$/u.test(menuName)) return `${decodeURIComponent(menuName.slice('changelog-'.length))} · Changelog`
+      if (menuName === 'backup-menu') return 'Configuration backups'
+      if (/^backup-diff-\d+$/u.test(menuName)) return `Diff: ${this.backupDiffName || menuName.replace('backup-diff-', 'Backup ')}`
+      return null
+    },
+
     setDocumentLocale(language = 'en') {
       document.documentElement.lang = language
       document.documentElement.dir = /^(ar|fa|he|ur)\b/.test(language) ? 'rtl' : 'ltr'
@@ -502,26 +521,12 @@ function registerHeaderAndNavigation(remote) {
         }
 
         const key = menuName || this.currentMenu || 'main-menu',
-          titleKey = this.getMenuTitleKey(key)
-        if (/^module-config-\d+$/u.test(key)) {
-          const index = Number(key.slice('module-config-'.length))
-          const moduleName = this.currentConfig?.module || this.savedData?.config?.modules?.[index]?.module || this.translate('CONFIGURE_MENU_NAME')
-          headerTitleElement.textContent = `${moduleName} (#${index + 1})`
+          specialTitle = this.getSpecialHeaderTitle(key)
+        if (specialTitle) {
+          headerTitleElement.textContent = specialTitle
           return
         }
-        if (/^module-details-\d+$/u.test(key)) {
-          const index = Number(key.slice('module-details-'.length))
-          headerTitleElement.textContent = this.savedData?.moduleAvailable?.[index]?.name || this.translate('ADD_MODULE')
-          return
-        }
-        if (key === 'backup-menu') {
-          headerTitleElement.textContent = 'Configuration backups'
-          return
-        }
-        if (/^backup-diff-\d+$/u.test(key)) {
-          headerTitleElement.textContent = `Diff: ${this.backupDiffName || key.replace('backup-diff-', 'Backup ')}`
-          return
-        }
+        const titleKey = this.getMenuTitleKey(key)
         headerTitleElement.classList.toggle('main-menu-title', key === 'main-menu')
         if (key === 'main-menu') {
           headerTitleElement.replaceChildren()
