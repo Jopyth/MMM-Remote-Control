@@ -769,6 +769,46 @@ a {
   min-width: 0;
 }
 
+.system-menu-groups {
+  width: min(1100px, 95%);
+  margin-inline: auto;
+}
+
+.system-menu-group {
+  margin-block: 10px 18px;
+}
+
+.system-menu-group > h2 {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 8px;
+  width: min(920px, 95%);
+  color: var(--text-color-medium);
+  font-size: 0.78em;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.system-menu-group > h2::before,
+.system-menu-group > h2::after {
+  content: "";
+  height: 1px;
+  background: var(--glass-border);
+}
+
+.system-menu-group .button .text {
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.25;
+}
+
+.system-menu-group > .responsive-menu-grid {
+  margin-top: 0;
+}
+
 @media (min-width: 700px) {
   .responsive-menu-grid {
     display: grid;

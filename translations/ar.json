@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "تعديل العرض",
-  "SHUTDOWN_MENU_NAME": "الطاقة",
+  "SHUTDOWN_MENU_NAME": "عناصر التحكم بالنظام",
   "CONFIGURE_MENU_NAME": "تعديل config.js",
   "CLASSES_MENU_NAME": "الفئات",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "تفاصيل الأمان",
   "AUTH_SECURITY_OPEN_SETTINGS": "فتح الإعدادات",
   "AUTH_UNSECURE_SHORT": "وصول بعيد بلا مصادقة",
-  "BACKUPS": "النسخ الاحتياطية"
+  "BACKUPS": "النسخ الاحتياطية",
+  "SYSTEM_CONTROL_GROUP": "النظام",
+  "DISPLAY_CONTROL_GROUP": "العرض",
+  "TOOLS_CONTROL_GROUP": "الأدوات"
 }

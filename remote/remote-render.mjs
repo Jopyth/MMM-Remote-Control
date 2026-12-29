@@ -90,7 +90,7 @@ Object.assign(Remote, {
     if (/^backup-diff-\d+$/u.test(menuName)) return this.renderBackupDiffMenu()
     const renderers = {
       'main-menu': () => this.renderMainMenu(),
-      'power-menu': () => this.renderPowerMenu(),
+      'system-menu': () => this.renderPowerMenu(),
       'edit-menu': () => this.renderEditMenu(),
       'settings-menu': () => this.renderSettingsMenu(),
       'backup-menu': () => this.renderBackupMenu(),
@@ -112,7 +112,7 @@ Object.assign(Remote, {
   renderMainMenu() {
     const t = key => this.translate(key)
     return `<nav class="menu-nav responsive-menu-grid main-menu-grid">
-        ${navButton('power-button', 'fa-power-off', t('SHUTDOWN_MENU_NAME'), true, 'power-menu')}
+        ${navButton('system-button', 'fa-power-off', t('SHUTDOWN_MENU_NAME'), true, 'system-menu')}
         ${stackButton('edit-button', 'fa-pencil', t('EDIT_MENU_NAME'), true, 'edit-menu')}
         ${navButton('settings-button', 'fa-wrench', t('CONFIGURE_MENU_NAME'), true, 'settings-menu')}
         ${navButton('classes-button', 'fa-object-group', t('CLASSES_MENU_NAME'), true, 'classes-menu')}
@@ -130,17 +130,32 @@ Object.assign(Remote, {
    */
   renderPowerMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav responsive-menu-grid menu-tile-grid">
-        ${navButton('shut-down-button', 'fa-power-off', t('SHUTDOWN'))}
-        ${navButton('restart-button', 'fa-refresh', t('REBOOT'))}
-        ${navButton('restart-mm-button', 'fa-recycle', t('RESTARTMM'))}
-        ${navButton('refresh-mm-button', 'fa-globe', t('REFRESHMM'))}
-        ${stackButton('monitor-on-button', 'fa-check', t('MONITORON'))}
-        ${stackButton('monitor-off-button', 'fa-close', t('MONITOROFF'))}
-        ${navButton('fullscreen-button', 'fa-arrows-alt', t('FULLSCREEN'))}
-        ${navButton('minimize-button', 'fa-window-minimize', t('MINIMIZE'))}
-        ${navButton('devtools-button', 'fa-terminal', t('DEVTOOLS'))}
-      </nav>`
+    return `<section class="system-menu-groups">
+        <section class="system-menu-group">
+          <h2>${t('SYSTEM_CONTROL_GROUP')}</h2>
+          <nav class="menu-nav responsive-menu-grid menu-tile-grid">
+            ${navButton('shut-down-button', 'fa-power-off', t('SHUTDOWN'))}
+            ${navButton('restart-button', 'fa-refresh', t('REBOOT'))}
+            ${navButton('restart-mm-button', 'fa-recycle', t('RESTARTMM'))}
+            ${navButton('refresh-mm-button', 'fa-globe', t('REFRESHMM'))}
+          </nav>
+        </section>
+        <section class="system-menu-group">
+          <h2>${t('DISPLAY_CONTROL_GROUP')}</h2>
+          <nav class="menu-nav responsive-menu-grid menu-tile-grid">
+            ${stackButton('monitor-on-button', 'fa-check', t('MONITORON'))}
+            ${stackButton('monitor-off-button', 'fa-close', t('MONITOROFF'))}
+            ${navButton('fullscreen-button', 'fa-arrows-alt', t('FULLSCREEN'))}
+            ${navButton('minimize-button', 'fa-window-minimize', t('MINIMIZE'))}
+          </nav>
+        </section>
+        <section class="system-menu-group">
+          <h2>${t('TOOLS_CONTROL_GROUP')}</h2>
+          <nav class="menu-nav responsive-menu-grid menu-tile-grid">
+            ${navButton('devtools-button', 'fa-terminal', t('DEVTOOLS'))}
+          </nav>
+        </section>
+      </section>`
   },
 
   /**

@@ -72,6 +72,15 @@ describe('remote config operation builder', () => {
     }
   })
 
+  test('normalizes system menu route', async () => {
+    const { Remote } = await import('../../remote/remote.mjs')
+    const { registerRemoteMenuRouting } = await import('../../remote/remote-menu-routing.mjs')
+    registerRemoteMenuRouting(Remote)
+
+    assert.equal(Remote.normalizeMenuName('system-menu'), 'system-menu')
+    assert.equal(Remote.normalizeMenuName('#system-menu'), 'system-menu')
+  })
+
   test('resolves module config page routes', async () => {
     const { Remote } = await import('../../remote/remote.mjs')
     const { registerRemoteMenuRouting } = await import('../../remote/remote-menu-routing.mjs')

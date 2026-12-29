@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Editar Vista",
-  "SHUTDOWN_MENU_NAME": "Encendre/Apagar",
+  "SHUTDOWN_MENU_NAME": "Controls del sistema",
   "CONFIGURE_MENU_NAME": "Editar config.js",
   "CLASSES_MENU_NAME": "Classes",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Detalls de seguretat",
   "AUTH_SECURITY_OPEN_SETTINGS": "Obre la configuració",
   "AUTH_UNSECURE_SHORT": "Accés remot sense autenticació",
-  "BACKUPS": "Còpies de seguretat"
+  "BACKUPS": "Còpies de seguretat",
+  "SYSTEM_CONTROL_GROUP": "Sistema",
+  "DISPLAY_CONTROL_GROUP": "Pantalla",
+  "TOOLS_CONTROL_GROUP": "Eines"
 }

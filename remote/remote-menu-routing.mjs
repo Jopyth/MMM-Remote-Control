@@ -2,7 +2,7 @@ import { Remote } from './remote.mjs'
 
 export const STATIC_MENU_NAMES = new Set([
   'main-menu',
-  'power-menu',
+  'system-menu',
   'edit-menu',
   'settings-menu',
   'backup-menu',
@@ -60,9 +60,7 @@ export const MENU_SIDE_EFFECTS = {
 export function registerRemoteMenuRouting(remote = Remote) {
   Object.assign(remote, {
     normalizeMenuName(menuName = 'main-menu') {
-      return menuName.startsWith('#')
-        ? menuName.slice(1)
-        : menuName
+      return menuName.startsWith('#') ? menuName.slice(1) : menuName
     },
 
     buildCurrentRoute(menuName) {

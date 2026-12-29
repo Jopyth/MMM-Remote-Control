@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Aanzicht aanpassen",
-  "SHUTDOWN_MENU_NAME": "Stroom",
+  "SHUTDOWN_MENU_NAME": "Systeembeheer",
   "CONFIGURE_MENU_NAME": "config.js aanpassen",
   "CLASSES_MENU_NAME": "Klassen",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Beveiligingsdetails",
   "AUTH_SECURITY_OPEN_SETTINGS": "Instellingen openen",
   "AUTH_UNSECURE_SHORT": "Externe toegang zonder verificatie",
-  "BACKUPS": "Back-ups"
+  "BACKUPS": "Back-ups",
+  "SYSTEM_CONTROL_GROUP": "Systeem",
+  "DISPLAY_CONTROL_GROUP": "Scherm",
+  "TOOLS_CONTROL_GROUP": "Hulpmiddelen"
 }

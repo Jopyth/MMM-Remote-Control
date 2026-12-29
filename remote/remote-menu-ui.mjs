@@ -9,7 +9,7 @@ import { Remote } from './remote.mjs'
 
 const MENU_TITLE_MAP = {
   'main-menu': 'TITLE',
-  'power-menu': 'SHUTDOWN_MENU_NAME',
+  'system-menu': 'SHUTDOWN_MENU_NAME',
   'edit-menu': 'EDIT_MENU_NAME',
   'settings-menu': 'CONFIGURE_MENU_NAME',
   'add-module-menu': 'ADD_MODULE',
@@ -21,7 +21,7 @@ const MENU_TITLE_MAP = {
 }
 
 const ICON_CLASS_MAP = {
-  'power-menu': 'icon-power',
+  'system-menu': 'icon-power',
   'edit-menu': 'icon-edit',
   'settings-menu': 'icon-settings',
   'classes-menu': 'icon-classes',

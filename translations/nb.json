@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Rediger visning",
-  "SHUTDOWN_MENU_NAME": "Strøm",
+  "SHUTDOWN_MENU_NAME": "Systemkontroll",
   "CONFIGURE_MENU_NAME": "Rediger config.js",
   "CLASSES_MENU_NAME": "Klasser",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Sikkerhetsdetaljer",
   "AUTH_SECURITY_OPEN_SETTINGS": "Åpne innstillinger",
   "AUTH_UNSECURE_SHORT": "Ekstern tilgang uten autentisering",
-  "BACKUPS": "Sikkerhetskopier"
+  "BACKUPS": "Sikkerhetskopier",
+  "SYSTEM_CONTROL_GROUP": "System",
+  "DISPLAY_CONTROL_GROUP": "Skjerm",
+  "TOOLS_CONTROL_GROUP": "Verktøy"
 }

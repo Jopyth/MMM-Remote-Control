@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Görünümü Düzenle",
-  "SHUTDOWN_MENU_NAME": "Güç",
+  "SHUTDOWN_MENU_NAME": "Sistem denetimleri",
   "CONFIGURE_MENU_NAME": "config.js dosyasını düzenle",
   "CLASSES_MENU_NAME": "Sınıflar",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Güvenlik ayrıntıları",
   "AUTH_SECURITY_OPEN_SETTINGS": "Ayarları aç",
   "AUTH_UNSECURE_SHORT": "Kimlik doğrulamasız uzaktan erişim",
-  "BACKUPS": "Yedekler"
+  "BACKUPS": "Yedekler",
+  "SYSTEM_CONTROL_GROUP": "Sistem",
+  "DISPLAY_CONTROL_GROUP": "Ekran",
+  "TOOLS_CONTROL_GROUP": "Araçlar"
 }

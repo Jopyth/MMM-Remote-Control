@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "编辑界面",
-  "SHUTDOWN_MENU_NAME": "电源",
+  "SHUTDOWN_MENU_NAME": "系统控制",
   "CONFIGURE_MENU_NAME": "编辑 config.js",
   "CLASSES_MENU_NAME": "类别",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "安全详情",
   "AUTH_SECURITY_OPEN_SETTINGS": "打开设置",
   "AUTH_UNSECURE_SHORT": "未认证的远程访问",
-  "BACKUPS": "备份"
+  "BACKUPS": "备份",
+  "SYSTEM_CONTROL_GROUP": "系统",
+  "DISPLAY_CONTROL_GROUP": "显示器",
+  "TOOLS_CONTROL_GROUP": "工具"
 }

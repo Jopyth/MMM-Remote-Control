@@ -508,12 +508,12 @@ describe('remote.js DOM smoke tests', () => {
 
     try {
       Remote.navigateToMenu(
-        'power-menu',
+        'system-menu',
         { suppressHashChangeHandler: true },
       )
 
       assert.equal(Remote.skipHashChange, true)
-      assert.equal(Remote.getCurrentHashMenu(), 'power-menu')
+      assert.equal(Remote.getCurrentHashMenu(), 'system-menu')
     }
     finally {
       Remote.skipHashChange = originalSkipHashChange
@@ -571,7 +571,7 @@ describe('remote.js DOM smoke tests', () => {
     document.body.innerHTML = `
       <div id="back-button"></div>
       <main class="main-content">
-        <div id="dynamic-button" data-hash="power-menu"><span>Open</span></div>
+        <div id="dynamic-button" data-hash="system-menu"><span>Open</span></div>
       </main>
     `
 

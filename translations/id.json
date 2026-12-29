@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Sunting tampilan",
-  "SHUTDOWN_MENU_NAME": "Power",
+  "SHUTDOWN_MENU_NAME": "Kontrol sistem",
   "CONFIGURE_MENU_NAME": "Sunting config.js",
   "CLASSES_MENU_NAME": "Kelas",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Detail keamanan",
   "AUTH_SECURITY_OPEN_SETTINGS": "Buka pengaturan",
   "AUTH_UNSECURE_SHORT": "Akses jarak jauh tanpa autentikasi",
-  "BACKUPS": "Cadangan"
+  "BACKUPS": "Cadangan",
+  "SYSTEM_CONTROL_GROUP": "Sistem",
+  "DISPLAY_CONTROL_GROUP": "Tampilan",
+  "TOOLS_CONTROL_GROUP": "Alat"
 }

@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Afficher ou cacher les modules",
-  "SHUTDOWN_MENU_NAME": "Alimentation",
+  "SHUTDOWN_MENU_NAME": "Contrôle du système",
   "CONFIGURE_MENU_NAME": "Éditer le fichier config.js",
   "CLASSES_MENU_NAME": "Classes",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Détails de sécurité",
   "AUTH_SECURITY_OPEN_SETTINGS": "Ouvrir les réglages",
   "AUTH_UNSECURE_SHORT": "Accès distant non authentifié",
-  "BACKUPS": "Sauvegardes"
+  "BACKUPS": "Sauvegardes",
+  "SYSTEM_CONTROL_GROUP": "Système",
+  "DISPLAY_CONTROL_GROUP": "Affichage",
+  "TOOLS_CONTROL_GROUP": "Outils"
 }

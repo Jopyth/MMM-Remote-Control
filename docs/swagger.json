@@ -613,7 +613,10 @@
                   "data": {
                     "TITLE": "MagicMirror²",
                     "EDIT_MENU_NAME": "Edit view",
-                    "SHUTDOWN_MENU_NAME": "Power",
+                    "SHUTDOWN_MENU_NAME": "System controls",
+                    "SYSTEM_CONTROL_GROUP": "System",
+                    "DISPLAY_CONTROL_GROUP": "Display",
+                    "TOOLS_CONTROL_GROUP": "Tools",
                     "CONFIGURE_MENU_NAME": "Edit config.js",
                     "CLASSES_MENU_NAME": "Classes",
                     "VIEW_MIRROR": "MagicMirror²",

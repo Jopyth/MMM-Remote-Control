@@ -1,7 +1,7 @@
 {
   "TITLE": "MagicMirror²",
   "EDIT_MENU_NAME": "Editar a aparência",
-  "SHUTDOWN_MENU_NAME": "Ligar/Desligar",
+  "SHUTDOWN_MENU_NAME": "Controlos do sistema",
   "CONFIGURE_MENU_NAME": "Editar o config.js",
   "CLASSES_MENU_NAME": "Classes",
   "VIEW_MIRROR": "MagicMirror²",
@@ -106,5 +106,8 @@
   "AUTH_SECURITY_DETAILS": "Detalhes de segurança",
   "AUTH_SECURITY_OPEN_SETTINGS": "Abrir definições",
   "AUTH_UNSECURE_SHORT": "Acesso remoto sem autenticação",
-  "BACKUPS": "Backups"
+  "BACKUPS": "Backups",
+  "SYSTEM_CONTROL_GROUP": "Sistema",
+  "DISPLAY_CONTROL_GROUP": "Ecrã",
+  "TOOLS_CONTROL_GROUP": "Ferramentas"
 }
