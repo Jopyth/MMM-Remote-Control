@@ -50,19 +50,36 @@ function freshHelper() {
 }
 
 describe('socketNotificationReceived', () => {
-  test('handles CURRENT_STATUS and sets configData', () => {
+  test('handles CURRENT_STATUS without trusting remote config', () => {
     const helper = freshHelper()
     helper.socketNotificationReceived = helperFactory.socketNotificationReceived.bind(helper)
+    helper.thisConfig = {
+      apiKey: 'trusted-key',
+      customCommand: { trusted: 'echo trusted' },
+      secureEndpoints: true,
+    }
 
     const payload = {
-      remoteConfig: { apiKey: 'test' },
-      moduleData: [],
+      remoteConfig: {
+        apiKey: 'attacker-key',
+        customCommand: { attacker: 'touch /tmp/executed' },
+        secureEndpoints: false,
+      },
+      moduleData: [{ name: 'MMM-Example' }],
+      brightness: 80,
     }
 
     helper.socketNotificationReceived('CURRENT_STATUS', payload)
 
-    assert.equal(helper.configData, payload)
-    assert.deepEqual(helper.thisConfig, payload.remoteConfig)
+    assert.deepEqual(helper.configData, {
+      moduleData: payload.moduleData,
+      brightness: payload.brightness,
+    })
+    assert.deepEqual(helper.thisConfig, {
+      apiKey: 'trusted-key',
+      customCommand: { trusted: 'echo trusted' },
+      secureEndpoints: true,
+    })
   })
 
   test('runs waiting callbacks when initialized and CURRENT_STATUS received', () => {
@@ -77,7 +94,7 @@ describe('socketNotificationReceived', () => {
       },
     })
 
-    helper.socketNotificationReceived('CURRENT_STATUS', { remoteConfig: {} })
+    helper.socketNotificationReceived('CURRENT_STATUS', {})
 
     assert.ok(isCallbackRun)
     assert.equal(helper.waiting.length, 0)
@@ -88,7 +105,7 @@ describe('socketNotificationReceived', () => {
     helper.initialized = false
     helper.socketNotificationReceived = helperFactory.socketNotificationReceived.bind(helper)
 
-    helper.socketNotificationReceived('CURRENT_STATUS', { remoteConfig: {} })
+    helper.socketNotificationReceived('CURRENT_STATUS', {})
 
     assert.equal(helper.initialized, true)
   })
@@ -296,7 +313,7 @@ describe('self-healing initialization (regression)', () => {
     assert.equal(helper.__responses.length, 0, 'request must not be answered before state arrives')
 
     // The frontend answers the pull (even though it missed the boot broadcast).
-    helper.socketNotificationReceived('CURRENT_STATUS', { remoteConfig: {}, brightness: 42 })
+    helper.socketNotificationReceived('CURRENT_STATUS', { brightness: 42 })
 
     // The parked request is now served with the freshly pulled value.
     assert.equal(helper.__responses.length, 1)

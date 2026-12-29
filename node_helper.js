@@ -1052,9 +1052,10 @@ module.exports = NodeHelper.create({
    */
   socketNotificationReceived(notification, payload) {
     switch (notification) {
-      case 'CURRENT_STATUS':
-        this.configData = payload
-        this.thisConfig = payload.remoteConfig
+      case 'CURRENT_STATUS': {
+        const runtimeStatus = { ...payload }
+        delete runtimeStatus.remoteConfig
+        this.configData = runtimeStatus
         this.initialized = true
 
         /*
@@ -1065,6 +1066,7 @@ module.exports = NodeHelper.create({
         this.waiting = []
 
         break
+      }
       case 'REQUEST_DEFAULT_SETTINGS':
       // module started, answer with current ip addresses
         this.sendSocketNotification('IP_ADDRESSES', this.getIpAddresses())

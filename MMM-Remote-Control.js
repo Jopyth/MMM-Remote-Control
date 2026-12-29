@@ -383,7 +383,6 @@ Module.register('MMM-Remote-Control', {
       backgroundColor: this.backgroundColor,
       fontColor: this.fontColor,
       settingsVersion: this.settingsVersion,
-      remoteConfig: this.config,
     }
     this.sendSocketNotification('CURRENT_STATUS', configData)
   },
