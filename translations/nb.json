@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Forkaste endringer",
   "CANCEL": "Avbryt",
+  "CLOSE": "Lukk",
   "NO_MODULES_LOADED": "Ingen modul lastet.",
   "SAVE": "Lagre",
   "CONFIRM_SHUTDOWN": "Systemet slås av.",

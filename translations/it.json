@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Annulla modifiche",
   "CANCEL": "Annulla",
+  "CLOSE": "Chiudi",
   "NO_MODULES_LOADED": "Nessun modulo caricato.",
   "SAVE": "Salva",
   "CONFIRM_SHUTDOWN": "Il sistema verrà arrestato.",

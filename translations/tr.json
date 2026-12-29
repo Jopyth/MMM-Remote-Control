@@ -47,6 +47,7 @@
   "OK": "Tama",
   "DISCARD": "Değişikliklerden Vazgeç",
   "CANCEL": "İptal",
+  "CLOSE": "Kapat",
   "NO_MODULES_LOADED": "Modül yüklenmedi.",
   "SAVE": "Kaydet",
   "CONFIRM_SHUTDOWN": "Sistem kapatılacak.",

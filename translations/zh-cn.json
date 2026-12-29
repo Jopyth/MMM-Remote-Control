@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "放弃更改",
   "CANCEL": "取消",
+  "CLOSE": "关闭",
   "NO_MODULES_LOADED": "无模块.",
   "SAVE": "保存",
   "CONFIRM_SHUTDOWN": "即将关机.",

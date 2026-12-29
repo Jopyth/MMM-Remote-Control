@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Spara inte ändringar",
   "CANCEL": "Avbryt",
+  "CLOSE": "Stäng",
   "NO_MODULES_LOADED": "Ingen modul laddad.",
   "SAVE": "Spara",
   "CONFIRM_SHUTDOWN": "Systemet stängs av.",

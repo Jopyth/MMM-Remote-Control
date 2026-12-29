@@ -157,34 +157,76 @@ Object.assign(
       return document.querySelector('#popup-contents')
     },
 
+    showActionBanner(content) {
+      let banner = document.querySelector('#action-banner')
+      if (!banner) {
+        banner = document.createElement('div')
+        banner.id = 'action-banner'
+        banner.className = 'action-banner hidden'
+        banner.setAttribute('role', 'status')
+        banner.setAttribute('aria-live', 'polite')
+        document.querySelector('.main-content')?.before(banner)
+      }
+
+      const close = document.createElement('button')
+      close.className = 'action-banner-close'
+      close.type = 'button'
+      close.setAttribute('aria-label', this.translate('CLOSE'))
+      close.innerHTML = '<span class="fa fa-fw fa-times" aria-hidden="true"></span>'
+      close.addEventListener('click', () => banner.classList.add('hidden'))
+      banner.replaceChildren(content, close)
+      banner.classList.remove('hidden')
+    },
+
     setStatus(status, message, customContent) {
       if (this.autoHideTimer !== undefined) {
         clearTimeout(this.autoHideTimer)
       }
 
-      // Simple status update
-      if (status === 'success' && !message && !customContent) {
-        const successPopup = document.querySelector('#success-popup')
-        successPopup.classList.remove('hidden')
-        this.autoHideTimer = setTimeout(
-          () => {
-            successPopup.classList.add('hidden')
-          },
-          this.autoHideDelay,
-        )
+      const toast = document.querySelector('#success-popup')
+      if (status === 'none') {
+        toast?.classList.add('hidden')
+        document.querySelector('#result-overlay')?.classList.add('hidden')
+        document.querySelector('#result')?.classList.add('hidden')
+        return
+      }
+
+      if (!customContent && ['success', 'error', 'info'].includes(status)) {
+        const statusText = {
+          success: this.translate('DONE'),
+          error: this.translate('ERROR'),
+          info: this.translate('INFO'),
+        }
+        const statusIcon = {
+          success: 'fa-check-circle',
+          error: 'fa-exclamation-circle',
+          info: 'fa-info-circle',
+        }
+        const delays = {
+          error: this.autoHideDelayError,
+          info: this.autoHideDelayInfo,
+          success: this.autoHideDelay,
+        }
+        const delay = delays[status]
+        const icon = toast?.querySelector('.fa')
+        const text = toast?.querySelector('.text')
+        if (!toast || !icon || !text) return
+        toast.className = `success-popup status-toast ${status}-toast`
+        icon.className = `fa fa-fw ${statusIcon[status]}`
+        text.textContent = typeof message === 'object' && message !== null
+          ? JSON.stringify(message, undefined, 3)
+          : message || statusText[status]
+        if (delay > 0) {
+          this.autoHideTimer = setTimeout(() => toast.classList.add('hidden'), delay)
+        }
         return
       }
 
       const parent = document.querySelector('#result-contents')
       parent.replaceChildren()
 
-      if (status === 'none') {
-        document.querySelector('#result-overlay')?.classList.add('hidden')
-        document.querySelector('#result')?.classList.add('hidden')
-        return
-      }
-
       if (customContent) {
+        toast?.classList.add('hidden')
         parent.append(customContent)
         document.querySelector('#result-overlay')?.classList.remove('hidden')
         document.querySelector('#result')?.classList.remove('hidden')

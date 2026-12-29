@@ -554,11 +554,7 @@ Object.assign(
         reload.querySelector('.text')?.classList.add('text')
         wrapper.append(reload)
       }
-      this.setStatus(
-        'success',
-        false,
-        wrapper,
-      )
+      this.showActionBanner(wrapper)
     },
 
     offerOptions(message, data) {
@@ -580,11 +576,7 @@ Object.assign(
         button.querySelector('.text')?.classList.add('text')
         wrapper.append(button)
       }
-      this.setStatus(
-        'success',
-        false,
-        wrapper,
-      )
+      this.showActionBanner(wrapper)
     },
 
     updateModule(module) {

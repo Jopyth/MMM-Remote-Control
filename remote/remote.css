@@ -371,6 +371,58 @@ a {
   max-height: 100dvh;
 }
 
+.action-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-gap);
+  width: var(--content-width);
+  min-height: var(--touch-target);
+  margin: 6px auto;
+  padding: 8px 10px;
+  box-sizing: border-box;
+  border: 1px solid rgba(74, 158, 255, 0.42);
+  border-radius: var(--surface-radius);
+  background: rgba(28, 64, 108, 0.94);
+  color: var(--text-color-bright);
+  box-shadow: var(--shadow-subtle);
+}
+
+.action-banner > :first-child {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action-banner-close {
+  flex: 0 0 var(--touch-target);
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.action-banner.hidden {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .action-banner {
+    align-items: flex-start;
+  }
+
+  .action-banner > :first-child .button {
+    flex: 1 1 100%;
+    margin: 0;
+    justify-content: center;
+  }
+}
+
 .main-content {
   flex: 1 1 auto;
   display: flex;
@@ -1762,29 +1814,45 @@ nav.notification-menu {
 
 .success-popup {
   position: fixed;
-  bottom: 1.5em;
+  bottom: calc(1em + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%) translateY(0);
   z-index: 1000;
   display: flex;
   align-items: center;
-  gap: 0.5em;
-  padding: 0.6em 1.4em;
-  background: rgba(30, 80, 30, 0.95);
+  width: min(520px, calc(100vw - 32px));
+  min-height: var(--touch-target);
+  gap: 10px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  background: rgba(30, 80, 30, 0.96);
   backdrop-filter: var(--backdrop-blur);
   border: 1px solid #4caf50;
-  border-radius: 2em;
+  border-radius: var(--surface-radius);
   color: #fff;
-  font-size: 1em;
-  box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.5),
-    0 0 12px rgba(76, 175, 80, 0.4);
-  white-space: nowrap;
+  font-size: 0.95em;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
   animation: toast-in 0.2s ease;
 
   &.hidden {
     display: none;
   }
+
+  .text {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+.success-popup.error-toast {
+  border-color: rgba(255, 110, 110, 0.72);
+  background: rgba(116, 30, 30, 0.96);
+}
+
+.success-popup.info-toast {
+  border-color: rgba(74, 158, 255, 0.72);
+  background: rgba(28, 64, 108, 0.96);
 }
 
 @keyframes toast-in {

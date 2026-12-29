@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Cancelar alterações",
   "CANCEL": "Cancelar",
+  "CLOSE": "Fechar",
   "NO_MODULES_LOADED": "Nenhum módulo carregado.",
   "SAVE": "Guardar",
   "CONFIRM_SHUTDOWN": "O sistema irá desligar.",

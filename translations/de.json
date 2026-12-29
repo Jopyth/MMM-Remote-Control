@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Verwerfen",
   "CANCEL": "Abbrechen",
+  "CLOSE": "Schließen",
   "NO_MODULES_LOADED": "Keine Module geladen.",
   "SAVE": "Speichern",
   "CONFIRM_SHUTDOWN": "Das System wird ausgeschaltet.",

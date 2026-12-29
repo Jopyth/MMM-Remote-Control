@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Forkast ændringer",
   "CANCEL": "Annullere",
+  "CLOSE": "Luk",
   "NO_MODULES_LOADED": "Ingen moduler indlæst.",
   "SAVE": "Gem",
   "CONFIRM_SHUTDOWN": "Systemet lukker ned.",

@@ -53,6 +53,12 @@
           <span class="header-title">%%TRANSLATE:TITLE%%</span>
           <div class="header-spacer"></div>
         </header>
+        <div
+          id="action-banner"
+          class="action-banner hidden"
+          role="status"
+          aria-live="polite"
+        ></div>
         <main class="main-content">
           <!-- Navigation and menu content rendered dynamically after translations load -->
         </main>
@@ -83,7 +89,12 @@
             <!-- content is inserted here -->
           </div>
         </div>
-        <div id="success-popup" class="success-popup hidden">
+        <div
+          id="success-popup"
+          class="success-popup status-toast hidden"
+          role="status"
+          aria-live="polite"
+        >
           <span class="fa fa-fw fa-check-circle"></span>
           <span class="text">%%TRANSLATE:DONE%%</span>
         </div>

@@ -47,6 +47,7 @@
   "OK": "Ok",
   "DISCARD": "Discard changes",
   "CANCEL": "Cancel",
+  "CLOSE": "Close",
   "NO_MODULES_LOADED": "No module loaded.",
   "SAVE": "Save",
   "CONFIRM_SHUTDOWN": "The system will shut down.",
