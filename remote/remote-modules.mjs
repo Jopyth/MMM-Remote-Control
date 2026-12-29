@@ -158,8 +158,8 @@ Object.assign(
           toggleOff.className = 'fa fa-fw fa-toggle-off outer-label fa-stack-1x'
           lock.className = 'fa fa-fw fa-lock inner-small-label fa-stack-1x'
           text.className = 'text'
-          text.textContent = 'header' in module
-            ? ` ${module.name ?? ''} (${module.header ?? ''})`
+          text.textContent = module.header
+            ? ` ${module.name ?? ''} (${module.header})`
             : ` ${module.name ?? ''}`
           stack.append(
             toggleOn,
