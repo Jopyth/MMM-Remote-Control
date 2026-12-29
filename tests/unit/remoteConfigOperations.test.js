@@ -47,6 +47,31 @@ describe('remote config operation builder', () => {
     ])
   })
 
+  test('switches between general and module settings tabs', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    document.body.innerHTML = `<button id="settings-general-tab" class="settings-tab active"></button>
+      <button id="settings-modules-tab" class="settings-tab"></button>
+      <div id="settings-general-panel"></div><div id="settings-modules-panel" class="hidden"></div>`
+
+    try {
+      Remote.initializeSettingsTabs()
+      document.querySelector('#settings-modules-tab').click()
+      assert.equal(document.querySelector('#settings-modules-tab').getAttribute('aria-selected'), 'true')
+      assert.equal(document.querySelector('#settings-general-panel').classList.contains('hidden'), true)
+      assert.equal(document.querySelector('#settings-modules-panel').classList.contains('hidden'), false)
+    }
+    finally {
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
   test('renders global settings and saves changed fields as root operations', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')

@@ -944,9 +944,28 @@ Object.assign(
       }
     },
 
+    selectSettingsTab(tabName) {
+      for (const name of ['general', 'modules']) {
+        const isActive = name === tabName
+        document.querySelector(`#settings-${name}-tab`)?.classList.toggle('active', isActive)
+        document.querySelector(`#settings-${name}-tab`)?.setAttribute('aria-selected', String(isActive))
+        document.querySelector(`#settings-${name}-panel`)?.classList.toggle('hidden', !isActive)
+      }
+    },
+
+    initializeSettingsTabs() {
+      const tabs = [...document.querySelectorAll('.settings-tab')]
+      for (const tab of tabs) {
+        if (tab.dataset.bound === 'true') continue
+        tab.dataset.bound = 'true'
+        tab.addEventListener('click', () => this.selectSettingsTab(tab.id.replace('settings-', '').replace('-tab', '')))
+      }
+    },
+
     async loadConfigModules() {
       this.changedModules = []
       this.generalConfigChanged = new Set()
+      this.initializeSettingsTabs()
 
       try {
         const { 'data': configData } = await this.loadList(

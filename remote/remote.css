@@ -164,6 +164,7 @@
 html {
   cursor: auto;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -197,7 +198,8 @@ body {
   margin-inline: auto;
   width: 90%;
   max-width: 85%;
-  min-height: clamp(70px, 20vw, 100px);
+  min-height: 100px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -323,6 +325,7 @@ a {
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
+  scrollbar-gutter: stable;
   padding-block-end: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
 }
 
@@ -400,12 +403,93 @@ a {
   text-align: left;
 }
 
+.settings-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(900px, 95%);
+  margin: var(--spacing-md) auto var(--spacing-lg);
+  border: 1px solid var(--border-color-light);
+}
+
+.settings-tab {
+  min-height: var(--touch-target);
+  border: 0;
+  border-right: 1px solid var(--border-color-light);
+  background: var(--bg-color-alt);
+  color: var(--text-color-medium);
+  cursor: pointer;
+  font: inherit;
+}
+
+.settings-tab:last-child {
+  border-right: 0;
+}
+
+.settings-tab.active {
+  background: var(--text-color-bright);
+  color: var(--bg-color-base);
+}
+
+.settings-tab:hover,
+.settings-tab:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.settings-tab-panel {
+  width: min(900px, 95%);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.settings-tab-panel.hidden {
+  display: none;
+}
+
+.settings-tab-panel > .result-list {
+  margin-top: 0;
+}
+
+#settings-general-panel,
+#general-config-settings,
+.general-config-fields {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .general-config-fields {
   margin-bottom: var(--spacing-lg);
 }
 
 .general-config-field {
+  width: 100%;
+  max-width: 100%;
   grid-template-columns: minmax(150px, 0.3fr) minmax(0, 1fr);
+  box-sizing: border-box;
+}
+
+.general-config-field > .label-name,
+.general-config-field > .global-config-input {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.general-config-field > .global-config-input {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
+.general-config-field > input[type="checkbox"].global-config-input {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  margin-inline-end: auto;
+  opacity: 1;
+  appearance: auto;
+  accent-color: var(--accent-color);
+  cursor: pointer;
 }
 
 .menu-element-container {
@@ -1106,6 +1190,10 @@ nav.notification-menu {
     width: 95vw;
     height: 90vh;
     top: 4%;
+  }
+
+  .general-config-field {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .config-label {

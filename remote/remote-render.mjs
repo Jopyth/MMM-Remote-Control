@@ -160,8 +160,16 @@ Object.assign(Remote, {
     const t = key => this.translate(key)
     return `<section class="menu-content">
         ${this.renderSettingsMenuContent()}
-        <div id="general-config-settings"></div>
-        ${resultList('config-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+        <div class="settings-tabs" role="tablist" aria-label="Configuration sections">
+          <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">General</button>
+          <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">Modules</button>
+        </div>
+        <div id="settings-general-panel" class="settings-tab-panel" role="tabpanel">
+          <div id="general-config-settings"></div>
+        </div>
+        <div id="settings-modules-panel" class="settings-tab-panel hidden" role="tabpanel">
+          ${resultList('config-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+        </div>
       </section>`
   },
 
