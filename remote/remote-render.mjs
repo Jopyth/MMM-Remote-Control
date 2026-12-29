@@ -159,10 +159,12 @@ Object.assign(Remote, {
   renderSettingsMenu() {
     const t = key => this.translate(key)
     return `<section class="menu-content">
-        ${this.renderSettingsMenuContent()}
-        <div class="settings-tabs" role="tablist" aria-label="Configuration sections">
-          <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">General</button>
-          <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">Modules</button>
+        <div class="settings-sticky-controls">
+          ${this.renderSettingsMenuContent()}
+          <div class="settings-tabs" role="tablist" aria-label="Configuration sections">
+            <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">General</button>
+            <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">Modules</button>
+          </div>
         </div>
         <div id="settings-general-panel" class="settings-tab-panel" role="tabpanel">
           <div id="general-config-settings"></div>
@@ -398,16 +400,16 @@ Object.assign(Remote, {
    */
   renderSettingsMenuContent() {
     const t = key => this.translate(key)
-    return `<div class="action-buttons-row">
-        <div id="save-config" class="button">
+    return `<div class="action-buttons-row settings-toolbar">
+        <div id="save-config" class="button" role="button" tabindex="0" aria-label="${t('SAVE')}" title="${t('SAVE')}">
           <span class="fa fa-fw fa-save" aria-hidden="true"></span>
           <span class="text">${t('SAVE')}</span>
         </div>
-        <div id="restore-config" class="button" aria-label="${t('RESTORE')}">
+        <div id="restore-config" class="button" role="button" tabindex="0" aria-label="${t('RESTORE')}" title="${t('RESTORE')}">
           <span class="fa fa-fw fa-undo" aria-hidden="true"></span>
           <span class="text">${t('RESTORE')}</span>
         </div>
-        <div id="add-module" class="button" data-hash="add-module-menu">
+        <div id="add-module" class="button" role="button" tabindex="0" data-hash="add-module-menu" aria-label="${t('ADD_MODULE')}" title="${t('ADD_MODULE')}">
           <span class="fa fa-fw fa-plus" aria-hidden="true"></span>
           <span class="text">${t('ADD_MODULE')}</span>
         </div>

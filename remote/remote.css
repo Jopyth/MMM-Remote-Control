@@ -429,11 +429,22 @@ a {
   text-align: left;
 }
 
+.settings-sticky-controls {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  width: min(900px, 95%);
+  margin-inline: auto;
+  padding-top: 6px;
+  background: rgba(0, 0, 0, 0.94);
+  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.28);
+}
+
 .settings-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   width: min(900px, 95%);
-  margin: var(--spacing-md) auto var(--spacing-lg);
+  margin: var(--spacing-sm) auto 0;
   border: 1px solid var(--border-color-light);
 }
 
@@ -1358,6 +1369,7 @@ nav.notification-menu {
 
 .popup {
   position: absolute;
+  z-index: 100;
   left: 50%;
   top: 5%;
   transform: translateX(-50%);
@@ -1456,7 +1468,7 @@ nav.notification-menu {
 }
 
 .popup-contents {
-  padding: 1rem 1.25rem 1.5rem;
+  padding: 2.5rem 1.25rem 1.5rem;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -1693,6 +1705,26 @@ pre {
 }
 
 /* Action buttons row - horizontal layout */
+.settings-toolbar {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding: 6px;
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--border-radius) * 2);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-subtle);
+}
+
+.settings-toolbar > .button {
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+}
+
 .action-buttons-row {
   display: flex;
   flex-direction: row;
@@ -1719,6 +1751,34 @@ pre {
   .action-buttons-row > div {
     width: 100%;
     max-width: 350px;
+  }
+
+  .settings-toolbar {
+    flex-direction: row;
+    width: min(900px, 95%);
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .settings-toolbar > .button {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 6px;
+    font-size: 0.8em;
+  }
+
+  .settings-toolbar > .button {
+    justify-content: center;
+  }
+
+  .settings-toolbar > .button .text {
+    display: none;
+  }
+
+  .settings-toolbar > .button .fa {
+    margin: 0;
+    font-size: 1.15em;
   }
 
   /* Make module lines more compact on mobile */
