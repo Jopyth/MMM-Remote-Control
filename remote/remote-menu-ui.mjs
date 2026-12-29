@@ -493,7 +493,7 @@ function registerHeaderAndNavigation(remote) {
   Object.assign(remote, {
 
     getMenuTitleKey(menuName) {
-      return MENU_TITLE_MAP[menuName]
+      return menuName === 'main-menu' ? null : MENU_TITLE_MAP[menuName]
     },
 
     setDocumentLocale(language = 'en') {
@@ -529,9 +529,23 @@ function registerHeaderAndNavigation(remote) {
           headerTitleElement.textContent = `Diff: ${this.backupDiffName || key.replace('backup-diff-', 'Backup ')}`
           return
         }
-        let titleText = titleKey
-          ? this.translate(titleKey)
-          : null
+        headerTitleElement.classList.toggle('main-menu-title', key === 'main-menu')
+        if (key === 'main-menu') {
+          headerTitleElement.replaceChildren()
+          const brand = document.createElement('span')
+          brand.className = 'header-brand-name'
+          brand.textContent = 'MagicMirror²'
+          const separator = document.createElement('span')
+          separator.className = 'header-brand-separator'
+          separator.textContent = ' · '
+          const product = document.createElement('span')
+          product.className = 'header-product-name'
+          product.textContent = 'Remote Control'
+          headerTitleElement.append(brand, separator, product)
+          headerTitleElement.classList.remove('icon-settings', 'icon-power', 'icon-edit', 'icon-classes', 'icon-update', 'icon-alert', 'icon-links', 'icon-add')
+          return
+        }
+        let titleText = titleKey ? this.translate(titleKey) : null
 
         // Special case for classes-menu: use button text if available
         if (!titleText && key === 'classes-menu') {

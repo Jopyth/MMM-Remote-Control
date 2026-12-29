@@ -708,6 +708,100 @@ a {
   min-width: min(260px, 100%);
 }
 
+.header:has(.header-title.main-menu-title) {
+  padding-block: 0;
+}
+
+.header-title.main-menu-title {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 28px;
+  line-height: 1.15;
+  white-space: normal;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header-title.main-menu-title .header-brand-name,
+.header-title.main-menu-title .header-product-name {
+  display: block;
+}
+
+.header-title.main-menu-title .header-product-name {
+  color: var(--accent-color);
+  font-size: 0.92em;
+  font-weight: 400;
+}
+
+.header-title.main-menu-title .header-brand-separator {
+  display: none;
+}
+
+.responsive-menu-grid > .button > .fa,
+.responsive-menu-grid > .button > .stack {
+  color: var(--accent-color);
+}
+
+.links-tile-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+}
+
+.links-tile-grid > .button {
+  width: min(calc(100% - 12px), 400px);
+  min-width: 0;
+  box-sizing: border-box;
+  margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+  .responsive-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: min(920px, 95%);
+    padding: 12px;
+    margin-inline: auto;
+  }
+
+  .menu-tile-grid:has(> .links-tile-grid) {
+    display: block;
+    padding: 0;
+  }
+
+  .responsive-menu-grid > .button {
+    width: auto;
+    min-width: 0;
+    min-height: 92px;
+    margin: 0;
+    padding: 16px 18px;
+    align-items: center;
+  }
+
+  .responsive-menu-grid > .button > .fa,
+  .responsive-menu-grid > .button > .stack {
+    font-size: 1.25em;
+    color: var(--accent-color);
+  }
+
+  .responsive-menu-grid > .button .text {
+    font-size: 1.05em;
+  }
+}
+
+@media (min-width: 1100px) {
+  .responsive-menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: min(1100px, 92%);
+  }
+}
+
 .text {
   flex: 1 1 auto;
   margin-inline-start: var(--spacing-md);
@@ -892,6 +986,10 @@ a {
 }
 
 @media (max-width: 600px) {
+  .header-title.main-menu-title {
+    font-size: 24px;
+  }
+
   body.remote-auth-screen .header {
     width: calc(100% - 24px);
     min-height: 64px;

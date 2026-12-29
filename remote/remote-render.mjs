@@ -111,7 +111,7 @@ Object.assign(Remote, {
    */
   renderMainMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
+    return `<nav class="menu-nav responsive-menu-grid main-menu-grid">
         ${navButton('power-button', 'fa-power-off', t('SHUTDOWN_MENU_NAME'), true, 'power-menu')}
         ${stackButton('edit-button', 'fa-pencil', t('EDIT_MENU_NAME'), true, 'edit-menu')}
         ${navButton('settings-button', 'fa-wrench', t('CONFIGURE_MENU_NAME'), true, 'settings-menu')}
@@ -130,7 +130,7 @@ Object.assign(Remote, {
    */
   renderPowerMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
+    return `<nav class="menu-nav responsive-menu-grid menu-tile-grid">
         ${navButton('shut-down-button', 'fa-power-off', t('SHUTDOWN'))}
         ${navButton('restart-button', 'fa-refresh', t('REBOOT'))}
         ${navButton('restart-mm-button', 'fa-recycle', t('RESTARTMM'))}
@@ -264,8 +264,8 @@ Object.assign(Remote, {
    * @returns {string} HTML string for the links menu nav
    */
   renderLinksMenu() {
-    return `<nav class="menu-nav">
-        <div id="links-container-nav">
+    return `<nav class="menu-nav menu-tile-grid">
+        <div id="links-container-nav" class="responsive-menu-grid links-tile-grid">
           <!-- Links will be dynamically inserted here -->
         </div>
       </nav>`
