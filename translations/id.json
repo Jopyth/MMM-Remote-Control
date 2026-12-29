@@ -109,5 +109,16 @@
   "BACKUPS": "Cadangan",
   "SYSTEM_CONTROL_GROUP": "Sistem",
   "DISPLAY_CONTROL_GROUP": "Tampilan",
-  "TOOLS_CONTROL_GROUP": "Alat"
+  "TOOLS_CONTROL_GROUP": "Alat",
+  "GENERAL_LABEL": "Umum",
+  "MODULES_LABEL": "Modul",
+  "EDIT_SECTIONS": "Bagian edit",
+  "CONFIGURATION_SECTIONS": "Bagian konfigurasi",
+  "COLOR_TEMPERATURE": "Suhu warna",
+  "RESET_BRIGHTNESS": "Atur ulang kecerahan",
+  "RESET_COLOR_TEMPERATURE": "Atur ulang suhu warna",
+  "RESET_ZOOM": "Atur ulang zoom",
+  "RESET_BACKGROUND_COLOR": "Atur ulang warna latar",
+  "RESET_FONT_COLOR": "Atur ulang warna font",
+  "ONE_VALUE_PER_LINE": "Satu nilai per baris"
 }

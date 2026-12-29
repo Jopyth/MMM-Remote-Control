@@ -109,5 +109,16 @@
   "BACKUPS": "备份",
   "SYSTEM_CONTROL_GROUP": "系统",
   "DISPLAY_CONTROL_GROUP": "显示器",
-  "TOOLS_CONTROL_GROUP": "工具"
+  "TOOLS_CONTROL_GROUP": "工具",
+  "GENERAL_LABEL": "常规",
+  "MODULES_LABEL": "模块",
+  "EDIT_SECTIONS": "编辑分区",
+  "CONFIGURATION_SECTIONS": "配置分区",
+  "COLOR_TEMPERATURE": "色温",
+  "RESET_BRIGHTNESS": "重置亮度",
+  "RESET_COLOR_TEMPERATURE": "重置色温",
+  "RESET_ZOOM": "重置缩放",
+  "RESET_BACKGROUND_COLOR": "重置背景颜色",
+  "RESET_FONT_COLOR": "重置字体颜色",
+  "ONE_VALUE_PER_LINE": "每行一个值"
 }

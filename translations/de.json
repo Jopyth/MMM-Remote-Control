@@ -109,5 +109,16 @@
   "BACKUPS": "Backups",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Anzeige",
-  "TOOLS_CONTROL_GROUP": "Werkzeuge"
+  "TOOLS_CONTROL_GROUP": "Werkzeuge",
+  "GENERAL_LABEL": "Allgemein",
+  "MODULES_LABEL": "Module",
+  "EDIT_SECTIONS": "Bearbeitungsbereiche",
+  "CONFIGURATION_SECTIONS": "Konfigurationsbereiche",
+  "COLOR_TEMPERATURE": "Farbtemperatur",
+  "RESET_BRIGHTNESS": "Helligkeit zurücksetzen",
+  "RESET_COLOR_TEMPERATURE": "Farbtemperatur zurücksetzen",
+  "RESET_ZOOM": "Zoom zurücksetzen",
+  "RESET_BACKGROUND_COLOR": "Hintergrundfarbe zurücksetzen",
+  "RESET_FONT_COLOR": "Schriftfarbe zurücksetzen",
+  "ONE_VALUE_PER_LINE": "Ein Wert pro Zeile"
 }

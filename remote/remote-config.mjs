@@ -1138,7 +1138,7 @@ Object.assign(
         else if (isStringList) {
           input.rows = 4
           input.value = value.join('\n')
-          input.placeholder = 'One value per line'
+          input.placeholder = this.translate('ONE_VALUE_PER_LINE')
         }
         else if (isJsonValue || value === null) {
           input.dataset.configType = 'json'

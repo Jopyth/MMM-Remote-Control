@@ -109,5 +109,16 @@
   "BACKUPS": "Sikkerhedskopier",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Skærm",
-  "TOOLS_CONTROL_GROUP": "Værktøjer"
+  "TOOLS_CONTROL_GROUP": "Værktøjer",
+  "GENERAL_LABEL": "Generelt",
+  "MODULES_LABEL": "Moduler",
+  "EDIT_SECTIONS": "Redigeringssektioner",
+  "CONFIGURATION_SECTIONS": "Konfigurationssektioner",
+  "COLOR_TEMPERATURE": "Farvetemperatur",
+  "RESET_BRIGHTNESS": "Nulstil lysstyrke",
+  "RESET_COLOR_TEMPERATURE": "Nulstil farvetemperatur",
+  "RESET_ZOOM": "Nulstil zoom",
+  "RESET_BACKGROUND_COLOR": "Nulstil baggrundsfarve",
+  "RESET_FONT_COLOR": "Nulstil skriftfarve",
+  "ONE_VALUE_PER_LINE": "Én værdi pr. linje"
 }

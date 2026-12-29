@@ -109,5 +109,16 @@
   "BACKUPS": "Còpies de seguretat",
   "SYSTEM_CONTROL_GROUP": "Sistema",
   "DISPLAY_CONTROL_GROUP": "Pantalla",
-  "TOOLS_CONTROL_GROUP": "Eines"
+  "TOOLS_CONTROL_GROUP": "Eines",
+  "GENERAL_LABEL": "General",
+  "MODULES_LABEL": "Mòduls",
+  "EDIT_SECTIONS": "Seccions d'edició",
+  "CONFIGURATION_SECTIONS": "Seccions de configuració",
+  "COLOR_TEMPERATURE": "Temperatura de color",
+  "RESET_BRIGHTNESS": "Restableix la brillantor",
+  "RESET_COLOR_TEMPERATURE": "Restableix la temperatura de color",
+  "RESET_ZOOM": "Restableix el zoom",
+  "RESET_BACKGROUND_COLOR": "Restableix el color de fons",
+  "RESET_FONT_COLOR": "Restableix el color del text",
+  "ONE_VALUE_PER_LINE": "Un valor per línia"
 }

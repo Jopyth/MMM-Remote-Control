@@ -109,5 +109,16 @@
   "BACKUPS": "Säkerhetskopior",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Skärm",
-  "TOOLS_CONTROL_GROUP": "Verktyg"
+  "TOOLS_CONTROL_GROUP": "Verktyg",
+  "GENERAL_LABEL": "Allmänt",
+  "MODULES_LABEL": "Moduler",
+  "EDIT_SECTIONS": "Redigeringsavsnitt",
+  "CONFIGURATION_SECTIONS": "Konfigurationsavsnitt",
+  "COLOR_TEMPERATURE": "Färgtemperatur",
+  "RESET_BRIGHTNESS": "Återställ ljusstyrka",
+  "RESET_COLOR_TEMPERATURE": "Återställ färgtemperatur",
+  "RESET_ZOOM": "Återställ zoom",
+  "RESET_BACKGROUND_COLOR": "Återställ bakgrundsfärg",
+  "RESET_FONT_COLOR": "Återställ textfärg",
+  "ONE_VALUE_PER_LINE": "Ett värde per rad"
 }

@@ -109,5 +109,16 @@
   "BACKUPS": "النسخ الاحتياطية",
   "SYSTEM_CONTROL_GROUP": "النظام",
   "DISPLAY_CONTROL_GROUP": "العرض",
-  "TOOLS_CONTROL_GROUP": "الأدوات"
+  "TOOLS_CONTROL_GROUP": "الأدوات",
+  "GENERAL_LABEL": "عام",
+  "MODULES_LABEL": "الوحدات",
+  "EDIT_SECTIONS": "أقسام التحرير",
+  "CONFIGURATION_SECTIONS": "أقسام الإعدادات",
+  "COLOR_TEMPERATURE": "درجة حرارة اللون",
+  "RESET_BRIGHTNESS": "إعادة تعيين السطوع",
+  "RESET_COLOR_TEMPERATURE": "إعادة تعيين درجة حرارة اللون",
+  "RESET_ZOOM": "إعادة تعيين التكبير",
+  "RESET_BACKGROUND_COLOR": "إعادة تعيين لون الخلفية",
+  "RESET_FONT_COLOR": "إعادة تعيين لون الخط",
+  "ONE_VALUE_PER_LINE": "قيمة واحدة في كل سطر"
 }

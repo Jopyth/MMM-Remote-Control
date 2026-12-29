@@ -109,5 +109,16 @@
   "BACKUPS": "Back-ups",
   "SYSTEM_CONTROL_GROUP": "Systeem",
   "DISPLAY_CONTROL_GROUP": "Scherm",
-  "TOOLS_CONTROL_GROUP": "Hulpmiddelen"
+  "TOOLS_CONTROL_GROUP": "Hulpmiddelen",
+  "GENERAL_LABEL": "Algemeen",
+  "MODULES_LABEL": "Modules",
+  "EDIT_SECTIONS": "Bewerkingssecties",
+  "CONFIGURATION_SECTIONS": "Configuratiesecties",
+  "COLOR_TEMPERATURE": "Kleurtemperatuur",
+  "RESET_BRIGHTNESS": "Helderheid herstellen",
+  "RESET_COLOR_TEMPERATURE": "Kleurtemperatuur herstellen",
+  "RESET_ZOOM": "Zoom herstellen",
+  "RESET_BACKGROUND_COLOR": "Achtergrondkleur herstellen",
+  "RESET_FONT_COLOR": "Tekstkleur herstellen",
+  "ONE_VALUE_PER_LINE": "Eén waarde per regel"
 }

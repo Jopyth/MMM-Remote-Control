@@ -165,9 +165,9 @@ Object.assign(Remote, {
   renderEditMenu() {
     const t = key => this.translate(key)
     return `<section class="menu-content edit-menu">
-        <div class="edit-menu-tabs" role="tablist" aria-label="Edit sections">
+        <div class="edit-menu-tabs" role="tablist" aria-label="${t('EDIT_SECTIONS')}">
           <button id="edit-display-tab" class="edit-menu-tab active" type="button" role="tab" aria-selected="true" aria-controls="edit-display-panel" tabindex="0">${t('DISPLAY_CONTROL_GROUP')}</button>
-          <button id="edit-modules-tab" class="edit-menu-tab" type="button" role="tab" aria-selected="false" aria-controls="edit-modules-panel" tabindex="-1">Module</button>
+          <button id="edit-modules-tab" class="edit-menu-tab" type="button" role="tab" aria-selected="false" aria-controls="edit-modules-panel" tabindex="-1">${t('MODULES_LABEL')}</button>
         </div>
         <div id="edit-display-panel" class="edit-menu-tab-panel" role="tabpanel" aria-labelledby="edit-display-tab">
           ${this.renderEditMenuContent(false)}
@@ -208,9 +208,9 @@ Object.assign(Remote, {
         <div class="settings-save-notice hidden" role="status" aria-live="polite"></div>
         <div class="settings-sticky-controls">
           ${this.renderSettingsMenuContent()}
-          <div class="settings-tabs" role="tablist" aria-label="Configuration sections">
-            <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">General</button>
-            <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">Modules</button>
+          <div class="settings-tabs" role="tablist" aria-label="${t('CONFIGURATION_SECTIONS')}">
+            <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">${t('GENERAL_LABEL')}</button>
+            <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">${t('MODULES_LABEL')}</button>
           </div>
         </div>
         <div id="settings-general-panel" class="settings-tab-panel" role="tabpanel">
@@ -409,37 +409,37 @@ Object.assign(Remote, {
     return `<div class="menu-element-container">
         <div class="one-line">
           <span class="fa fa-fw fa-sun-o" aria-hidden="true"></span>
-          <div id="brightness-container" class="slider-container" data-label="Brightness">
+          <div id="brightness-container" class="slider-container" data-label="${t('BRIGHTNESS')}">
             <input id="brightness-slider" type="range" min="0" max="100" step="5" value="100" class="slider" aria-label="${t('BRIGHTNESS')}" />
           </div>
-          ${resetButton('brightness', 'Reset brightness')}
+          ${resetButton('brightness', t('RESET_BRIGHTNESS'))}
         </div>
         <div class="one-line">
           <span class="fa fa-fw fa-thermometer-three-quarters" aria-hidden="true"></span>
-          <div id="temp-container" class="slider-container" data-label="Color Temperature">
-            <input id="temp-slider" type="range" min="140" max="500" step="20" value="325" class="slider" aria-label="Color temperature" />
+          <div id="temp-container" class="slider-container" data-label="${t('COLOR_TEMPERATURE')}">
+            <input id="temp-slider" type="range" min="140" max="500" step="20" value="325" class="slider" aria-label="${t('COLOR_TEMPERATURE')}" />
           </div>
-          ${resetButton('temp', 'Reset color temperature')}
+          ${resetButton('temp', t('RESET_COLOR_TEMPERATURE'))}
         </div>
         <div class="one-line">
           <span class="fa fa-fw fa-search-plus" aria-hidden="true"></span>
-          <div id="zoom-container" class="slider-container" data-label="Zoom">
+          <div id="zoom-container" class="slider-container" data-label="${t('ZOOM')}">
             <input id="zoom-slider" type="range" min="0" max="200" step="5" value="100" class="slider" aria-label="${t('ZOOM')}" />
           </div>
-          ${resetButton('zoom', 'Reset zoom')}
+          ${resetButton('zoom', t('RESET_ZOOM'))}
         </div>
         <div class="edit-color-controls">
         <div class="one-line">
           <span class="fa fa-fw fa-adjust" aria-hidden="true"></span>
           <label for="background-color-picker" class="color-label">${t('BACKGROUND_COLOR')}</label>
           <input id="background-color-picker" type="color" value="#000000" class="color-picker" aria-label="${t('BACKGROUND_COLOR')}" />
-          ${resetButton('background-color', 'Reset background color')}
+          ${resetButton('background-color', t('RESET_BACKGROUND_COLOR'))}
         </div>
         <div class="one-line">
           <span class="fa fa-fw fa-font" aria-hidden="true"></span>
           <label for="font-color-picker" class="color-label">${t('FONT_COLOR')}</label>
           <input id="font-color-picker" type="color" value="#ffffff" class="color-picker" aria-label="${t('FONT_COLOR')}" />
-          ${resetButton('font-color', 'Reset font color')}
+          ${resetButton('font-color', t('RESET_FONT_COLOR'))}
         </div>
         </div>
       </div>`

@@ -109,5 +109,16 @@
   "BACKUPS": "Yedekler",
   "SYSTEM_CONTROL_GROUP": "Sistem",
   "DISPLAY_CONTROL_GROUP": "Ekran",
-  "TOOLS_CONTROL_GROUP": "Araçlar"
+  "TOOLS_CONTROL_GROUP": "Araçlar",
+  "GENERAL_LABEL": "Genel",
+  "MODULES_LABEL": "Modüller",
+  "EDIT_SECTIONS": "Düzenleme bölümleri",
+  "CONFIGURATION_SECTIONS": "Yapılandırma bölümleri",
+  "COLOR_TEMPERATURE": "Renk sıcaklığı",
+  "RESET_BRIGHTNESS": "Parlaklığı sıfırla",
+  "RESET_COLOR_TEMPERATURE": "Renk sıcaklığını sıfırla",
+  "RESET_ZOOM": "Yakınlaştırmayı sıfırla",
+  "RESET_BACKGROUND_COLOR": "Arka plan rengini sıfırla",
+  "RESET_FONT_COLOR": "Yazı tipi rengini sıfırla",
+  "ONE_VALUE_PER_LINE": "Her satıra bir değer"
 }
