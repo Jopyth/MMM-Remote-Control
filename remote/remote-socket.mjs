@@ -195,8 +195,8 @@ Object.assign(
       }
     },
 
-    async get(route, parameters, timeout) {
-      const url = `${route}?${parameters}`,
+    async get(route, parameters = '', timeout) {
+      const url = parameters ? `${route}?${parameters}` : route,
         controller = new AbortController(),
         { signal } = controller
 

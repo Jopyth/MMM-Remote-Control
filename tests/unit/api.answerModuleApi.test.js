@@ -24,10 +24,16 @@ function makeContext(overrides = {}) {
 }
 
 describe('Module API', () => {
-  test('DEFAULTS action requests defaultConfig via answerGet', () => {
+  test('module defaults are the only public module action', () => {
+    assert.equal(apiModule.isPublicDefaultsRequest({ method: 'GET', path: '/module/MMM-Test/DEFAULTS' }), true)
+    assert.equal(apiModule.isPublicDefaultsRequest({ method: 'GET', path: '/module/MMM-Test/SHOW' }), false)
+    assert.equal(apiModule.isPublicDefaultsRequest({ method: 'POST', path: '/module/MMM-Test/DEFAULTS' }), false)
+  })
+
+  test('DEFAULTS action works without an active module', () => {
     const captured = {}
     const context = makeContext({
-      mergeData: () => ({ success: true, data: [{ identifier: 'module_1_weather', name: 'weather', urlPath: 'weather', actions: {} }] }),
+      mergeData: () => { throw new Error('DEFAULTS must not resolve active modules') },
       answerGet: (query, res) => {
         captured.query = query
         if (res && res.json) res.json({ ok: true })

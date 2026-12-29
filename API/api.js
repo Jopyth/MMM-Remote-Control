@@ -139,6 +139,10 @@ module.exports = {
     this.updateModuleApiMenu()
   },
 
+  isPublicDefaultsRequest(request) {
+    return request.method === 'GET' && /^\/module\/[^/]+\/defaults$/iu.test(request.path)
+  },
+
   createApiRoutes() {
     this.getApiKey()
 
@@ -161,7 +165,7 @@ module.exports = {
      * or can be passed in the url ?apiKey=YOURAPIKEY
      */
     this.expressRouter.use((request, response, next) => {
-      if (this.apiKey !== undefined) {
+      if (this.apiKey !== undefined && !this.isPublicDefaultsRequest(request)) {
         if (!('authorization' in request.headers) || !(/(apikey|bearer)/gi).test(request.headers.authorization)) {
           // API Key was not provided as a header. Check the URL.
           const { query } = request
@@ -409,6 +413,13 @@ module.exports = {
   },
 
   resolveModuleApi(request, response) {
+    let action = request.params.action?.toUpperCase()
+
+    if (action === 'DEFAULTS') {
+      this.answerGet({ data: 'defaultConfig', module: request.params.moduleName }, response)
+      return
+    }
+
     const dataMerged = this.mergeData().data
 
     if (!request.params.moduleName) {
@@ -446,19 +457,12 @@ module.exports = {
       return
     }
 
-    if (!request.params.action) {
+    if (!action) {
       response.json({ success: true, data: moduleData })
       return
     }
 
-    let action = request.params.action.toUpperCase()
-
-    if (['SHOW', 'HIDE', 'FORCE', 'TOGGLE', 'DEFAULTS'].includes(action)) { // /api/modules part of the code
-      if (action === 'DEFAULTS') {
-        this.answerGet({ data: 'defaultConfig', module: request.params.moduleName }, response)
-        return
-      }
-
+    if (['SHOW', 'HIDE', 'FORCE', 'TOGGLE'].includes(action)) { // /api/modules part of the code
       if (request.params.moduleName === 'all') {
         const query = { module: 'all' }
         if (action === 'FORCE') {

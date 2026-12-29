@@ -29,10 +29,6 @@
     {
       "name": "API",
       "description": "Addition since v2.0.0 - Every command available"
-    },
-    {
-      "name": "Legacy",
-      "description": "Legacy API, should NOT be used - will be deprecated soon"
     }
   ],
   "paths": {
@@ -1007,6 +1003,45 @@
         }
       }
     },
+    "/api/module/{:moduleName}/DEFAULTS": {
+      "get": {
+        "tags": ["Module Control", "API"],
+        "summary": "Get defaults and schema for an installed module",
+        "description": "Works for active and inactive installed modules. When apiKey is configured, this read-only endpoint remains accessible without it.",
+        "parameters": [
+          {
+            "name": ":moduleName",
+            "in": "path",
+            "required": true,
+            "description": "The name of the installed module",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successfully retrieved module defaults",
+            "content": {
+              "application/json": {
+                "example": {
+                  "success": true,
+                  "query": {
+                    "data": "defaultConfig",
+                    "module": "MMM-Example"
+                  },
+                  "data": {},
+                  "schema": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/module/{:moduleName*}/{:action}": {
       "get": {
         "tags": ["Module Control", "API"],
@@ -1266,35 +1301,6 @@
         "responses": {
           "200": {
             "description": "Successfully sent notification",
-            "content": {
-              "application/json": {
-                "example": {
-                  "success": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/get": {
-      "get": {
-        "tags": ["Legacy"],
-        "summary": "Send generic notifications to the API",
-        "parameters": [
-          {
-            "name": ":p",
-            "in": "query",
-            "required": true,
-            "description": "The query parameter",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully executed",
             "content": {
               "application/json": {
                 "example": {

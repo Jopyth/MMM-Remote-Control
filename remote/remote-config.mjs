@@ -798,7 +798,7 @@ Object.assign(
       if (this.moduleConfigMetadata.has(moduleName)) return this.moduleConfigMetadata.get(moduleName)
 
       try {
-        const response = await this.get('get', `data=defaultConfig&module=${encodeURIComponent(moduleName)}`)
+        const response = await this.get(`api/module/${encodeURIComponent(moduleName)}/DEFAULTS`)
         return this.cacheModuleConfigMetadata(moduleName, JSON.parse(response))
       }
       catch {
@@ -961,10 +961,7 @@ Object.assign(
           const name = this.addModule
           // We came here from adding a module
           try {
-            const response = await this.get(
-                'get',
-                `data=defaultConfig&module=${name}`,
-              ),
+            const response = await this.get(`api/module/${encodeURIComponent(name)}/DEFAULTS`),
               newData = this.cacheModuleConfigMetadata(name, JSON.parse(response))
             moduleData.push({ module: name, config: newData.defaults })
             const index = moduleData.length - 1

@@ -126,10 +126,11 @@ Or check it in your own installation using <http://ip-of-your-mirror:8080/api/do
 
 As discussed above, these methods are guessed based on your currently installed modules. To see what actions are available on your particular installation:
 
-| Method | URL                     | Description                                                                                                                 |
-| ------ | ----------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| GET    | /api/module             | Return a list of all external API actions registered.                                                                       |
-| GET    | /api/module/:moduleName | Returns registered API actions for a given module<br>`:moduleName`: Name or Identifier for an installed & activated module. |
+| Method | URL                              | Description                                                                                                                 |
+| ------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| GET    | /api/module                      | Return a list of all external API actions registered.                                                                       |
+| GET    | /api/module/:moduleName          | Returns registered API actions for a given module<br>`:moduleName`: Name or Identifier for an installed & activated module. |
+| GET    | /api/module/:moduleName/DEFAULTS | Return defaults and schema for installed modules. When `apiKey` is configured, only this endpoint remains public.           |
 
 - _NOTE:_ Just because an action appears in this list, does not necessarily mean it is valid and the related module will do what you want. Consult each modules' README for details on what notifications can be used and how.
 

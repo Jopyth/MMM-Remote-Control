@@ -136,12 +136,6 @@ module.exports = NodeHelper.create({
         response.send(transformedData)
       }
     })
-
-    this.expressApp.get('/get', (request, response) => {
-      const { query } = request
-
-      this.answerGet(query, response)
-    })
   },
 
   /**

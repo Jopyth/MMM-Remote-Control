@@ -75,6 +75,30 @@ describe('getTypeAsString', () => {
 })
 
 describe('config schema helpers', () => {
+  test('loads module defaults through the module API', async () => {
+    const previousGet = Remote.get,
+      previousMetadata = Remote.moduleConfigMetadata
+    let requestedRoute
+
+    Remote.moduleConfigMetadata = new Map()
+    Remote.get = async (route) => {
+      requestedRoute = route
+      return JSON.stringify({ data: { enabled: true }, schema: { type: 'object' } })
+    }
+
+    try {
+      const metadata = await Remote.getModuleConfigMetadata('MMM Example')
+
+      assert.equal(requestedRoute, 'api/module/MMM%20Example/DEFAULTS')
+      assert.deepEqual(metadata.defaults, { enabled: true })
+      assert.deepEqual(metadata.schema, { type: 'object' })
+    }
+    finally {
+      Remote.get = previousGet
+      Remote.moduleConfigMetadata = previousMetadata
+    }
+  })
+
   test('suggests missing default and schema properties with their values', () => {
     const previousSchema = Remote.currentConfigSchema,
       previousDefaults = Remote.currentConfigDefaults
