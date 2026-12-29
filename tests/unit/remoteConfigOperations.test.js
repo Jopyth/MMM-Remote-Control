@@ -192,6 +192,40 @@ describe('remote config operation builder', () => {
     }
   })
 
+  test('does not reload module list after editor-page save', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    const originalNavigate = Remote.navigateToMenu
+    const originalLoad = Remote.loadConfigModules
+    let route
+    let didReload = false
+    Remote.currentMenu = 'module-config-8'
+    Remote.navigateToMenu = (menu) => { route = menu }
+    Remote.loadConfigModules = () => { didReload = true }
+    Remote.setConfigSaveBusy = () => {}
+    Remote.clearSaveButtonDirty = () => {}
+
+    try {
+      Remote.handleSaveConfig({ success: true })
+      assert.equal(route, 'settings-menu')
+      assert.equal(didReload, false)
+      assert.equal(Remote.pendingConfigSaveNotice, true)
+    }
+    finally {
+      Remote.navigateToMenu = originalNavigate
+      Remote.loadConfigModules = originalLoad
+      Remote.currentMenu = ''
+      Remote.pendingConfigSaveNotice = false
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
   test('waits for config data before saving', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')

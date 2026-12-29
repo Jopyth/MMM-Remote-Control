@@ -1515,21 +1515,23 @@ Object.assign(
     handleSaveConfig(result) {
       clearTimeout(this.configSaveTimeout)
       this.setConfigSaveBusy(false)
-      if (result.success) {
-        document.querySelector('#save-config')?.classList.remove('highlight')
-        this.clearSaveButtonDirty('#save-config')
-        this.clearSaveButtonDirty('.config-editor-save-button')
-        if (/^module-config-\d+$/u.test(this.currentMenu)) {
-          this.pendingConfigSaveNotice = true
-          this.navigateToMenu('settings-menu')
-        }
-        else this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
-      }
-      else {
-        this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
-      }
       this.saving = false
-      this.loadConfigModules()
+      if (!result.success) {
+        this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
+        return
+      }
+
+      document.querySelector('#save-config')?.classList.remove('highlight')
+      this.clearSaveButtonDirty('#save-config')
+      this.clearSaveButtonDirty('.config-editor-save-button')
+      if (/^module-config-\d+$/u.test(this.currentMenu)) {
+        this.pendingConfigSaveNotice = true
+        this.navigateToMenu('settings-menu')
+        return
+      }
+
+      this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
+      if (this.currentMenu === 'settings-menu') this.loadConfigModules()
     },
 
   },
