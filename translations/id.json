@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Silakan masukkan nama untuk pemberitahuan.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON atau string, opsional):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "Autentikasi kendali jarak jauh tidak tersedia.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Atur remotePassword atau apiKey untuk MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Kata sandi jarak jauh (minimal 6 karakter)",
+  "AUTH_UNLOCK": "Buka",
+  "AUTH_FAILED": "Autentikasi gagal.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Kata sandi jarak jauh terlalu pendek. Gunakan minimal 6 karakter. Kata sandi bawaan 123456 tetap aktif sampai diubah.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Kata sandi bawaan 123456 aktif. Atur remotePassword Anda sekarang.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Peringatan keamanan: kata sandi bawaan 123456 aktif. Atur remotePassword Anda sendiri.",
+  "AUTH_UNSECURE_BANNER": "Peringatan keamanan: secureEndpoints dinonaktifkan. Akses jarak jauh tidak diautentikasi.",
+  "AUTH_LOCK": "Kunci",
+  "AUTH_LOCK_ARIA": "Kunci kendali jarak jauh"
 }

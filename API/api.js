@@ -11,6 +11,11 @@
 const path = require('node:path')
 const { randomUUID } = require('node:crypto')
 const express = require('express')
+const {
+  DEFAULT_SESSION_COOKIE,
+  DEFAULT_SESSION_LIFETIME,
+  isSecureEqual,
+} = require('../lib/webSession.js')
 
 const getActions = (handler) => {
   const content = typeof handler === 'function'
@@ -85,13 +90,152 @@ module.exports = {
    * Only checks for an API key if one is defined in the module's config section.
    */
   getApiKey() {
-    const thisConfig = this.configOnHd.modules.find(x => x.module === 'MMM-Remote-Control')
+    const thisConfig = this.configOnHd?.modules?.find(x => x.module === 'MMM-Remote-Control')
     if (thisConfig === undefined || !('config' in thisConfig)) {
       return
     }
 
     this.apiKey = 'apiKey' in thisConfig.config && thisConfig.config.apiKey !== '' ? thisConfig.config.apiKey : undefined
+    const rawPassword = 'remotePassword' in thisConfig.config && thisConfig.config.remotePassword !== ''
+      ? String(thisConfig.config.remotePassword)
+      : undefined
+    this.isInvalidRemotePassword = Boolean(rawPassword && rawPassword.length < 6)
+    const configuredPassword = this.isInvalidRemotePassword ? undefined : rawPassword
     this.secureEndpoints = 'secureEndpoints' in thisConfig.config && !thisConfig.config.secureEndpoints ? false : true
+    const migrationPassword = !this.apiKey && this.secureEndpoints ? '123456' : undefined
+    this.remotePassword = configuredPassword ?? migrationPassword
+    this.isDefaultRemotePassword = this.remotePassword === '123456'
+  },
+
+  getSessionToken(request) {
+    return this.webSessions?.tokenFromRequest(request)
+  },
+
+  isSessionAuthenticated(request) {
+    return Boolean(this.webSessions?.isAuthenticated(request))
+  },
+
+  isApiKeyAuthenticated(request) {
+    if (!this.apiKey) return false
+    const authorization = request.headers?.authorization
+    const headerMatch = /^(?:apiKey|Bearer)\s+(.+)$/iu.exec(authorization ?? '')
+    return isSecureEqual(headerMatch?.[1], this.apiKey) || isSecureEqual(request.query?.apiKey, this.apiKey)
+  },
+
+  requiresAuthentication() {
+    return this.secureEndpoints !== false || Boolean(this.apiKey) || Boolean(this.remotePassword)
+  },
+
+  isRequestAuthenticated(request) {
+    return this.isSessionAuthenticated(request) || this.isApiKeyAuthenticated(request)
+  },
+
+  isLocalDisplaySocket(socket) {
+    const address = socket.handshake?.address ?? ''
+    const isLoopback = address === '127.0.0.1' || address === '::1' || address.endsWith('127.0.0.1')
+    const referer = socket.handshake?.headers?.referer
+    if (!isLoopback || typeof referer !== 'string') return false
+    try {
+      const pathname = new URL(referer).pathname.replace(/\/index\.html$/u, '/')
+      const basePath = this.configOnHd?.basePath || '/'
+      return pathname === basePath || pathname === `${basePath.replace(/\/$/u, '')}/`
+    }
+    catch {
+      return false
+    }
+  },
+
+  isSocketAuthenticated(socket) {
+    return this.isLocalDisplaySocket(socket)
+      || this.isSessionAuthenticated({ headers: socket.handshake?.headers })
+  },
+
+  isProtectedSocketNotification(notification) {
+    return ['REMOTE_ACTION', 'NEW_CONFIG', 'UNDO_CONFIG'].includes(notification)
+  },
+
+  installSocketAuthorization() {
+    if (!this.io) return
+    this.io.of(this.name).on('connection', (socket) => {
+      socket.use(([notification], next) => {
+        const isAuthorized = !this.requiresAuthentication()
+          || !this.isProtectedSocketNotification(notification)
+          || this.isSocketAuthenticated(socket)
+        next(isAuthorized ? undefined : new Error('Unauthorized: Remote Control session required.'))
+      })
+    })
+  },
+
+  getLoginAttempt(request) {
+    const key = request.ip || request.socket?.remoteAddress || 'unknown'
+    const now = Date.now()
+    const previous = this.loginAttempts?.get(key)
+    return !previous || previous.resetAt <= now
+      ? { key, count: 0, resetAt: now + 15 * 60 * 1000 }
+      : { key, ...previous }
+  },
+
+  recordLoginAttempt(attempt, isSuccess) {
+    if (isSuccess) {
+      this.loginAttempts.delete(attempt.key)
+      return
+    }
+    this.loginAttempts.set(attempt.key, {
+      count: attempt.count + 1,
+      resetAt: attempt.resetAt,
+    })
+  },
+
+  handleSessionStatus(request, response) {
+    response.json({
+      required: this.requiresAuthentication(),
+      authenticated: this.isRequestAuthenticated(request),
+      acceptsRemotePassword: Boolean(this.remotePassword),
+      defaultRemotePassword: this.isDefaultRemotePassword,
+      invalidRemotePassword: this.isInvalidRemotePassword,
+      secureEndpointsEnabled: this.secureEndpoints !== false,
+      language: this.configOnHd?.language || 'en',
+      translations: Object.fromEntries(Object.entries(this.translation ?? {})
+        .filter(([key]) => key.startsWith('AUTH_'))),
+    })
+  },
+
+  handleSessionLogin(request, response) {
+    const attempt = this.getLoginAttempt(request)
+    if (attempt.count >= 5) {
+      const retryAfter = Math.ceil((attempt.resetAt - Date.now()) / 1000)
+      response.set('Retry-After', String(retryAfter))
+      response.status(429).json({ success: false, message: 'Too many login attempts.' })
+      return
+    }
+
+    const credential = String(request.body?.credential ?? '')
+    const passwordMatches = Boolean(this.remotePassword) && isSecureEqual(credential, this.remotePassword)
+    if (!passwordMatches) {
+      this.recordLoginAttempt(attempt, false)
+      response.status(401).json({ success: false, message: 'Invalid credential.' })
+      return
+    }
+
+    this.recordLoginAttempt(attempt, true)
+    const token = this.webSessions.create()
+    response.cookie(DEFAULT_SESSION_COOKIE, token, {
+      httpOnly: true,
+      maxAge: DEFAULT_SESSION_LIFETIME,
+      sameSite: 'strict',
+      secure: Boolean(this.configOnHd?.useHttps),
+    })
+    response.json({ success: true })
+  },
+
+  handleSessionLogout(request, response) {
+    this.webSessions.destroy(this.getSessionToken(request))
+    response.clearCookie(DEFAULT_SESSION_COOKIE, {
+      httpOnly: true,
+      sameSite: 'strict',
+      secure: Boolean(this.configOnHd?.useHttps),
+    })
+    response.json({ success: true })
   },
 
   /*
@@ -159,28 +303,27 @@ module.exports = {
         response.json({ success: true, initialized: Boolean(this.initialized) })
       })
 
+    this.expressRouter.get('/auth/status', (request, response) => this.handleSessionStatus(request, response))
+    this.expressRouter.post('/auth/login', (request, response) => this.handleSessionLogin(request, response))
+    this.expressRouter.post('/auth/logout', (request, response) => this.handleSessionLogout(request, response))
+
     /*
      * Check for authorization if apiKey is defined in the config.
      * Can be passed as a header "Authorization: apiKey YOURAPIKEY" or "Authorization: Bearer YOURAPIKEY"
      * or can be passed in the url ?apiKey=YOURAPIKEY
      */
     this.expressRouter.use((request, response, next) => {
-      if (this.apiKey !== undefined && !this.isPublicDefaultsRequest(request)) {
-        if (!('authorization' in request.headers) || !(/(apikey|bearer)/gi).test(request.headers.authorization)) {
-          // API Key was not provided as a header. Check the URL.
-          const { query } = request
-          if ('apiKey' in query) {
-            if (query.apiKey !== this.apiKey) {
-              return response.status(401).json({ success: false, message: 'Unauthorized: Wrong API Key Provided!' })
-            }
-          }
-          else {
-            return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided! Pass it as header (Authorization: apiKey YOUR_KEY).' })
-          }
-        }
-        else if (request.headers.authorization.split(' ', 2)[1] !== this.apiKey) {
-          return response.status(401).json({ success: false, message: 'Unauthorized: Wrong API Key Provided!' })
-        }
+      const requiresAuthentication = this.requiresAuthentication?.()
+        ?? (this.secureEndpoints !== false || Boolean(this.apiKey) || Boolean(this.remotePassword))
+      const isAuthenticated = this.isRequestAuthenticated?.(request)
+        ?? (Boolean(this.apiKey) && isSecureEqual(request.query?.apiKey, this.apiKey))
+      const isPublicDefaultsRequest = this.isPublicDefaultsRequest?.(request) ?? false
+      if (requiresAuthentication && !isPublicDefaultsRequest && !isAuthenticated) {
+        const hasSuppliedKey = Boolean(request.headers?.authorization || request.query?.apiKey)
+        return response.status(hasSuppliedKey ? 401 : 403).json({
+          success: false,
+          message: hasSuppliedKey ? 'Unauthorized: Invalid API key.' : 'Forbidden: Remote Control authentication required.',
+        })
       }
 
       // Check for correct Content-Type header (skip check if no content-type is set):
@@ -220,7 +363,6 @@ module.exports = {
 
     this.expressRouter.route(route)
       .get((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         const r = request.path.split('/', 2)[1].toUpperCase()
         this.executeQuery(this.checkDelay({ action: r }, request), response)
       })
@@ -247,7 +389,6 @@ module.exports = {
 
     this.expressRouter.route('/command/:value')
       .get((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         this.executeQuery({ action: 'COMMAND', command: request.params.value }, response)
       })
 
@@ -270,7 +411,6 @@ module.exports = {
     route = '/update{/:moduleName}'
     this.expressRouter.route(route)
       .get((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         if (!request.params.moduleName) { return this.answerGet({ data: 'mmUpdateAvailable' }, response) }
         switch (request.params.moduleName) {
           case 'mm': case 'MM': this.answerGet({ data: 'mmUpdateAvailable' }, response); break
@@ -286,7 +426,6 @@ module.exports = {
         response.status(400).json({ success: false, message: 'Invalid method, use POST' })
       })
       .post((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         if (request.body !== undefined && 'url' in request.body) {
           this.installModule(request.body.url, response)
         }
@@ -301,7 +440,6 @@ module.exports = {
         response.status(400).json({ success: false, message: 'Invalid method, use POST' })
       })
       .post((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         if (request.body !== undefined && 'payload' in request.body) {
           this.answerPost({ data: 'config' }, { body: request.body.payload }, response)
         }
@@ -314,11 +452,9 @@ module.exports = {
     route = '/notification/:notification{/:p}{/:delayed}'
     this.expressRouter.route(route)
       .get((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         this.answerNotifyApi(request, response)
       })
       .post((request, response) => {
-        if (!this.apiKey && this.secureEndpoints) { return response.status(403).json({ success: false, message: 'Forbidden: API Key Not Provided in Config! Use secureEndpoints to bypass this message' }) }
         request.params = {
           ...request.params,
           ...request.body,

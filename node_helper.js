@@ -30,6 +30,7 @@ const os = require('node:os')
 const path = require('node:path')
 const { simpleGit } = require('simple-git')
 
+const { WebSessionStore } = require('./lib/webSession.js')
 const { includes } = require('./lib/utils.js')
 const configManager = require('./lib/configManager.js')
 const configDiff = require('./lib/configDiff.js')
@@ -69,6 +70,8 @@ module.exports = NodeHelper.create({
     this.modulesInstalled = []
 
     this.delayedQueryTimers = {}
+    this.webSessions = new WebSessionStore()
+    this.loginAttempts = new Map()
 
     // Queue for update checks to avoid overwhelming system
     this.updateCheckQueue = []
@@ -82,6 +85,11 @@ module.exports = NodeHelper.create({
     const result = configManager.combineConfig(__dirname, language => this.loadTranslation(language))
     this.configOnHd = result.configOnHd
     this.thisConfig = result.thisConfig
+    this.getApiKey()
+    if (this.isDefaultRemotePassword) {
+      Log.warn('Default migration remote password 123456 is active. Configure your own remotePassword or apiKey now.')
+    }
+    this.installSocketAuthorization()
     this.updateModuleList()
     this.createRoutes()
     this.externalApiRoutes = {}
@@ -322,6 +330,9 @@ module.exports = NodeHelper.create({
       hasBackup = true
       await this.writeConfigAtomically(configPath, configContent, configStats.mode)
       this.configOnHd = newConfig
+      this.thisConfig = newConfig.modules.find(module_ => module_.module === 'MMM-Remote-Control')?.config || {}
+      this.getApiKey()
+      this.webSessions?.clear()
 
       query.data = 'config_update'
       Log.info('Saved new config!')

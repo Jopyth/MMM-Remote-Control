@@ -46,6 +46,12 @@
       "type": "string",
       "description": "Optional API key for protected endpoints"
     },
+    "remotePassword": {
+      "type": "string",
+      "minLength": 6,
+      "default": "123456",
+      "description": "Password for the Remote Control web session; the migration default is insecure"
+    },
     "customMenu": {
       "type": "string",
       "description": "Config-relative path to a custom menu JSON file"

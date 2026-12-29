@@ -84,5 +84,16 @@
   "FORM_SECONDS": "الثواني:",
   "RESPONSE_ERROR": "لم تنجح العملية. راجع سجلات MM لمزيد من التفاصيل.",
   "MODULE_CONTROLS": "التحكم بالوحدات",
-  "CUSTOM_MENU": "قائمتي المخصصة"
+  "CUSTOM_MENU": "قائمتي المخصصة",
+  "AUTH_UNAVAILABLE": "مصادقة التحكم عن بُعد غير متاحة.",
+  "AUTH_CONFIGURE_CREDENTIAL": "اضبط remotePassword أو apiKey لوحدة MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "كلمة مرور التحكم عن بُعد (6 أحرف على الأقل)",
+  "AUTH_UNLOCK": "فتح",
+  "AUTH_FAILED": "فشلت المصادقة.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "كلمة المرور البعيدة قصيرة جدًا. استخدم 6 أحرف على الأقل. تبقى كلمة المرور الافتراضية 123456 فعالة حتى ذلك الحين.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "كلمة المرور الافتراضية 123456 فعالة. اضبط remotePassword أو apiKey خاصين بك الآن.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "تحذير أمني: كلمة المرور الافتراضية 123456 فعالة. اضبط remotePassword أو apiKey خاصين بك.",
+  "AUTH_UNSECURE_BANNER": "تحذير أمني: تم تعطيل secureEndpoints. الوصول عن بُعد غير موثق.",
+  "AUTH_LOCK": "قفل",
+  "AUTH_LOCK_ARIA": "قفل التحكم عن بُعد"
 }

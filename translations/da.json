@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Indtast venligst et navn til notifikationen.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON eller streng, valgfri):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "Fjernstyringsgodkendelse er ikke tilgængelig.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Konfigurer remotePassword for MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Fjernadgangskode (mindst 6 tegn)",
+  "AUTH_UNLOCK": "Lås op",
+  "AUTH_FAILED": "Godkendelsen mislykkedes.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Den konfigurerede fjernadgangskode er for kort. Brug mindst 6 tegn. Standardadgangskoden 123456 er aktiv indtil da.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardadgangskoden 123456 er aktiv. Konfigurer din egen remotePassword nu.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Sikkerhedsadvarsel: standardadgangskoden 123456 er aktiv. Konfigurer din egen remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Sikkerhedsadvarsel: secureEndpoints er deaktiveret. Fjernadgang er ikke godkendt.",
+  "AUTH_LOCK": "Lås",
+  "AUTH_LOCK_ARIA": "Lås fjernbetjening"
 }

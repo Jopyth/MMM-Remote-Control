@@ -47,7 +47,7 @@ $ curl -X POST http://magicmirrorip:8080/api/notification/HELLO_WORLD \
 
 ## Authentication
 
-Providing an API key is recommended; however, remains optional. If you wish to use an API key to authenticate, add an `apiKey:` option to the config section for this module. You can use any string you prefer.
+Use `remotePassword` to authenticate the Remote Control web interface and `apiKey` for external API clients. A successful login creates an HttpOnly browser session that lasts for 12 hours or until MagicMirror restarts. When neither credential is configured, the insecure migration password `123456` is accepted and a persistent red warning is shown. Replace it immediately. The API key remains available through an Authorization header or query parameter.
 
 ### Example Config Section
 
@@ -55,6 +55,7 @@ Providing an API key is recommended; however, remains optional. If you wish to u
     {
         module: 'MMM-Remote-Control'
         config: {
+            remotePassword: 'change-this-password',
             apiKey: 'bc2e979db92f4741afad01d5d18eb8e2'
         }
     },
@@ -97,8 +98,7 @@ As usual, this option can be disabled, but this will expose your Mirror to poten
     },
 ```
 
-By default, secureEndpoints it's true, defending commands like shutdown or install modules when no apikey it's present.
-Setting secureEndpoints to false allow every endpoint to be reachable externally, even without an apikey. (Just like the old times)
+By default, `secureEndpoints` is `true`. Protected HTTP and Socket.IO actions require either a valid API key or web session. Configure `remotePassword` for browser access or `apiKey` for external API clients. Setting `secureEndpoints` to `false` allows unauthenticated access and is not recommended.
 
 ## Methods
 

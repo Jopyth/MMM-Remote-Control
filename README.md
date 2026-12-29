@@ -60,8 +60,9 @@ Add the module to the `modules` array in your `config.js`. Set a `position` to d
         customCommand: {}, // Optional, see "Using Custom Commands" below
         secureEndpoints: true, // Optional, see API/README.md
         // Uncomment any of the following options to use them:
+        // remotePassword: "change-this-password", // Remote web password, at least 6 characters
         // customMenu: "custom_menu.json", // See "Custom Menu Items" below
-        // apiKey: "", // See API/README.md for details
+        // apiKey: "", // API key for external clients; see API/README.md
         // classes: {}, // See "Custom Classes" below
         // showModuleApiMenu: false, // Disable the Module Controls menu
         // showNotificationMenu: false, // Disable the Notification menu

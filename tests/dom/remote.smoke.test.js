@@ -34,6 +34,91 @@ describe('remote.js DOM smoke tests', () => {
     assert.equal(Remote.autoHideDelayInfo, 30 * 1000)
   })
 
+  test('authentication renders password login before connecting', async () => {
+    const originalFetch = fetch
+    document.body.innerHTML = '<main class="main-content"></main><div id="load-error"></div>'
+    Object.defineProperty(globalThis, 'fetch', {
+      configurable: true,
+      value: async () => Response.json({
+        required: true,
+        authenticated: false,
+        acceptsRemotePassword: true,
+        defaultRemotePassword: true,
+        invalidRemotePassword: true,
+        secureEndpointsEnabled: true,
+      }),
+    })
+
+    try {
+      assert.equal(await Remote.authenticate(), false)
+      assert.equal(document.querySelector('.remote-login input').inputMode, 'text')
+      assert.equal(document.querySelector('.remote-login label').textContent, 'Remote password (at least 6 characters)')
+      assert.equal(document.querySelector('.remote-login input').minLength, 6)
+      assert.match(document.querySelector('.remote-login-warning').textContent, /too short/u)
+      assert.match(document.querySelector('.remote-login-warning').textContent, /123456/u)
+      assert.equal(document.querySelector('#load-error'), null)
+    }
+    finally {
+      Object.defineProperty(globalThis, 'fetch', {
+        configurable: true,
+        value: originalFetch,
+      })
+    }
+  })
+
+  test('authenticated sessions retain the default password warning banner', async () => {
+    const originalFetch = fetch
+    document.body.innerHTML = '<div class="app"><header class="header"><div class="header-spacer"></div></header></div>'
+    Object.defineProperty(globalThis, 'fetch', {
+      configurable: true,
+      value: async () => Response.json({
+        required: true,
+        authenticated: true,
+        acceptsRemotePassword: true,
+        defaultRemotePassword: true,
+        secureEndpointsEnabled: true,
+      }),
+    })
+
+    try {
+      assert.equal(await Remote.authenticate(), true)
+      assert.match(document.querySelector('#remote-default-password-warning').textContent, /123456/u)
+      assert.equal(document.querySelector('#remote-logout').getAttribute('aria-label'), 'Lock Remote Control')
+    }
+    finally {
+      Object.defineProperty(globalThis, 'fetch', {
+        configurable: true,
+        value: originalFetch,
+      })
+    }
+  })
+
+  test('unauthenticated mode shows a persistent warning', async () => {
+    const originalFetch = fetch
+    document.body.innerHTML = '<div class="app"><header class="header"><div class="header-spacer"></div></header></div>'
+    Object.defineProperty(globalThis, 'fetch', {
+      configurable: true,
+      value: async () => Response.json({
+        required: false,
+        authenticated: false,
+        acceptsRemotePassword: false,
+        defaultRemotePassword: false,
+        secureEndpointsEnabled: false,
+      }),
+    })
+
+    try {
+      assert.equal(await Remote.authenticate(), true)
+      assert.match(document.querySelector('#remote-unsecure-warning').textContent, /unauthenticated/u)
+    }
+    finally {
+      Object.defineProperty(globalThis, 'fetch', {
+        configurable: true,
+        value: originalFetch,
+      })
+    }
+  })
+
   test('config help opens the module repository in the browser', async () => {
     const originalCurrentConfig = Remote.currentConfig,
       originalGetModuleUrl = Remote.getModuleUrl,

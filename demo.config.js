@@ -3,6 +3,7 @@
 let config
   = {
     address: '0.0.0.0',
+    language: 'de',
     ipWhitelist: [],
     logLevel: [
       'INFO',
@@ -125,7 +126,6 @@ let config
         module: 'MMM-Remote-Control',
         position: 'bottom_right',
         config: {
-          secureEndpoints: false,
           customMenu: 'custom_menu.example.json',
           classes: {
             'Toggle Weather': {

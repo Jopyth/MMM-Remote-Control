@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Si us plau, introdueix un nom per a la notificació.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON o cadena, opcional):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "L'autenticació del control remot no està disponible.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Configura remotePassword per a MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Contrasenya remota (mínim 6 caràcters)",
+  "AUTH_UNLOCK": "Desbloqueja",
+  "AUTH_FAILED": "L'autenticació ha fallat.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "La contrasenya remota és massa curta. Utilitza almenys 6 caràcters. La contrasenya predeterminada 123456 continuarà activa.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "La contrasenya predeterminada 123456 està activa. Configura ara un remotePassword propi.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Avís de seguretat: la contrasenya predeterminada 123456 està activa. Configura un remotePassword propi.",
+  "AUTH_UNSECURE_BANNER": "Avís de seguretat: secureEndpoints està desactivat. L'accés remot no està autenticat.",
+  "AUTH_LOCK": "Bloqueja",
+  "AUTH_LOCK_ARIA": "Bloqueja el control remot"
 }

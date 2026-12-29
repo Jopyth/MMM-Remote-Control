@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Vänligen ange ett namn för notifikationen.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON eller sträng, valfritt):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "Autentisering för fjärrkontrollen är inte tillgänglig.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Konfigurera remotePassword för MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Fjärrlösenord (minst 6 tecken)",
+  "AUTH_UNLOCK": "Lås upp",
+  "AUTH_FAILED": "Autentiseringen misslyckades.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Det konfigurerade fjärrlösenordet är för kort. Använd minst 6 tecken. Standardlösenordet 123456 är aktivt tills dess.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardlösenordet 123456 är aktivt. Konfigurera ett eget remotePassword nu.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Säkerhetsvarning: standardlösenordet 123456 är aktivt. Konfigurera ett eget remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Säkerhetsvarning: secureEndpoints är avstängt. Fjärråtkomsten är inte autentiserad.",
+  "AUTH_LOCK": "Lås",
+  "AUTH_LOCK_ARIA": "Lås fjärrkontrollen"
 }

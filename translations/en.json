@@ -53,7 +53,7 @@
   "CONFIRM_SHUTDOWN": "The system will shut down.",
   "CONFIRM_REBOOT": "The system will restart.",
   "CONFIRM_RESTARTMM": "MagicMirror² will restart.",
-  "LOAD_ERROR": "If you see this message, an errror occured when loading the javascript file. Please go to the following link and see if this a known problem with your browser:",
+  "LOAD_ERROR": "If you see this message, an error occurred when loading the JavaScript file. Please go to the following link and see if this is a known problem with your browser:",
   "ISSUE_LINK": "Github issue page",
   "DONE": "Done.",
   "ERROR": "Error!",
@@ -84,5 +84,16 @@
   "FORM_SECONDS": "Seconds:",
   "RESPONSE_ERROR": "Well that didn't work. Check the MM logs for more details.",
   "MODULE_CONTROLS": "Module Controls",
-  "CUSTOM_MENU": "My Custom Menu"
+  "CUSTOM_MENU": "My Custom Menu",
+  "AUTH_UNAVAILABLE": "Remote Control authentication is unavailable.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Configure remotePassword for MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Remote password (at least 6 characters)",
+  "AUTH_UNLOCK": "Unlock",
+  "AUTH_FAILED": "Authentication failed.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Default password 123456 is active. Configure your own remotePassword now.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Security warning: default password 123456 is active. Configure your own remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Security warning: secureEndpoints is disabled. Remote access is unauthenticated.",
+  "AUTH_LOCK": "Lock",
+  "AUTH_LOCK_ARIA": "Lock Remote Control"
 }

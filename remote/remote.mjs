@@ -336,6 +336,8 @@ Remote.updateNotificationUrl = function () {
 
 // Initialize the Remote UI when DOM is ready
 Remote.init = async function () {
+  if (!await Remote.authenticate()) return
+
   // Initialize socket connection
   Remote.sendSocketNotification('REMOTE_CLIENT_CONNECTED')
   Remote.getData('translations')

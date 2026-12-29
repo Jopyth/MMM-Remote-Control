@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Por favor, insira um nome para a notificação.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON ou string, opcional):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "A autenticação do controlo remoto não está disponível.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Configure remotePassword para MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Palavra-passe remota (pelo menos 6 caracteres)",
+  "AUTH_UNLOCK": "Desbloquear",
+  "AUTH_FAILED": "Falha na autenticação.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "A palavra-passe remota configurada é demasiado curta. Use pelo menos 6 caracteres. A palavra-passe padrão 123456 fica ativa até lá.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "A palavra-passe padrão 123456 está ativa. Configure agora o seu próprio remotePassword.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Aviso de segurança: a palavra-passe padrão 123456 está ativa. Configure o seu próprio remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Aviso de segurança: secureEndpoints está desativado. O acesso remoto não está autenticado.",
+  "AUTH_LOCK": "Bloquear",
+  "AUTH_LOCK_ARIA": "Bloquear controlo remoto"
 }

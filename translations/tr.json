@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Lütfen bir bildirim adı girin.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON veya dize, isteğe bağlı):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "Uzaktan kontrol kimlik doğrulaması kullanılamıyor.",
+  "AUTH_CONFIGURE_CREDENTIAL": "MMM-Remote-Control için remotePassword veya apiKey yapılandırın.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Uzaktan kontrol parolası (en az 6 karakter)",
+  "AUTH_UNLOCK": "Kilidi aç",
+  "AUTH_FAILED": "Kimlik doğrulama başarısız.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Yapılandırılan uzaktan kontrol parolası çok kısa. En az 6 karakter kullanın. O zamana kadar varsayılan 123456 parolası etkin kalır.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Varsayılan 123456 parolası etkin. Şimdi kendi remotePassword değerinizi yapılandırın.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Güvenlik uyarısı: varsayılan 123456 parolası etkin. Kendi remotePassword değerinizi yapılandırın.",
+  "AUTH_UNSECURE_BANNER": "Güvenlik uyarısı: secureEndpoints devre dışı. Uzaktan erişim kimlik doğrulamalı değil.",
+  "AUTH_LOCK": "Kilitle",
+  "AUTH_LOCK_ARIA": "Uzaktan kontrolü kilitle"
 }

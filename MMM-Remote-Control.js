@@ -22,6 +22,7 @@ Module.register('MMM-Remote-Control', {
     qrCodeSize: 150,
     qrCodePosition: 'above', // "below", "above", or "replace"
     hostname: '', // Hostname to show instead of the IP address (e.g. "mirror.local")
+    remotePassword: '123456', // Migration default; replace this before regular use
   },
 
   // Define start sequence.

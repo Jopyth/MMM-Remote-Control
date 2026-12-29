@@ -409,6 +409,68 @@ a {
   text-align: end;
 }
 
+.remote-login {
+  width: min(100%, 420px);
+  margin: 12vh auto 0;
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.remote-login h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.remote-login input,
+.remote-login button {
+  min-height: 48px;
+  box-sizing: border-box;
+  border: 1px solid #999;
+  background: var(--bg-color-base);
+  color: #fff;
+  font: inherit;
+}
+
+.remote-login input {
+  width: 100%;
+  padding: 8px 12px;
+}
+
+.remote-login button {
+  cursor: pointer;
+}
+
+.remote-logout {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.remote-login-warning,
+.remote-default-password-warning,
+.remote-unsecure-warning {
+  padding: var(--spacing-md);
+  border: 1px solid #c62828;
+  background: #b71c1c;
+  color: #fff;
+  font-weight: bold;
+}
+
+.remote-default-password-warning,
+.remote-unsecure-warning {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  text-align: center;
+}
+
+.remote-login-error {
+  min-height: 24px;
+  color: #ff8a80;
+}
+
 .overlay {
   position: absolute;
   width: 100%;

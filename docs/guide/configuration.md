@@ -51,9 +51,21 @@ config: {
 },
 ```
 
+### remotePassword
+
+Protect the Remote Control web interface with a password. A successful login creates an expiring browser session. Use at least six characters and do not keep the insecure migration default `123456`.
+
+```js
+config: {
+    remotePassword: 'change-this-password',
+},
+```
+
+When neither `remotePassword` nor `apiKey` is configured, Remote Control temporarily accepts `123456` and shows a persistent red security warning. This keeps existing installations reachable during migration; replace it with an individual password as soon as possible.
+
 ### secureEndpoints
 
-When no `apiKey` is set, some dangerous endpoints (shutdown, install modules) are blocked by default. Set to `false` to allow all endpoints without authentication.
+When enabled, API and Socket.IO actions require a valid API key or web session. Configure either `remotePassword` for the web interface or `apiKey` for external clients. Set to `false` only to intentionally allow unauthenticated access.
 
 ```js
 config: {

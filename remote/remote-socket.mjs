@@ -10,6 +10,169 @@ Object.assign(
   Remote,
   {
 
+    async authenticate() {
+      let status
+      try {
+        const response = await fetch('./api/auth/status', {
+          cache: 'no-store',
+        })
+        if (!response.ok) throw new Error(`Authentication status failed: ${response.status}`)
+        status = await response.json()
+        Object.assign(this.translations, status.translations ?? {})
+        this.setDocumentLocale(status.language || 'en')
+      }
+      catch (error) {
+        console.error(error)
+        this.renderLoginError(this.authText('AUTH_UNAVAILABLE'))
+        return false
+      }
+
+      if (!status.required || status.authenticated) {
+        if (status.required) this.addLogoutButton()
+        if (status.defaultRemotePassword) this.addDefaultPasswordWarning()
+        if (!status.secureEndpointsEnabled) this.addUnsecureWarning()
+        return true
+      }
+
+      this.renderLogin(status)
+      return false
+    },
+
+    authText(key) {
+      const fallback = {
+        AUTH_UNAVAILABLE: 'Remote Control authentication is unavailable.',
+        AUTH_CONFIGURE_CREDENTIAL: 'Configure remotePassword for MMM-Remote-Control.',
+        AUTH_REMOTE_PASSWORD_LABEL: 'Remote password (at least 6 characters)',
+        AUTH_UNLOCK: 'Unlock',
+        AUTH_FAILED: 'Authentication failed.',
+        AUTH_DEFAULT_PASSWORD_INVALID: 'Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.',
+        AUTH_DEFAULT_PASSWORD_LOGIN: 'Default password 123456 is active. Configure your own remotePassword now.',
+        AUTH_DEFAULT_PASSWORD_BANNER: 'Security warning: default password 123456 is active. Configure your own remotePassword.',
+        AUTH_UNSECURE_BANNER: 'Security warning: secureEndpoints is disabled. Remote access is unauthenticated.',
+        AUTH_LOCK: 'Lock',
+        AUTH_LOCK_ARIA: 'Lock Remote Control',
+      }
+      return this.translations?.[key] || fallback[key] || key
+    },
+
+    renderLogin(status) {
+      if (!status.acceptsRemotePassword) {
+        this.renderLoginError(this.authText('AUTH_CONFIGURE_CREDENTIAL'))
+        return
+      }
+
+      const main = document.querySelector('.main-content')
+      const form = document.createElement('form')
+      const title = document.createElement('h1')
+      const label = document.createElement('label')
+      const input = document.createElement('input')
+      const button = document.createElement('button')
+      const error = document.createElement('div')
+
+      form.className = 'remote-login'
+      title.textContent = 'Remote Control'
+      if (status.defaultRemotePassword) {
+        const warning = document.createElement('div')
+        warning.className = 'remote-login-warning'
+        if (status.invalidRemotePassword) {
+          warning.textContent = this.authText('AUTH_DEFAULT_PASSWORD_INVALID')
+        }
+        else {
+          warning.textContent = this.authText('AUTH_DEFAULT_PASSWORD_LOGIN')
+        }
+        form.append(warning)
+      }
+      label.textContent = this.authText('AUTH_REMOTE_PASSWORD_LABEL')
+      label.htmlFor = 'remote-credential'
+      input.id = 'remote-credential'
+      input.type = 'password'
+      input.autocomplete = 'current-password'
+      input.inputMode = 'text'
+      input.minLength = 6
+      input.required = true
+      input.autofocus = true
+      button.type = 'submit'
+      button.textContent = this.authText('AUTH_UNLOCK')
+      error.className = 'remote-login-error'
+      error.setAttribute('role', 'alert')
+
+      form.append(label, input, button, error)
+      form.prepend(title)
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        button.disabled = true
+        error.textContent = ''
+        try {
+          const response = await fetch('./api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ credential: input.value }),
+          })
+          const result = await response.json()
+          if (!response.ok) throw new Error(result.message || this.authText('AUTH_FAILED'))
+          location.reload()
+        }
+        catch (loginError) {
+          error.textContent = loginError.message
+          input.select()
+          button.disabled = false
+        }
+      })
+      main?.replaceChildren(form)
+      document.querySelector('#load-error')?.remove()
+    },
+
+    renderLoginError(message) {
+      const main = document.querySelector('.main-content')
+      const error = document.createElement('div')
+      error.className = 'remote-login-error'
+      error.setAttribute('role', 'alert')
+      error.textContent = message
+      main?.replaceChildren(error)
+      document.querySelector('#load-error')?.remove()
+    },
+
+    addDefaultPasswordWarning() {
+      if (document.querySelector('#remote-default-password-warning')) return
+      const app = document.querySelector('.app')
+      const warning = document.createElement('div')
+      warning.id = 'remote-default-password-warning'
+      warning.className = 'remote-default-password-warning'
+      warning.setAttribute('role', 'alert')
+      warning.textContent = this.authText('AUTH_DEFAULT_PASSWORD_BANNER')
+      app?.prepend(warning)
+    },
+
+    addUnsecureWarning() {
+      if (document.querySelector('#remote-unsecure-warning')) return
+      const app = document.querySelector('.app')
+      const warning = document.createElement('div')
+      warning.id = 'remote-unsecure-warning'
+      warning.className = 'remote-unsecure-warning'
+      warning.setAttribute('role', 'alert')
+      warning.textContent = this.authText('AUTH_UNSECURE_BANNER')
+      app?.prepend(warning)
+    },
+
+    addLogoutButton() {
+      if (document.querySelector('#remote-logout')) return
+      const header = document.querySelector('.header')
+      const button = document.createElement('button')
+      const icon = document.createElement('span')
+      button.id = 'remote-logout'
+      button.className = 'remote-logout'
+      button.type = 'button'
+      button.title = this.authText('AUTH_LOCK')
+      button.setAttribute('aria-label', this.authText('AUTH_LOCK_ARIA'))
+      icon.className = 'fa fa-fw fa-lock'
+      button.append(icon)
+      button.addEventListener('click', async () => {
+        await fetch('./api/auth/logout', { method: 'POST' })
+        location.reload()
+      })
+      header?.append(button)
+    },
+
     /*
      * Socket()
      * Returns a socket object. If it doesn't exist, it's created.

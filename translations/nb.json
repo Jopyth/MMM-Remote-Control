@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Vennligst skriv inn et navn for varslingen.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON eller streng, valgfritt):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "Godkjenning for fjernkontroll er utilgjengelig.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Konfigurer remotePassword for MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Fjernpassord (minst 6 tegn)",
+  "AUTH_UNLOCK": "Lås opp",
+  "AUTH_FAILED": "Godkjenningen mislyktes.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Det konfigurerte fjernpassordet er for kort. Bruk minst 6 tegn. Standardpassordet 123456 er aktivt inntil da.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardpassordet 123456 er aktivt. Konfigurer ditt eget remotePassword nå.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Sikkerhetsadvarsel: standardpassordet 123456 er aktivt. Konfigurer ditt eget remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Sikkerhetsadvarsel: secureEndpoints er deaktivert. Fjerntilgang er ikke godkjent.",
+  "AUTH_LOCK": "Lås",
+  "AUTH_LOCK_ARIA": "Lås fjernkontrollen"
 }

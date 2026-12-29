@@ -109,6 +109,7 @@ function getUsedTranslationKeys() {
   const patterns = [
     /this\.translate\(["']([A-Z_]+)["']/g,
     /translate\(["']([A-Z_]+)["']/g,
+    /authText\(["']([A-Z_]+)["']/g,
     /\bt\(["']([A-Z_]+)["']/g, // t() local shorthand
     /data-i18n=["']([A-Z_]+)["']/g,
     /i18n\.([A-Z_]+)/g,
@@ -447,6 +448,7 @@ describe('Translation Usage', () => {
       'ON',
       'OFF',
       'TOGGLE',
+      'POST',
     ].includes(key))
 
     if (likelyRealMissing.length === 0) return

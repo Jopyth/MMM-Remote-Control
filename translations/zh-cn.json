@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "请输入通知名称。",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON 或字符串, 可选):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "远程控制身份验证不可用。",
+  "AUTH_CONFIGURE_CREDENTIAL": "请为 MMM-Remote-Control 配置 remotePassword。",
+  "AUTH_REMOTE_PASSWORD_LABEL": "远程密码（至少 6 个字符）",
+  "AUTH_UNLOCK": "解锁",
+  "AUTH_FAILED": "身份验证失败。",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "配置的远程密码太短。请至少使用 6 个字符。在此之前默认密码 123456 仍然有效。",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "默认密码 123456 已启用。请立即配置自己的 remotePassword。",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "安全警告：默认密码 123456 已启用。请配置自己的 remotePassword。",
+  "AUTH_UNSECURE_BANNER": "安全警告：secureEndpoints 已禁用。远程访问未进行身份验证。",
+  "AUTH_LOCK": "锁定",
+  "AUTH_LOCK_ARIA": "锁定远程控制"
 }

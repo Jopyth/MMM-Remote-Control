@@ -84,5 +84,16 @@
   "FORM_NOTIFICATION_NAME_MISSING": "Veuillez entrer un nom pour la notification.",
   "FORM_NOTIFICATION_PAYLOAD": "Payload (JSON ou chaîne, optionnel):",
   "FORM_NOTIFICATION_PAYLOAD_PLACEHOLDER": "{\"key\": \"value\"}",
-  "FORM_NOTIFICATION_URL": "API URL:"
+  "FORM_NOTIFICATION_URL": "API URL:",
+  "AUTH_UNAVAILABLE": "L'authentification du contrôle à distance est indisponible.",
+  "AUTH_CONFIGURE_CREDENTIAL": "Configurez remotePassword pour MMM-Remote-Control.",
+  "AUTH_REMOTE_PASSWORD_LABEL": "Mot de passe distant (6 caractères minimum)",
+  "AUTH_UNLOCK": "Déverrouiller",
+  "AUTH_FAILED": "Échec de l'authentification.",
+  "AUTH_DEFAULT_PASSWORD_INVALID": "Le mot de passe distant configuré est trop court. Utilisez au moins 6 caractères. Le mot de passe par défaut 123456 reste actif jusque-là.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Le mot de passe par défaut 123456 est actif. Configurez maintenant votre propre remotePassword.",
+  "AUTH_DEFAULT_PASSWORD_BANNER": "Avertissement de sécurité : le mot de passe par défaut 123456 est actif. Configurez votre propre remotePassword.",
+  "AUTH_UNSECURE_BANNER": "Avertissement de sécurité : secureEndpoints est désactivé. L'accès distant n'est pas authentifié.",
+  "AUTH_LOCK": "Verrouiller",
+  "AUTH_LOCK_ARIA": "Verrouiller le contrôle à distance"
 }
