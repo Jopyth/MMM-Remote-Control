@@ -530,43 +530,57 @@ Object.assign(
 
     offerReload(message, shouldIncludeReload = true) {
       const wrapper = document.createElement('div')
+      wrapper.className = 'action-banner-content'
+      const messageElement = document.createElement('div')
+      messageElement.className = 'action-banner-message'
       if (message instanceof Node) {
-        wrapper.append(message)
+        messageElement.append(message)
       }
       else {
-        const text = document.createElement('span')
-        text.textContent = message
-        wrapper.append(text)
+        messageElement.textContent = message
       }
+      const actions = document.createElement('div')
+      actions.className = 'action-banner-actions'
+      wrapper.append(messageElement, actions)
       const restart = this.createSymbolText(
         'fa fa-fw fa-recycle',
         this.translate('RESTARTMM'),
-        this.buttons['restart-mm-button'],
+        () => {
+          this.hideActionBanner()
+          this.buttons['restart-mm-button']()
+        },
       )
       restart.querySelector('.text')?.classList.add('text')
-      wrapper.append(restart)
+      actions.append(restart)
       if (shouldIncludeReload) {
         const reload = this.createSymbolText(
           'fa fa-fw fa-globe',
           this.translate('REFRESHMM'),
-          this.buttons['refresh-mm-button'],
+          () => {
+            this.hideActionBanner()
+            this.buttons['refresh-mm-button']()
+          },
         )
         reload.querySelector('.text')?.classList.add('text')
-        wrapper.append(reload)
+        actions.append(reload)
       }
       this.showActionBanner(wrapper)
     },
 
     offerOptions(message, data) {
       const wrapper = document.createElement('div')
+      wrapper.className = 'action-banner-content'
+      const messageElement = document.createElement('div')
+      messageElement.className = 'action-banner-message'
       if (message instanceof Node) {
-        wrapper.append(message)
+        messageElement.append(message)
       }
       else {
-        const text = document.createElement('span')
-        text.textContent = message
-        wrapper.append(text)
+        messageElement.textContent = message
       }
+      const actions = document.createElement('div')
+      actions.className = 'action-banner-actions'
+      wrapper.append(messageElement, actions)
       for (const b in data) {
         const button = this.createSymbolText(
           'fa fa-fw fa-recycle',
@@ -574,7 +588,7 @@ Object.assign(
           data[b],
         )
         button.querySelector('.text')?.classList.add('text')
-        wrapper.append(button)
+        actions.append(button)
       }
       this.showActionBanner(wrapper)
     },

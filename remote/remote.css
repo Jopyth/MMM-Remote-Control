@@ -372,32 +372,71 @@ a {
 }
 
 .action-banner {
-  display: flex;
-  align-items: center;
-  gap: var(--layout-gap);
-  width: var(--content-width);
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: min(720px, 95%);
   min-height: var(--touch-target);
-  margin: 6px auto;
-  padding: 8px 10px;
+  margin: 6px auto 10px;
+  padding: 12px 14px;
   box-sizing: border-box;
-  border: 1px solid rgba(74, 158, 255, 0.42);
+  border: 1px solid rgba(74, 158, 255, 0.32);
   border-radius: var(--surface-radius);
-  background: rgba(28, 64, 108, 0.94);
+  background: rgba(16, 32, 52, 0.94);
   color: var(--text-color-bright);
   box-shadow: var(--shadow-subtle);
 }
 
-.action-banner > :first-child {
-  display: flex;
-  flex: 1 1 auto;
+.action-banner-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
-  align-items: center;
+  gap: 12px;
+}
+
+.action-banner-message {
+  min-width: 0;
+  padding-right: 44px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.action-banner-actions {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
 }
 
+.action-banner-actions > .button {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: var(--touch-target);
+  margin: 0;
+  padding: 8px 12px;
+  justify-content: center;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  white-space: normal;
+}
+
+.action-banner-actions > .button > .symbol-text-padding {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.action-banner-actions > .button:hover,
+.action-banner-actions > .button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
 .action-banner-close {
-  flex: 0 0 var(--touch-target);
+  position: absolute;
+  top: 8px;
+  right: 8px;
   width: var(--touch-target);
   height: var(--touch-target);
   padding: 0;
@@ -411,15 +450,20 @@ a {
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   .action-banner {
-    align-items: flex-start;
+    width: 95%;
+    padding: 12px;
   }
 
-  .action-banner > :first-child .button {
-    flex: 1 1 100%;
-    margin: 0;
-    justify-content: center;
+  .action-banner-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .action-banner-actions > .button {
+    width: 100%;
   }
 }
 

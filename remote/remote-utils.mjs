@@ -157,6 +157,10 @@ Object.assign(
       return document.querySelector('#popup-contents')
     },
 
+    hideActionBanner() {
+      document.querySelector('#action-banner')?.classList.add('hidden')
+    },
+
     showActionBanner(content) {
       let banner = document.querySelector('#action-banner')
       if (!banner) {
