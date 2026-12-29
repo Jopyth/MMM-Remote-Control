@@ -57,6 +57,8 @@ function registerFormAndInputListeners(remote) {
   Object.assign(remote, {
 
     attachEditMenuListeners() {
+      this.initializeEditMenuTabs()
+
       for (const { selector, type, action } of EDIT_SLIDERS) {
         const slider = document.querySelector(selector)
         slider.dataset.initialSaveValue = slider.value
@@ -85,6 +87,40 @@ function registerFormAndInputListeners(remote) {
           { capture: false },
         )
         picker.addEventListener('input', () => this.refreshEditSaveButtonDirty())
+      }
+    },
+
+    selectEditMenuTab(tabName, shouldFocus = false) {
+      for (const name of ['display', 'modules']) {
+        const isActive = name === tabName
+        const tab = document.querySelector(`#edit-${name}-tab`)
+        tab?.classList.toggle('active', isActive)
+        tab?.setAttribute('aria-selected', String(isActive))
+        tab?.setAttribute('tabindex', isActive ? '0' : '-1')
+        document.querySelector(`#edit-${name}-panel`)?.classList.toggle('hidden', !isActive)
+      }
+      if (shouldFocus) document.querySelector(`#edit-${tabName}-tab`)?.focus()
+    },
+
+    initializeEditMenuTabs() {
+      const tabs = [...document.querySelectorAll('.edit-menu-tab')]
+      for (const [index, tab] of tabs.entries()) {
+        tab.addEventListener('click', () => {
+          this.selectEditMenuTab(tab.id.replace('edit-', '').replace('-tab', ''))
+        })
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          let targetIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+          if (event.key === 'Home') {
+            targetIndex = 0
+          }
+          else if (event.key === 'End') {
+            targetIndex = tabs.length - 1
+          }
+          const tabName = tabs[targetIndex].id.replace('edit-', '').replace('-tab', '')
+          this.selectEditMenuTab(tabName, true)
+        })
       }
     },
 

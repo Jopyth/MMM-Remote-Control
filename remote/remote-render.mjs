@@ -74,7 +74,7 @@ function resultList(id, loadingText, emptyText, dataParent = '') {
  * @returns {string} HTML string for the reset button
  */
 function resetButton(id, label) {
-  return `<span id="${id}-reset" class="inline-menu-element hidden button" role="button" aria-label="${label}" tabindex="0"><span class="fa fa-fw fa-undo" aria-hidden="true"></span></span>`
+  return `<button id="${id}-reset" class="inline-menu-element hidden button" type="button" aria-label="${label}" title="${label}"><span class="fa fa-fw fa-undo" aria-hidden="true"></span></button>`
 }
 
 Object.assign(Remote, {
@@ -165,8 +165,17 @@ Object.assign(Remote, {
   renderEditMenu() {
     const t = key => this.translate(key)
     return `<section class="menu-content edit-menu">
-        ${this.renderEditMenuContent()}
-        ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+        <div class="edit-menu-tabs" role="tablist" aria-label="Edit sections">
+          <button id="edit-display-tab" class="edit-menu-tab active" type="button" role="tab" aria-selected="true" aria-controls="edit-display-panel" tabindex="0">${t('DISPLAY_CONTROL_GROUP')}</button>
+          <button id="edit-modules-tab" class="edit-menu-tab" type="button" role="tab" aria-selected="false" aria-controls="edit-modules-panel" tabindex="-1">Module</button>
+        </div>
+        <div id="edit-display-panel" class="edit-menu-tab-panel" role="tabpanel" aria-labelledby="edit-display-tab">
+          ${this.renderEditMenuContent(false)}
+        </div>
+        <div id="edit-modules-panel" class="edit-menu-tab-panel hidden" role="tabpanel" aria-labelledby="edit-modules-tab">
+          ${this.renderEditMenuContent(true)}
+          ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+        </div>
       </section>`
   },
 
@@ -374,13 +383,14 @@ Object.assign(Remote, {
 
   /**
    * Returns HTML for the edit menu content area (sliders, color pickers, action buttons).
+   * @param {boolean} isModulesOnly Whether to render only the module action controls.
    * @returns {string} HTML string for edit menu controls
    */
-  renderEditMenuContent() {
+  renderEditMenuContent(isModulesOnly = false) {
     const t = key => this.translate(key)
 
-    return `<div class="menu-element-container">
-        <div class="action-buttons-row">
+    if (isModulesOnly) {
+      return `<div class="action-buttons-row">
           <div id="save-button" class="button" role="button" aria-label="${t('SAVE')}" tabindex="0">
             <span class="fa fa-fw fa-save" aria-hidden="true"></span>
             <span class="text">${t('SAVE')}</span>
@@ -393,7 +403,10 @@ Object.assign(Remote, {
             <span class="fa fa-fw fa-toggle-off" aria-hidden="true"></span>
             <span class="text">${t('HIDEALL')}</span>
           </div>
-        </div>
+        </div>`
+    }
+
+    return `<div class="menu-element-container">
         <div class="one-line">
           <span class="fa fa-fw fa-sun-o" aria-hidden="true"></span>
           <div id="brightness-container" class="slider-container" data-label="Brightness">
@@ -415,6 +428,7 @@ Object.assign(Remote, {
           </div>
           ${resetButton('zoom', 'Reset zoom')}
         </div>
+        <div class="edit-color-controls">
         <div class="one-line">
           <span class="fa fa-fw fa-adjust" aria-hidden="true"></span>
           <label for="background-color-picker" class="color-label">${t('BACKGROUND_COLOR')}</label>
@@ -426,6 +440,7 @@ Object.assign(Remote, {
           <label for="font-color-picker" class="color-label">${t('FONT_COLOR')}</label>
           <input id="font-color-picker" type="color" value="#ffffff" class="color-picker" aria-label="${t('FONT_COLOR')}" />
           ${resetButton('font-color', 'Reset font color')}
+        </div>
         </div>
       </div>`
   },
