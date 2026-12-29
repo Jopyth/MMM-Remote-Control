@@ -97,7 +97,8 @@ export function registerRemoteMenuRouting(remote = Remote) {
 
     resolveRoute(menuName = 'main-menu') {
       const targetMenu = menuName,
-        isKnownMenu = STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
+        isModuleConfigMenu = /^module-config-\d+$/u.test(targetMenu),
+        isKnownMenu = isModuleConfigMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
       if (isKnownMenu) {
         return {
           targetMenu: targetMenu,

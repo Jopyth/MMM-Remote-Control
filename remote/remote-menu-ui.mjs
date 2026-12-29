@@ -368,6 +368,22 @@ function registerMenuRendering(remote) {
     },
 
     async renderResolvedMenu(newMenu) {
+      if (/^module-config-\d+$/u.test(this.currentMenu) && newMenu !== this.currentMenu) {
+        const isDirty = JSON.stringify(this.getModuleConfigFromUI()) !== JSON.stringify(this.moduleEditorOriginal ?? {})
+        if (isDirty) {
+          const wrapper = document.createElement('div')
+          wrapper.textContent = this.translate('UNSAVED_CHANGES')
+          const continueButton = this.createSymbolText('fa fa-check-circle', this.translate('OK'), () => this.setStatus('none'))
+          const discardButton = this.createSymbolText('fa fa-warning', this.translate('DISCARD'), () => {
+            this.moduleEditorOriginal = this.getModuleConfigFromUI()
+            this.setStatus('none')
+            this.navigateToMenu(newMenu)
+          })
+          wrapper.append(continueButton, discardButton)
+          this.setStatus(false, false, wrapper)
+          return
+        }
+      }
       if (this.currentMenu === 'settings-menu') {
         // Check for unsaved changes
         const changes = this.deletedModules.length + this.changedModules.length
@@ -442,6 +458,9 @@ function registerMenuRendering(remote) {
       this.loadButtons(this.buttons)
 
       await MENU_SIDE_EFFECTS[newMenu]?.call(this)
+      if (/^module-config-\d+$/u.test(newMenu)) {
+        await this.renderModuleConfigEditor(Number(newMenu.slice('module-config-'.length)))
+      }
 
       this.setStatus('none')
 
@@ -493,6 +512,10 @@ function registerHeaderAndNavigation(remote) {
 
         const key = menuName || this.currentMenu || 'main-menu',
           titleKey = this.getMenuTitleKey(key)
+        if (/^module-config-\d+$/u.test(key)) {
+          headerTitleElement.textContent = this.currentConfig?.module || this.translate('CONFIGURE_MENU_NAME')
+          return
+        }
         let titleText = titleKey
           ? this.translate(titleKey)
           : null

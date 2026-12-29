@@ -86,6 +86,7 @@ Object.assign(Remote, {
    * @returns {string} HTML string for the menu
    */
   renderMenu(menuName) {
+    if (/^module-config-\d+$/u.test(menuName)) return this.renderModuleConfigMenu()
     const renderers = {
       'main-menu': () => this.renderMainMenu(),
       'power-menu': () => this.renderPowerMenu(),
@@ -150,6 +151,12 @@ Object.assign(Remote, {
         ${this.renderEditMenuContent()}
         ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
       </section>`
+  },
+
+  renderModuleConfigMenu() {
+    return `<section class="menu-content module-config-page">
+      <div class="module-config-editor"></div>
+    </section>`
   },
 
   /**

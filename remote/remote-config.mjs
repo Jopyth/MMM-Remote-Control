@@ -677,7 +677,7 @@ Object.assign(
 
     async appendConfigMenu(index, wrapper) {
       const menuDiv = document.createElement('div')
-      menuDiv.className = 'fixed-size sub-menu'
+      menuDiv.className = 'fixed-size sub-menu module-config-toolbar'
       const moduleName = this.currentConfig.module
       const helpUrl = await this.getModuleUrl(moduleName)
         || `https://github.com/MagicMirrorOrg/MagicMirror/tree/master/defaultmodules/${encodeURIComponent(moduleName)}`
@@ -689,14 +689,18 @@ Object.assign(
           window.open(helpUrl, '_blank')
         },
       )
+      help.setAttribute('aria-label', this.translate('HELP'))
+      help.title = this.translate('HELP')
       menuDiv.append(help)
       const undo = this.createSymbolText(
         'fa fa-fw fa-undo',
         this.translate('RESET'),
         () => {
-          this.createConfigPopup(index)
+          this.renderModuleConfigEditor(index)
         },
       )
+      undo.setAttribute('aria-label', this.translate('RESET'))
+      undo.title = this.translate('RESET')
       menuDiv.append(undo)
       const save = this.createSymbolText(
         'fa fa-fw fa-save',
@@ -709,28 +713,21 @@ Object.assign(
             passwordInput?.reportValidity()
             return
           }
-          this.clearSaveButtonDirty('.config-popup-save-button')
+          this.clearSaveButtonDirty('.config-editor-save-button')
           this.savedData.config.modules[index] = candidate
           this.changedModules.push(index)
-          this.refreshConfigSaveState()
-          const parent = document.getElementById(`edit-module-${index}`).parentNode
-          if (parent.childElementCount === 2) {
-            const secondChild = parent.firstElementChild?.nextElementSibling
-
-            parent.insertBefore(
-              this.createChangedWarning(),
-              secondChild,
-            )
-          }
-          this.closePopup()
+          this.moduleEditorOriginal = structuredClone(candidate)
+          this.saveConfig()
         },
       )
-      save.classList.add('config-popup-save-button')
+      save.classList.add('config-editor-save-button')
+      save.setAttribute('aria-label', this.translate('SAVE'))
+      save.title = this.translate('SAVE')
       menuDiv.append(save)
       const updatePopupSaveState = () => {
         const original = this.configModulesOriginal?.[index] ?? {}
         const isDirty = JSON.stringify(this.getModuleConfigFromUI()) !== JSON.stringify(original)
-        const button = wrapper.querySelector('.config-popup-save-button')
+        const button = wrapper.querySelector('.config-editor-save-button')
         button?.classList.toggle('save-button-dirty', isDirty)
       }
       wrapper.addEventListener('input', updatePopupSaveState)
@@ -850,24 +847,34 @@ Object.assign(
     },
 
     async openRemoteControlSettings() {
-      this.skipHashChange = true
-      location.hash = 'settings-menu'
-      await this.showMenu('settings-menu')
-      this.selectSettingsTab('modules')
       const index = this.savedData?.config?.modules?.findIndex(module_ => module_.module === 'MMM-Remote-Control') ?? -1
       if (index >= 0) await this.createConfigPopup(index)
     },
 
     async createConfigPopup(index) {
+      this.navigateToMenu(`module-config-${Number(index)}`)
+    },
+
+    async renderModuleConfigEditor(index) {
       if (typeof index === 'string') {
         index = Number.parseInt(index)
       }
 
+      if (!this.savedData?.config?.modules) {
+        const { data } = await this.loadList('module-config-editor', 'config')
+        this.savedData.config = data
+        this.configModulesOriginal = structuredClone(data.modules)
+        this.deletedModules ??= []
+      }
       const moduleData = this.savedData.config.modules,
         data = moduleData[index]
+      if (!data) {
+        this.navigateToMenu('settings-menu')
+        return
+      }
 
       const metadata = await this.getModuleConfigMetadata(data.module)
-      this.currentConfig = data
+      this.currentConfig = structuredClone(data)
       this.currentConfigDefaults = metadata.defaults
       this.currentConfigSchema = metadata.schema
       if (!('header' in this.currentConfig)) {
@@ -877,7 +884,9 @@ Object.assign(
         this.currentConfig.position = ''
       }
 
-      const wrapper = this.getPopupContent()
+      const wrapper = document.querySelector('.module-config-editor')
+      if (!wrapper) return
+      wrapper.replaceChildren()
 
       const title = document.createElement('div'),
         subtitle = document.createElement('div')
@@ -906,7 +915,8 @@ Object.assign(
       moduleInput.disabled = true
       moduleInput.classList.add('disabled')
 
-      this.showPopup()
+      this.moduleEditorOriginal = structuredClone(this.getModuleConfigFromUI())
+      this.updateHeaderTitle(`module-config-${index}`)
     },
 
     createChangedWarning() {
@@ -1414,7 +1424,9 @@ Object.assign(
       if (result.success) {
         document.querySelector('#save-config')?.classList.remove('highlight')
         this.clearSaveButtonDirty('#save-config')
+        this.clearSaveButtonDirty('.config-editor-save-button')
         this.offerReload(this.translate('DONE'))
+        if (/^module-config-\d+$/u.test(this.currentMenu)) this.navigateToMenu('settings-menu')
       }
       else {
         this.setStatus('error')

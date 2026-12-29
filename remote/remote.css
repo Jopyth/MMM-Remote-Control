@@ -1487,6 +1487,28 @@ nav.notification-menu {
   }
 }
 
+.module-config-page {
+  width: min(1100px, 95%);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.module-config-editor {
+  width: 100%;
+  min-width: 0;
+}
+
+.module-config-toolbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  margin-inline: 0;
+  box-sizing: border-box;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.94);
+  backdrop-filter: var(--backdrop-blur);
+}
+
 .popup-contents {
   padding: 2.5rem 1.25rem 1.5rem;
   display: flex;
@@ -1576,6 +1598,21 @@ nav.notification-menu {
 }
 
 @media (max-width: 480px) {
+  .module-config-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .module-config-toolbar > .button {
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .module-config-toolbar > .button .symbol-text-padding {
+    display: none;
+  }
+
   .add-input-wrapper .config-add-button-text {
     display: none;
   }
