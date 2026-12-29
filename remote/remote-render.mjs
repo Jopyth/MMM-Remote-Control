@@ -87,6 +87,7 @@ Object.assign(Remote, {
    */
   renderMenu(menuName) {
     if (/^module-config-\d+$/u.test(menuName)) return this.renderModuleConfigMenu()
+    if (/^module-details-\d+$/u.test(menuName)) return this.renderModuleDetailsMenu()
     if (/^backup-diff-\d+$/u.test(menuName)) return this.renderBackupDiffMenu()
     const renderers = {
       'main-menu': () => this.renderMainMenu(),
@@ -177,6 +178,16 @@ Object.assign(Remote, {
           ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
         </div>
       </section>`
+  },
+
+  renderModuleDetailsMenu() {
+    return `<section class="menu-content module-details-page">
+      <div class="module-details-loading route-state">
+        <span class="fa fa-fw fa-spinner fa-pulse" aria-hidden="true"></span>
+        <span class="text">${this.translate('LOADING')}</span>
+      </div>
+      <div class="module-details-content hidden"></div>
+    </section>`
   },
 
   renderModuleConfigMenu() {

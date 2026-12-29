@@ -499,6 +499,9 @@ function registerMenuRendering(remote) {
       if (/^module-config-\d+$/u.test(newMenu)) {
         await this.renderModuleConfigEditor(Number(newMenu.slice('module-config-'.length)))
       }
+      if (/^module-details-\d+$/u.test(newMenu)) {
+        await this.renderModuleDetails(Number(newMenu.slice('module-details-'.length)))
+      }
       if (/^backup-diff-\d+$/u.test(newMenu)) {
         await this.loadBackupDiff(Number(newMenu.slice('backup-diff-'.length)))
       }
@@ -557,6 +560,11 @@ function registerHeaderAndNavigation(remote) {
           const index = Number(key.slice('module-config-'.length))
           const moduleName = this.currentConfig?.module || this.savedData?.config?.modules?.[index]?.module || this.translate('CONFIGURE_MENU_NAME')
           headerTitleElement.textContent = `${moduleName} (#${index + 1})`
+          return
+        }
+        if (/^module-details-\d+$/u.test(key)) {
+          const index = Number(key.slice('module-details-'.length))
+          headerTitleElement.textContent = this.savedData?.moduleAvailable?.[index]?.name || this.translate('ADD_MODULE')
           return
         }
         if (key === 'backup-menu') {

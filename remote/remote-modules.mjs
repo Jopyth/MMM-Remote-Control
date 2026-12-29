@@ -43,10 +43,17 @@ Object.assign(
         return
       }
 
-      const bgElement = document.getElementById(`install-module-${result.index}`)
-      bgElement.firstChild.className = 'fa fa-fw fa-check-circle'
       this.savedData.moduleAvailable[result.index].installed = true
-      this.createAddingPopup(result.index)
+      const activeMenu = this.getCurrentHashMenu()
+      if (/^module-details-\d+$/u.test(activeMenu)) {
+        this.renderModuleDetails(result.index)
+        return
+      }
+
+      const bgElement = document.getElementById(`install-module-${result.index}`)
+      if (bgElement?.firstChild) {
+        bgElement.firstChild.className = 'fa fa-fw fa-check-circle'
+      }
     },
 
     getVisibilityStatus(data) {
@@ -360,78 +367,76 @@ Object.assign(
     },
 
     createAddingPopup(index) {
-      if (typeof index === 'string') {
-        index = Number.parseInt(index)
+      this.navigateToMenu(`module-details-${Number.parseInt(index)}`)
+    },
+
+    async renderModuleDetails(index) {
+      let data = this.savedData.moduleAvailable?.[index]
+      if (!data) {
+        const { data: modules } = await this.loadList('module-details', 'moduleAvailable')
+        data = modules[index]
       }
 
-      const data = this.savedData.moduleAvailable[index],
-        wrapper = this.getPopupContent()
+      const loading = document.querySelector('.module-details-loading')
+      const content = document.querySelector('.module-details-content')
+      if (!content) return
+      if (!data) {
+        loading?.replaceChildren(document.createTextNode(this.translate('NO_MODULES_LOADED')))
+        return
+      }
 
-      const title = document.createElement('div'),
-        subtitle = document.createElement('div'),
-        description = document.createElement('div')
-      title.className = 'bright title'
+      content.replaceChildren()
+      const heading = document.createElement('div')
+      heading.className = 'module-details-heading'
+      const title = document.createElement('h2')
       title.textContent = data.name ?? ''
-      subtitle.className = 'subtitle small'
-      subtitle.textContent = `${this.translate('BY')} ${data.maintainer ?? ''}`
-      description.className = 'small flex-fill'
+      const maintainer = document.createElement('p')
+      maintainer.className = 'module-details-maintainer'
+      maintainer.textContent = `${this.translate('BY')} ${data.maintainer ?? ''}`
+      const status = document.createElement('span')
+      status.className = 'module-details-status'
+      status.classList.add(data.installed ? 'installed' : 'available')
+      status.textContent = this.translate(data.installed ? 'INSTALLED' : 'AVAILABLE')
+      heading.append(title, maintainer, status)
+
+      const description = document.createElement('p')
+      description.className = 'module-details-description'
       description.textContent = data.description ?? ''
-      wrapper.append(
-        title,
-        subtitle,
-        description,
-      )
+      description.hidden = !data.description
 
-      const footer = document.createElement('div')
-      footer.className = 'fixed-size sub-menu'
-
+      const actions = document.createElement('div')
+      actions.className = 'module-details-actions'
       if (data.installed) {
-        const add = this.createSymbolText(
+        actions.append(this.createSymbolText(
           'fa fa-fw fa-plus',
           this.translate('ADD_THIS'),
           () => {
-            this.closePopup()
             this.addModule = data.name
             this.navigateToMenu('settings-menu')
           },
-        )
-        footer.append(add)
-      }
-
-      if (data.installed) {
-        footer.append(this.createSymbolText(
-          'fa fa-fw fa-check-circle',
-          this.translate('INSTALLED'),
         ))
       }
       else {
         const download = this.createSymbolText(
           'fa fa-fw fa-download',
           this.translate('DOWNLOAD'),
-          () => {
-            this.install(
-              data.url,
-              index,
-            )
-          },
+          () => this.install(data.url, index),
         )
         download.id = 'download-button'
-        footer.append(download)
+        actions.append(download)
+      }
+      if (data.url) {
+        actions.append(this.createSymbolText(
+          'fa fa-fw fa-github',
+          this.translate('CODE_LINK'),
+          () => window.open(data.url, '_blank'),
+        ))
       }
 
-      const githubElement = this.createSymbolText(
-        'fa fa-fw fa-github',
-        this.translate('CODE_LINK'),
-        () => {
-          window.open(
-            data.url,
-            '_blank',
-          )
-        },
-      )
-      footer.append(githubElement)
-      wrapper.append(footer)
-      this.showPopup()
+      content.append(heading, description, actions)
+      loading?.classList.add('hidden')
+      content.classList.remove('hidden')
+      this.updateHeaderTitle(`module-details-${index}`)
     },
 
     async loadModulesToAdd() {

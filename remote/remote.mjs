@@ -48,6 +48,10 @@ const buttons = {
       Remote.navigateToMenu('settings-menu')
       return
     }
+    if (/^module-details-\d+$/u.test(activeMenu)) {
+      Remote.navigateToMenu('add-module-menu')
+      return
+    }
     if (/^backup-diff-\d+$/u.test(activeMenu)) {
       Remote.navigateToMenu('backup-menu')
       return

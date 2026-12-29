@@ -100,8 +100,9 @@ export function registerRemoteMenuRouting(remote = Remote) {
     resolveRoute(menuName = 'main-menu') {
       const targetMenu = menuName,
         isModuleConfigMenu = /^module-config-\d+$/u.test(targetMenu),
+        isModuleDetailsMenu = /^module-details-\d+$/u.test(targetMenu),
         isBackupDiffMenu = /^backup-diff-\d+$/u.test(targetMenu),
-        isKnownMenu = isModuleConfigMenu || isBackupDiffMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
+        isKnownMenu = isModuleConfigMenu || isModuleDetailsMenu || isBackupDiffMenu || STATIC_MENU_NAMES.has(targetMenu) || Boolean(this.findDynamicMenuData(targetMenu))
       if (isKnownMenu) {
         return {
           targetMenu: targetMenu,
