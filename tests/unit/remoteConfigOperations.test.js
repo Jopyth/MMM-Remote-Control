@@ -210,6 +210,45 @@ describe('remote config operation builder', () => {
     }
   })
 
+  test('restore config uses local row busy state without global loading overlay', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    document.body.innerHTML = '<table><tr><td><button class="backup-action"><span class="fa fa-history"></span></button></td></tr></table>'
+    const originalSend = Remote.sendSocketNotification
+    const originalSetStatus = Remote.setStatus
+    const originalLoad = Remote.loadBackupManager
+    const button = document.querySelector('.backup-action')
+    let didShowGlobalLoading = false
+    let notification
+    Remote.sendSocketNotification = (name, payload) => { notification = { name, payload } }
+    Remote.setStatus = (status) => { didShowGlobalLoading ||= status === 'loading' }
+    Remote.loadBackupManager = () => {}
+
+    try {
+      Remote.restoreConfig('2026-12-29T00:00:00Z', button)
+      assert.equal(notification.name, 'UNDO_CONFIG')
+      assert.equal(button.getAttribute('aria-busy'), 'true')
+      assert.equal(button.closest('tr').classList.contains('restoring'), true)
+      assert.equal(didShowGlobalLoading, false)
+
+      Remote.handleSaveConfig({ success: true })
+      assert.equal(button.closest('tr').classList.contains('restoring'), false)
+      assert.equal(Remote.restoreButton, undefined)
+    }
+    finally {
+      Remote.sendSocketNotification = originalSend
+      Remote.setStatus = originalSetStatus
+      Remote.loadBackupManager = originalLoad
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
   test('waits for config data before saving', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')

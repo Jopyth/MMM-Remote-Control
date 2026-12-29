@@ -82,6 +82,14 @@
   background: rgba(74, 158, 255, 0.15);
 }
 
+.backup-table tr.restoring {
+  background: rgba(74, 158, 255, 0.18);
+}
+
+.backup-table tr.restoring .backup-action {
+  opacity: 0.72;
+}
+
 .backup-actions {
   display: flex;
   gap: 0.35em;

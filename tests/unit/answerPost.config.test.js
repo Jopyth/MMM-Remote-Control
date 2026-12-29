@@ -101,6 +101,8 @@ describe('answerPost config persistence', () => {
   test('rotates oldest backup and writes new config', async () => {
     const helper = freshHelper()
     helper.validateConfigSource = async () => {}
+    let clearedSessions = 0
+    helper.webSessions = { clear: () => { clearedSessions += 1 } }
     // The actual path configManager will resolve to
     const expectedConfigPath = path.resolve(__dirname, '../../../../config/config.js')
 
@@ -165,6 +167,7 @@ describe('answerPost config persistence', () => {
     assert.match(written.contents, /foo: "bar"/u)
     assert.equal(data.backup, path.resolve('config/config.js.backup3'))
     assert.deepEqual(data.data, payload)
+    assert.equal(clearedSessions, 0)
   })
 
   test('aborts when no backup slot available', async () => {

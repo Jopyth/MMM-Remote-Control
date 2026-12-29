@@ -40,16 +40,19 @@ addEventListener('install', (event) => {
   })())
 })
 
-// Cache and return requests
+// Keep app assets fresh while retaining an offline fallback.
 addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') {
-    return
-  }
+  if (event.request.method !== 'GET') return
 
   event.respondWith((async () => {
-    const response = await caches.match(event.request)
-    // Cache hit - return response
-    return response || fetch(event.request)
+    try {
+      return await fetch(event.request, { cache: 'no-store' })
+    }
+    catch (error) {
+      const response = await caches.match(event.request)
+      if (response) return response
+      throw error
+    }
   })())
 })
 

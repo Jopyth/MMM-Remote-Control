@@ -1174,7 +1174,9 @@ Object.assign(
       target.replaceChildren()
       target.setAttribute('aria-busy', 'true')
       try {
-        const response = await fetch('./api/backups')
+        const response = await fetch('./api/backups', {
+          cache: 'no-store',
+        })
         const result = await this.parseBackupResponse(response)
         this.renderBackupManager(result.data, target)
       }
@@ -1188,8 +1190,14 @@ Object.assign(
     },
 
     handleRestoreConfigMenu(result) {
-      if (result.success) this.restoreConfigMenu()
-      else this.setStatus('error')
+      this.clearRestoreBusyState()
+      if (result.success) {
+        this.setStatus('success', this.translate('DONE'))
+        this.restoreConfigMenu()
+      }
+      else {
+        this.setStatus('error', result.info || this.translate('ERROR'))
+      }
     },
 
     createBackupAction(label, symbol, handler) {
@@ -1233,8 +1241,10 @@ Object.assign(
             if (nextName !== null) await this.updateBackup(backup.id, { name: nextName })
           }),
           this.createBackupAction('View diff', 'fa-code', () => this.showBackupDiff(backup.id, backup.name || `Backup ${backup.id}`)),
-          this.createBackupAction(this.translate('RESTORE'), 'fa-history', () => {
-            if (globalThis.confirm(`Restore ${backup.name || `Backup ${backup.id}`}?`)) this.restoreConfig(backup.createdAt)
+          this.createBackupAction(this.translate('RESTORE'), 'fa-history', (event) => {
+            if (globalThis.confirm(`Restore ${backup.name || `Backup ${backup.id}`}?`)) {
+              this.restoreConfig(backup.createdAt, event.currentTarget)
+            }
           }),
         )
         row.append(created, name, size, actions)
@@ -1253,6 +1263,10 @@ Object.assign(
       catch {
         throw new Error(`Backup API returned invalid JSON (HTTP ${response.status}).`)
       }
+      if (response.status === 401 || response.status === 403) {
+        await this.authenticate()
+        throw new Error(this.authText('AUTH_FAILED'))
+      }
       if (!response.ok || !result.success) {
         throw new Error(result.message || `Backup request failed (HTTP ${response.status}).`)
       }
@@ -1265,6 +1279,7 @@ Object.assign(
       try {
         const response = await fetch(`./api/backups/${id}`, {
           method: ['PAT', 'CH'].join(''),
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(changes),
         })
@@ -1303,7 +1318,9 @@ Object.assign(
       target.replaceChildren()
       target.setAttribute('aria-busy', 'true')
       try {
-        const response = await fetch(`./api/backups/${id}/diff`)
+        const response = await fetch(`./api/backups/${id}/diff`, {
+          cache: 'no-store',
+        })
         const result = await this.parseBackupResponse(response)
         const content = document.createElement('section')
         content.className = 'backup-diff-view'
@@ -1334,13 +1351,27 @@ Object.assign(
       }
     },
 
-    restoreConfig(date) {
+    restoreConfig(date, trigger) {
       // Prevent saving before current saving is finished
-      if (this.saving) {
-        return
-      }
+      if (this.saving) return
       this.saving = true
-      this.setStatus('loading')
+      clearTimeout(this.restoreBusyTimeout)
+      this.restoreButton = trigger
+      const row = trigger?.closest('tr')
+      row?.classList.add('restoring')
+      row?.setAttribute('aria-busy', 'true')
+      if (trigger) {
+        trigger.disabled = true
+        trigger.setAttribute('aria-busy', 'true')
+        trigger.querySelector('.fa')?.classList.replace('fa-history', 'fa-spinner')
+        trigger.querySelector('.fa')?.classList.add('fa-pulse')
+      }
+
+      this.restoreBusyTimeout = setTimeout(() => {
+        this.saving = false
+        this.clearRestoreBusyState()
+        this.setStatus('error', this.translate('ERROR'))
+      }, 30_000)
 
       this.sendSocketNotification(
         'UNDO_CONFIG',
@@ -1363,6 +1394,18 @@ Object.assign(
         button.classList.toggle('saving', isBusy)
         button.setAttribute('aria-busy', String(isBusy))
       }
+    },
+
+    clearRestoreBusyState() {
+      clearTimeout(this.restoreBusyTimeout)
+      const row = this.restoreButton?.closest('tr')
+      this.restoreButton?.removeAttribute('aria-busy')
+      if (this.restoreButton) this.restoreButton.disabled = false
+      this.restoreButton?.querySelector('.fa')?.classList.replace('fa-spinner', 'fa-history')
+      this.restoreButton?.querySelector('.fa')?.classList.remove('fa-pulse')
+      row?.removeAttribute('aria-busy')
+      row?.classList.remove('restoring')
+      this.restoreButton = undefined
     },
 
     renderConfigSaveNotice(message, options = {}) {
@@ -1499,9 +1542,17 @@ Object.assign(
     handleSaveConfig(result) {
       clearTimeout(this.configSaveTimeout)
       this.setConfigSaveBusy(false)
+      const isRestore = Boolean(this.restoreButton)
+      this.clearRestoreBusyState()
       this.saving = false
       if (!result.success) {
-        this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
+        if (isRestore) this.setStatus('error', result.info || this.translate('ERROR'))
+        else this.renderConfigSaveNotice(this.translate('ERROR'), { error: true })
+        return
+      }
+      if (isRestore) {
+        this.setStatus('success', this.translate('DONE'))
+        this.loadBackupManager()
         return
       }
 

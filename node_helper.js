@@ -382,10 +382,18 @@ module.exports = NodeHelper.create({
       hasBackup = true
       await this.writeConfigAtomically(configPath, configContent, configStats.mode)
       await backupManager.clearBackupMetadata(backupSlot.slot)
+      const previousAuth = {
+        apiKey: this.apiKey,
+        remotePassword: this.remotePassword,
+        secureEndpoints: this.secureEndpoints,
+      }
       this.configOnHd = newConfig
       this.thisConfig = newConfig.modules.find(module_ => module_.module === 'MMM-Remote-Control')?.config || {}
       this.getApiKey()
-      this.webSessions?.clear()
+      const hasAuthChanged = previousAuth.apiKey !== this.apiKey
+        || previousAuth.remotePassword !== this.remotePassword
+        || previousAuth.secureEndpoints !== this.secureEndpoints
+      if (hasAuthChanged) this.webSessions?.clear()
 
       query.data = 'config_update'
       Log.info('Saved new config!')

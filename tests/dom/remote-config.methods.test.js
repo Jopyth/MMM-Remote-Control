@@ -498,6 +498,26 @@ describe('backup manager requests', () => {
     )
   })
 
+  test('rechecks authentication after a forbidden backup request', async () => {
+    const originalAuthenticate = Remote.authenticate
+    let authenticationChecks = 0
+    Remote.authenticate = async () => {
+      authenticationChecks += 1
+      return false
+    }
+
+    try {
+      await assert.rejects(
+        Remote.parseBackupResponse(Response.json({ success: false, message: 'Forbidden' }, { status: 403 })),
+        /Authentication failed/u,
+      )
+      assert.equal(authenticationChecks, 1)
+    }
+    finally {
+      Remote.authenticate = originalAuthenticate
+    }
+  })
+
   test('renders aligned backup and current lines side by side', async () => {
     const originalFetch = fetch
     const originalNavigateToMenu = Remote.navigateToMenu

@@ -48,6 +48,15 @@ describe('basePath-safe remote asset paths', () => {
     assert.equal(urls.some(value => value.startsWith('/')), false)
   })
 
+  test('service worker uses network-first requests with offline fallback', () => {
+    const serviceWorker = fs.readFileSync(path.resolve(__dirname, '../../service-worker.js'), 'utf8')
+    const networkIndex = serviceWorker.indexOf('fetch(event.request')
+    const cacheIndex = serviceWorker.indexOf('caches.match(event.request)')
+
+    assert.ok(networkIndex !== -1)
+    assert.ok(cacheIndex > networkIndex)
+  })
+
   test('service worker cache name matches the package version', () => {
     const serviceWorker = fs.readFileSync(path.resolve(__dirname, '../../service-worker.js'), 'utf8')
     const { version } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf8'))
