@@ -208,6 +208,25 @@ body {
   box-sizing: border-box;
 }
 
+body.remote-auth-screen .header {
+  width: min(420px, calc(100% - 24px));
+  max-width: none;
+  min-height: 72px;
+  height: 72px;
+  margin-bottom: 0;
+  padding: 0 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--border-radius) * 2);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-subtle);
+  backdrop-filter: var(--backdrop-blur);
+}
+
+body.remote-auth-screen .main-content {
+  align-items: center;
+  justify-content: flex-start;
+}
+
 .header-title {
   flex: 1;
   text-align: center;
@@ -623,34 +642,82 @@ a {
 }
 
 .remote-login {
-  width: min(100%, 420px);
-  margin: 12vh auto 0;
+  position: relative;
+  width: min(420px, calc(100% - 24px));
+  max-width: 100%;
+  margin: clamp(28px, 8vh, 72px) auto 0;
   display: grid;
-  gap: var(--spacing-lg);
+  gap: 16px;
+  box-sizing: border-box;
+  padding: 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: calc(var(--border-radius) * 2);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-elevated);
+  backdrop-filter: var(--backdrop-blur);
 }
 
 .remote-login h1 {
-  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  color: var(--text-color-bright);
   font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.remote-login h1 .fa {
+  color: var(--accent-color);
+  font-size: 0.8em;
+}
+
+.remote-login label {
+  color: var(--text-color-medium);
 }
 
 .remote-login input,
 .remote-login button {
   min-height: 48px;
   box-sizing: border-box;
-  border: 1px solid #999;
-  background: var(--bg-color-base);
-  color: #fff;
+  border: 1px solid var(--border-color-light);
+  color: var(--text-color-bright);
   font: inherit;
+  border-radius: var(--border-radius);
 }
 
 .remote-login input {
   width: 100%;
-  padding: 8px 12px;
+  padding: 10px 12px;
+  background: var(--bg-color-base);
+}
+
+.remote-login input:focus {
+  border-color: var(--accent-color);
+  box-shadow: var(--accent-glow);
+  outline: none;
 }
 
 .remote-login button {
+  border-color: var(--accent-color);
+  background: rgba(74, 158, 255, 0.08);
+  box-shadow: var(--shadow-subtle), var(--accent-glow);
   cursor: pointer;
+  font-weight: 400;
+}
+
+.remote-login button:hover,
+.remote-login button:focus-visible {
+  background: rgba(74, 158, 255, 0.16);
+  outline: 2px solid var(--accent-color);
+  outline-offset: var(--focus-offset);
+}
+
+.remote-login button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .remote-logout {
@@ -664,11 +731,16 @@ a {
 .remote-login-warning,
 .remote-default-password-warning,
 .remote-unsecure-warning {
-  padding: var(--spacing-md);
-  border: 1px solid #c62828;
-  background: #b71c1c;
-  color: #fff;
-  font-weight: bold;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 110, 110, 0.34);
+  border-left: 3px solid #e45757;
+  background: rgba(116, 30, 30, 0.74);
+  color: #ffd8d8;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .remote-default-password-warning,
@@ -682,6 +754,51 @@ a {
 .remote-login-error {
   min-height: 24px;
   color: #ff8a80;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  body.remote-auth-screen .header {
+    width: calc(100% - 24px);
+    min-height: 64px;
+    height: 64px;
+  }
+
+  .remote-login {
+    width: calc(100% - 24px);
+    margin-top: clamp(20px, 4vh, 40px);
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .remote-login h1 {
+    font-size: 24px;
+  }
+
+  .remote-login label,
+  .remote-login input,
+  .remote-login button {
+    font-size: 16px;
+  }
+
+  .remote-login input,
+  .remote-login button {
+    min-height: 48px;
+    width: 100%;
+  }
+
+  .remote-login-warning,
+  .remote-default-password-warning,
+  .remote-unsecure-warning {
+    font-size: 14px;
+  }
+}
+
+@media (max-height: 540px) {
+  .remote-login {
+    margin-top: 12px;
+    gap: 8px;
+  }
 }
 
 .module-filter {

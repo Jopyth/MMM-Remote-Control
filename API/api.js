@@ -257,7 +257,7 @@ module.exports = {
     const passwordMatches = Boolean(this.remotePassword) && isSecureEqual(credential, this.remotePassword)
     if (!passwordMatches) {
       this.recordLoginAttempt(attempt, false)
-      response.status(401).json({ success: false, message: 'Invalid credential.' })
+      response.status(401).json({ success: false, code: 'invalid-credential', message: 'Invalid credential.' })
       return
     }
 

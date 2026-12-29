@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Buka",
   "AUTH_FAILED": "Autentikasi gagal.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "Kata sandi jarak jauh terlalu pendek. Gunakan minimal 6 karakter. Kata sandi bawaan 123456 tetap aktif sampai diubah.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "Kata sandi bawaan 123456 aktif. Atur remotePassword Anda sekarang.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Kata sandi bawaan 123456 aktif. Atur remotePassword Anda setelah masuk.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Peringatan keamanan: kata sandi bawaan 123456 aktif. Atur remotePassword Anda sendiri.",
   "AUTH_UNSECURE_BANNER": "Peringatan keamanan: secureEndpoints dinonaktifkan. Mode ini tidak digunakan lagi dan tidak aman; akses jarak jauh tidak diautentikasi.",
   "AUTH_LOCK": "Kunci",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Tersedia",
   "MODULE_FILTER": "Filter modul",
   "ADD_TO_CONFIG": "Tambahkan ke konfigurasi",
-  "INSTALL": "Pasang"
+  "INSTALL": "Pasang",
+  "AUTH_INVALID_CREDENTIAL": "Kredensial tidak valid.",
+  "AUTH_PASSWORD_TOO_SHORT": "Gunakan setidaknya 6 karakter."
 }

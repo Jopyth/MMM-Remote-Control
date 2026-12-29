@@ -63,6 +63,18 @@ describe('API web session authentication', () => {
     assert.equal(protectedResponse.status, 200)
   })
 
+  test('invalid credentials return a stable translation code', async () => {
+    const response = await fetch(`${baseUrl}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: 'wrong-password' }),
+    })
+    const result = await response.json()
+
+    assert.equal(response.status, 401)
+    assert.equal(result.code, 'invalid-credential')
+  })
+
   test('logout invalidates the web session', async () => {
     const login = await fetch(`${baseUrl}/auth/login`, {
       method: 'POST',

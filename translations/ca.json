@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Desbloqueja",
   "AUTH_FAILED": "L'autenticació ha fallat.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "La contrasenya remota és massa curta. Utilitza almenys 6 caràcters. La contrasenya predeterminada 123456 continuarà activa.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "La contrasenya predeterminada 123456 està activa. Configura ara un remotePassword propi.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "La contrasenya predeterminada 123456 està activa. Configura un remotePassword propi després d’iniciar sessió.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Avís de seguretat: la contrasenya predeterminada 123456 està activa. Configura un remotePassword propi.",
   "AUTH_UNSECURE_BANNER": "Avís de seguretat: secureEndpoints està desactivat. Aquest mode és obsolet i insegur; l’accés remot no està autenticat.",
   "AUTH_LOCK": "Bloqueja",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Disponible",
   "MODULE_FILTER": "Filtre de mòduls",
   "ADD_TO_CONFIG": "Afegeix a la configuració",
-  "INSTALL": "Instal·la"
+  "INSTALL": "Instal·la",
+  "AUTH_INVALID_CREDENTIAL": "Credencial no vàlida.",
+  "AUTH_PASSWORD_TOO_SHORT": "Fes servir almenys 6 caràcters."
 }

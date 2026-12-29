@@ -45,8 +45,10 @@ Object.assign(
         AUTH_REMOTE_PASSWORD_LABEL: 'Remote password (at least 6 characters)',
         AUTH_UNLOCK: 'Unlock',
         AUTH_FAILED: 'Authentication failed.',
+        AUTH_INVALID_CREDENTIAL: 'Invalid credential.',
+        AUTH_PASSWORD_TOO_SHORT: 'Please use at least 6 characters.',
         AUTH_DEFAULT_PASSWORD_INVALID: 'Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.',
-        AUTH_DEFAULT_PASSWORD_LOGIN: 'Default password 123456 is active. Configure your own remotePassword now.',
+        AUTH_DEFAULT_PASSWORD_LOGIN: 'Default password 123456 is active. Configure your own remotePassword after signing in.',
         AUTH_DEFAULT_PASSWORD_BANNER: 'Security warning: default password 123456 is active. Configure your own remotePassword.',
         AUTH_UNSECURE_BANNER: 'Security warning: secureEndpoints is disabled. This mode is deprecated and insecure; remote access is unauthenticated.',
         AUTH_LOCK: 'Lock',
@@ -56,6 +58,7 @@ Object.assign(
     },
 
     renderLogin(status) {
+      document.body.classList.add('remote-auth-screen')
       if (!status.acceptsRemotePassword) {
         this.renderLoginError(this.authText('AUTH_CONFIGURE_CREDENTIAL'))
         return
@@ -70,7 +73,12 @@ Object.assign(
       const error = document.createElement('div')
 
       form.className = 'remote-login'
-      title.textContent = 'Remote Control'
+      const titleIcon = document.createElement('span')
+      titleIcon.className = 'fa fa-fw fa-lock'
+      titleIcon.setAttribute('aria-hidden', 'true')
+      const titleText = document.createElement('span')
+      titleText.textContent = 'Remote Control'
+      title.append(titleIcon, titleText)
       if (status.defaultRemotePassword) {
         const warning = document.createElement('div')
         warning.className = 'remote-login-warning'
@@ -91,6 +99,16 @@ Object.assign(
       input.minLength = 6
       input.required = true
       input.autofocus = true
+      input.addEventListener('input', () => {
+        input.setCustomValidity(input.value.length > 0 && input.value.length < 6
+          ? this.authText('AUTH_PASSWORD_TOO_SHORT')
+          : '')
+      })
+      input.addEventListener('invalid', () => {
+        if (input.value.length > 0 && input.value.length < 6) {
+          input.setCustomValidity(this.authText('AUTH_PASSWORD_TOO_SHORT'))
+        }
+      })
       button.type = 'submit'
       button.textContent = this.authText('AUTH_UNLOCK')
       error.className = 'remote-login-error'
@@ -109,7 +127,12 @@ Object.assign(
             body: JSON.stringify({ credential: input.value }),
           })
           const result = await response.json()
-          if (!response.ok) throw new Error(result.message || this.authText('AUTH_FAILED'))
+          if (!response.ok) {
+            const message = result.code === 'invalid-credential'
+              ? this.authText('AUTH_INVALID_CREDENTIAL')
+              : result.message || this.authText('AUTH_FAILED')
+            throw new Error(message)
+          }
           location.reload()
         }
         catch (loginError) {
@@ -123,6 +146,7 @@ Object.assign(
     },
 
     renderLoginError(message) {
+      document.body.classList.add('remote-auth-screen')
       const main = document.querySelector('.main-content')
       const error = document.createElement('div')
       error.className = 'remote-login-error'

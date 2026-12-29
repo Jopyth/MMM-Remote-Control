@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Unlock",
   "AUTH_FAILED": "Authentication failed.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "Default password 123456 is active. Configure your own remotePassword now.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Default password 123456 is active. Configure your own remotePassword after signing in.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Security warning: default password 123456 is active. Configure your own remotePassword.",
   "AUTH_UNSECURE_BANNER": "Security warning: secureEndpoints is disabled. This mode is deprecated and insecure; remote access is unauthenticated.",
   "AUTH_LOCK": "Lock",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Available",
   "MODULE_FILTER": "Module filter",
   "ADD_TO_CONFIG": "Add to config",
-  "INSTALL": "Install"
+  "INSTALL": "Install",
+  "AUTH_INVALID_CREDENTIAL": "Invalid credential.",
+  "AUTH_PASSWORD_TOO_SHORT": "Please use at least 6 characters."
 }

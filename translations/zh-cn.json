@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "解锁",
   "AUTH_FAILED": "身份验证失败。",
   "AUTH_DEFAULT_PASSWORD_INVALID": "配置的远程密码太短。请至少使用 6 个字符。在此之前默认密码 123456 仍然有效。",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "默认密码 123456 已启用。请立即配置自己的 remotePassword。",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "默认密码 123456 已启用。登录后请配置自己的 remotePassword。",
   "AUTH_DEFAULT_PASSWORD_BANNER": "安全警告：默认密码 123456 已启用。请配置自己的 remotePassword。",
   "AUTH_UNSECURE_BANNER": "安全警告：secureEndpoints 已禁用。此模式已弃用且不安全；远程访问未进行身份验证。",
   "AUTH_LOCK": "锁定",
@@ -99,5 +99,7 @@
   "AVAILABLE": "可用",
   "MODULE_FILTER": "模块筛选",
   "ADD_TO_CONFIG": "添加到配置",
-  "INSTALL": "安装"
+  "INSTALL": "安装",
+  "AUTH_INVALID_CREDENTIAL": "凭据无效。",
+  "AUTH_PASSWORD_TOO_SHORT": "请至少使用 6 个字符。"
 }

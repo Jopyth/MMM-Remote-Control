@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Ontgrendelen",
   "AUTH_FAILED": "Authenticatie mislukt.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "Het ingestelde wachtwoord is te kort. Gebruik minimaal 6 tekens. Het standaardwachtwoord 123456 blijft tot dan actief.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "Het standaardwachtwoord 123456 is actief. Stel nu een eigen remotePassword in.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Het standaardwachtwoord 123456 is actief. Stel na het aanmelden een eigen remotePassword in.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Beveiligingswaarschuwing: standaardwachtwoord 123456 is actief. Stel een eigen remotePassword in.",
   "AUTH_UNSECURE_BANNER": "Beveiligingswaarschuwing: secureEndpoints is uitgeschakeld. Deze modus is verouderd en onveilig; toegang op afstand is niet geauthenticeerd.",
   "AUTH_LOCK": "Vergrendelen",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Beschikbaar",
   "MODULE_FILTER": "Modulefilter",
   "ADD_TO_CONFIG": "Toevoegen aan configuratie",
-  "INSTALL": "Installeren"
+  "INSTALL": "Installeren",
+  "AUTH_INVALID_CREDENTIAL": "Ongeldige aanmeldgegevens.",
+  "AUTH_PASSWORD_TOO_SHORT": "Gebruik minimaal 6 tekens."
 }

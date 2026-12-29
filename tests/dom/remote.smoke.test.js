@@ -53,7 +53,11 @@ describe('remote.js DOM smoke tests', () => {
       assert.equal(await Remote.authenticate(), false)
       assert.equal(document.querySelector('.remote-login input').inputMode, 'text')
       assert.equal(document.querySelector('.remote-login label').textContent, 'Remote password (at least 6 characters)')
-      assert.equal(document.querySelector('.remote-login input').minLength, 6)
+      const input = document.querySelector('.remote-login input')
+      assert.equal(input.minLength, 6)
+      input.value = '12345'
+      input.dispatchEvent(new document.defaultView.Event('input'))
+      assert.equal(input.validationMessage, 'Please use at least 6 characters.')
       assert.match(document.querySelector('.remote-login-warning').textContent, /too short/u)
       assert.match(document.querySelector('.remote-login-warning').textContent, /123456/u)
       assert.equal(document.querySelector('#load-error'), null)

@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Desbloquear",
   "AUTH_FAILED": "La autenticación ha fallado.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "La contraseña remota configurada es demasiado corta. Usa al menos 6 caracteres. La contraseña predeterminada 123456 seguirá activa.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "La contraseña predeterminada 123456 está activa. Configura ahora tu propio remotePassword.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "La contraseña predeterminada 123456 está activa. Configura tu propio remotePassword después de iniciar sesión.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Advertencia de seguridad: la contraseña predeterminada 123456 está activa. Configura tu propio remotePassword.",
   "AUTH_UNSECURE_BANNER": "Advertencia de seguridad: secureEndpoints está desactivado. Este modo está obsoleto y es inseguro; el acceso remoto no está autenticado.",
   "AUTH_LOCK": "Bloquear",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Disponible",
   "MODULE_FILTER": "Filtro de módulos",
   "ADD_TO_CONFIG": "Añadir a la configuración",
-  "INSTALL": "Instalar"
+  "INSTALL": "Instalar",
+  "AUTH_INVALID_CREDENTIAL": "Credencial no válida.",
+  "AUTH_PASSWORD_TOO_SHORT": "Usa al menos 6 caracteres."
 }

@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Kilidi aç",
   "AUTH_FAILED": "Kimlik doğrulama başarısız.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "Yapılandırılan uzaktan kontrol parolası çok kısa. En az 6 karakter kullanın. O zamana kadar varsayılan 123456 parolası etkin kalır.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "Varsayılan 123456 parolası etkin. Şimdi kendi remotePassword değerinizi yapılandırın.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Varsayılan 123456 parolası etkin. Oturum açtıktan sonra kendi remotePassword değerinizi yapılandırın.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Güvenlik uyarısı: varsayılan 123456 parolası etkin. Kendi remotePassword değerinizi yapılandırın.",
   "AUTH_UNSECURE_BANNER": "Güvenlik uyarısı: secureEndpoints devre dışı. Bu mod kullanımdan kaldırıldı ve güvensizdir; uzaktan erişim kimlik doğrulamalı değil.",
   "AUTH_LOCK": "Kilitle",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Kullanılabilir",
   "MODULE_FILTER": "Modül filtresi",
   "ADD_TO_CONFIG": "Yapılandırmaya ekle",
-  "INSTALL": "Yükle"
+  "INSTALL": "Yükle",
+  "AUTH_INVALID_CREDENTIAL": "Geçersiz kimlik bilgisi.",
+  "AUTH_PASSWORD_TOO_SHORT": "Lütfen en az 6 karakter kullanın."
 }

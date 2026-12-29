@@ -90,7 +90,7 @@
   "AUTH_UNLOCK": "Lås op",
   "AUTH_FAILED": "Godkendelsen mislykkedes.",
   "AUTH_DEFAULT_PASSWORD_INVALID": "Den konfigurerede fjernadgangskode er for kort. Brug mindst 6 tegn. Standardadgangskoden 123456 er aktiv indtil da.",
-  "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardadgangskoden 123456 er aktiv. Konfigurer din egen remotePassword nu.",
+  "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardadgangskoden 123456 er aktiv. Konfigurer din egen remotePassword efter login.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Sikkerhedsadvarsel: standardadgangskoden 123456 er aktiv. Konfigurer din egen remotePassword.",
   "AUTH_UNSECURE_BANNER": "Sikkerhedsadvarsel: secureEndpoints er deaktiveret. Denne tilstand er forældet og usikker; fjernadgang er ikke godkendt.",
   "AUTH_LOCK": "Lås",
@@ -99,5 +99,7 @@
   "AVAILABLE": "Tilgængelig",
   "MODULE_FILTER": "Modulfilter",
   "ADD_TO_CONFIG": "Tilføj til konfiguration",
-  "INSTALL": "Installer"
+  "INSTALL": "Installer",
+  "AUTH_INVALID_CREDENTIAL": "Ugyldige legitimationsoplysninger.",
+  "AUTH_PASSWORD_TOO_SHORT": "Brug mindst 6 tegn."
 }
