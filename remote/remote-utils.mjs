@@ -12,6 +12,28 @@ Object.assign(
       return this.translations[pattern]
     },
 
+    markSaveButtonDirty(selector) {
+      document.querySelector(selector)?.classList.add('save-button-dirty')
+    },
+
+    clearSaveButtonDirty(selector) {
+      document.querySelector(selector)?.classList.remove('save-button-dirty')
+    },
+
+    refreshEditSaveButtonDirty() {
+      const inputs = [...document.querySelectorAll('[data-initial-save-value]')]
+      const states = [...document.querySelectorAll('[data-initial-save-state]')]
+      const isInputDirty = inputs.some((input) => {
+        const currentValue = input.type === 'checkbox' ? String(input.checked) : input.value
+        return currentValue !== input.dataset.initialSaveValue
+      })
+      const isStateDirty = states.some(element => (
+        element.classList.contains('toggled-off') ? 'off' : 'on'
+      ) !== element.dataset.initialSaveState)
+      if (isInputDirty || isStateDirty) this.markSaveButtonDirty('#save-button')
+      else this.clearSaveButtonDirty('#save-button')
+    },
+
     filterModules(pattern, availability = 'all') {
       let isFilterInstalled = false
       if (pattern.includes('installed')) {

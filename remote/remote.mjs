@@ -71,6 +71,7 @@ const buttons = {
       button.classList.add('toggled-on')
       Remote.showModule(button.id)
     }
+    Remote.refreshEditSaveButtonDirty()
   },
   'hide-all-button'() {
     const parent = document.querySelector('#visible-modules-results'),
@@ -80,6 +81,7 @@ const buttons = {
       button.classList.add('toggled-off')
       Remote.hideModule(button.id)
     }
+    Remote.refreshEditSaveButtonDirty()
   },
 
   // Config menu buttons
@@ -216,6 +218,7 @@ for (const [id, { selector, defaultValue, type, action }] of sliderResetEntries)
       element,
       type,
     )
+    Remote.refreshEditSaveButtonDirty()
     Remote.action(
       action,
       { value: element.value },
@@ -230,6 +233,7 @@ const colorResetEntries = Object.entries({
 for (const [id, { selector, defaultValue, action }] of colorResetEntries) {
   buttons[id] = () => {
     document.querySelector(selector).value = defaultValue
+    Remote.refreshEditSaveButtonDirty()
     Remote.action(
       action,
       { value: '' },
@@ -261,7 +265,10 @@ const simpleActionEntries = Object.entries({
   'save-button': 'SAVE',
 })
 for (const [id, action] of simpleActionEntries) {
-  buttons[id] = () => Remote.action(action)
+  buttons[id] = () => {
+    if (id === 'save-button') Remote.clearSaveButtonDirty('#save-button')
+    Remote.action(action)
+  }
 }
 
 Remote.updateNotificationUrl = function () {

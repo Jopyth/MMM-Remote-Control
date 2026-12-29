@@ -1586,6 +1586,32 @@ pre {
 }
 
 /* Action buttons container for edit menu */
+.save-button-dirty {
+  border-color: rgba(255, 110, 110, 0.9);
+  color: #fff;
+  animation: save-button-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes save-button-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(210, 55, 55, 0);
+    background-color: rgba(120, 28, 28, 0.72);
+  }
+
+  50% {
+    box-shadow: 0 0 14px rgba(210, 55, 55, 0.45);
+    background-color: rgba(178, 42, 42, 0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-button-dirty {
+    animation: none;
+    background-color: rgba(178, 42, 42, 0.72);
+  }
+}
+
 #save-button,
 #show-all-button,
 #hide-all-button {

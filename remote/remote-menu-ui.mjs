@@ -57,6 +57,7 @@ function registerFormAndInputListeners(remote) {
     attachEditMenuListeners() {
       for (const { selector, type, action } of EDIT_SLIDERS) {
         const slider = document.querySelector(selector)
+        slider.dataset.initialSaveValue = slider.value
         slider.addEventListener(
           'change',
           () => { this.action(action, { value: slider.value }) },
@@ -64,7 +65,10 @@ function registerFormAndInputListeners(remote) {
         )
         slider.addEventListener(
           'input',
-          () => { this.updateSliderThumbColor(slider, type) },
+          () => {
+            this.updateSliderThumbColor(slider, type)
+            this.refreshEditSaveButtonDirty()
+          },
           { capture: false },
         )
         this.updateSliderThumbColor(slider, type)
@@ -72,11 +76,13 @@ function registerFormAndInputListeners(remote) {
 
       for (const { selector, action } of COLOR_PICKERS) {
         const picker = document.querySelector(selector)
+        picker.dataset.initialSaveValue = picker.value
         picker.addEventListener(
           'change',
           () => { this.action(action, { value: picker.value }) },
           { capture: false },
         )
+        picker.addEventListener('input', () => this.refreshEditSaveButtonDirty())
       }
     },
 

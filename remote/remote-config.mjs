@@ -682,8 +682,10 @@ Object.assign(
         'fa fa-fw fa-save',
         this.translate('SAVE'),
         () => {
+          this.clearSaveButtonDirty('.config-popup-save-button')
           this.savedData.config.modules[index] = this.getModuleConfigFromUI()
           this.changedModules.push(index)
+          this.refreshConfigSaveState()
           const parent = document.getElementById(`edit-module-${index}`).parentNode
           if (parent.childElementCount === 2) {
             const secondChild = parent.firstElementChild?.nextElementSibling
@@ -696,7 +698,16 @@ Object.assign(
           this.closePopup()
         },
       )
+      save.classList.add('config-popup-save-button')
       menuDiv.append(save)
+      const updatePopupSaveState = () => {
+        const original = this.configModulesOriginal?.[index] ?? {}
+        const isDirty = JSON.stringify(this.getModuleConfigFromUI()) !== JSON.stringify(original)
+        const button = wrapper.querySelector('.config-popup-save-button')
+        button?.classList.toggle('save-button-dirty', isDirty)
+      }
+      wrapper.addEventListener('input', updatePopupSaveState)
+      wrapper.addEventListener('change', updatePopupSaveState)
 
       wrapper.append(menuDiv)
     },
@@ -936,6 +947,7 @@ Object.assign(
             const line = event.currentTarget.closest('.module-line')
             this.deletedModules.push(Number.parseInt(line.dataset.moduleIndex))
             line.remove()
+            this.refreshConfigSaveState()
           },
           'span',
         )
@@ -959,6 +971,36 @@ Object.assign(
         if (tab.dataset.bound === 'true') continue
         tab.dataset.bound = 'true'
         tab.addEventListener('click', () => this.selectSettingsTab(tab.id.replace('settings-', '').replace('-tab', '')))
+      }
+    },
+
+    refreshConfigSaveState() {
+      let isGeneralDirty = false
+      for (const input of document.querySelectorAll('.global-config-input')) {
+        const key = input.dataset.configKey
+        try {
+          const current = this.readGeneralConfigInput(input)
+          const isChanged = JSON.stringify(current) !== JSON.stringify(this.generalConfigOriginal?.[key])
+          if (isChanged) this.generalConfigChanged.add(key)
+          else this.generalConfigChanged.delete(key)
+          isGeneralDirty ||= isChanged
+        }
+        catch {
+          this.generalConfigChanged.add(key)
+          isGeneralDirty = true
+        }
+      }
+
+      const currentModules = this.savedData?.config?.modules ?? []
+      const activeModules = currentModules.filter((_, index) => !this.deletedModules?.includes(index))
+      const isModulesDirty = JSON.stringify(activeModules) !== JSON.stringify(this.configModulesOriginal ?? [])
+      const isDirty = isGeneralDirty || isModulesDirty
+      const button = document.querySelector('#save-config')
+      button?.classList.toggle('highlight', isDirty)
+      button?.classList.toggle('save-button-dirty', isDirty)
+      const warning = document.querySelector('.general-config-warning')
+      if (warning) {
+        warning.hidden = ['address', 'port', 'ipWhitelist'].every(key => !this.generalConfigChanged?.has(key))
       }
     },
 
@@ -1031,7 +1073,6 @@ Object.assign(
 
       const fields = document.createElement('div')
       fields.className = 'general-config-fields'
-      const sensitiveKeys = new Set(['address', 'port', 'ipWhitelist'])
       const addField = (key, value) => {
         const label = document.createElement('label')
         label.className = 'config-label general-config-field'
@@ -1039,7 +1080,8 @@ Object.assign(
         name.className = 'label-name'
         name.textContent = key
         const isStringList = Array.isArray(value) && value.every(item => typeof item === 'string')
-        const isJsonValue = (Array.isArray(value) && !isStringList) || (value !== null && typeof value === 'object')
+        const isJsonValue = (Array.isArray(value) && !isStringList)
+          || (!Array.isArray(value) && value !== null && typeof value === 'object')
         const input = document.createElement(isStringList || isJsonValue ? 'textarea' : 'input')
         input.className = 'global-config-input'
         input.dataset.configKey = key
@@ -1075,11 +1117,7 @@ Object.assign(
           input.max = '65535'
           input.step = '1'
         }
-        input.addEventListener('input', () => {
-          this.generalConfigChanged.add(key)
-          warning.hidden = [...sensitiveKeys].every(sensitiveKey => !this.generalConfigChanged.has(sensitiveKey))
-          document.querySelector('#save-config')?.classList.add('highlight')
-        })
+        input.addEventListener('input', () => this.refreshConfigSaveState())
         label.append(name, input)
         fields.append(label)
       }
@@ -1269,8 +1307,6 @@ Object.assign(
       if (this.saving) {
         return
       }
-      const saveButton = document.querySelector('#save-config')
-      saveButton.classList.remove('highlight')
       this.saving = true
       this.setStatus('loading')
       const configData = this.savedData.config
@@ -1340,6 +1376,8 @@ Object.assign(
 
     handleSaveConfig(result) {
       if (result.success) {
+        document.querySelector('#save-config')?.classList.remove('highlight')
+        this.clearSaveButtonDirty('#save-config')
         this.offerReload(this.translate('DONE'))
       }
       else {

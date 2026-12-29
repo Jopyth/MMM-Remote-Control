@@ -112,6 +112,8 @@ describe('remote config operation builder', () => {
       assert.equal(document.querySelector('[data-config-key="port"]').value, '8080')
       assert.equal(document.querySelector('[data-config-key="language"]').value, 'en')
       assert.equal(document.querySelector('[data-config-key="logLevel"]').value, 'INFO')
+      assert.deepEqual(Remote.readGeneralConfigInput(document.querySelector('[data-config-key="ipWhitelist"]')), ['127.0.0.1'])
+      assert.deepEqual(Remote.readGeneralConfigInput(document.querySelector('[data-config-key="logLevel"]')), ['INFO'])
       assert.equal(document.querySelector('[data-config-key="useHttps"]').type, 'checkbox')
       assert.equal(JSON.parse(document.querySelector('[data-config-key="electronOptions"]').value).fullscreen, true)
       assert.equal(warning.hidden, true)
@@ -119,6 +121,14 @@ describe('remote config operation builder', () => {
       address.value = '0.0.0.0'
       address.dispatchEvent(new window.Event('input'))
       assert.equal(warning.hidden, false)
+      assert.equal(saveButton.classList.contains('save-button-dirty'), true)
+      address.value = 'localhost'
+      address.dispatchEvent(new window.Event('input'))
+      assert.deepEqual([...Remote.generalConfigChanged], [])
+      assert.equal(saveButton.classList.contains('save-button-dirty'), false)
+      assert.equal(warning.hidden, true)
+      address.value = '0.0.0.0'
+      address.dispatchEvent(new window.Event('input'))
       const language = document.querySelector('[data-config-key="language"]')
       language.value = 'de'
       language.dispatchEvent(new window.Event('input'))

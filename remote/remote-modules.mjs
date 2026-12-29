@@ -192,6 +192,7 @@ Object.assign(
     },
 
     makeToggleButton(moduleBox, visibilityStatus) {
+      moduleBox.dataset.initialSaveState = moduleBox.classList.contains('toggled-off') ? 'off' : 'on'
       moduleBox.addEventListener(
         'click',
         (event) => {
@@ -228,6 +229,7 @@ Object.assign(
                     currentTarget.id,
                     true,
                   )
+                  this.refreshEditSaveButtonDirty()
                   this.setStatus('none')
                 },
               )
@@ -243,12 +245,14 @@ Object.assign(
               currentTarget.classList.remove('toggled-off')
               currentTarget.classList.add('toggled-on')
               this.showModule(currentTarget.id)
+              this.refreshEditSaveButtonDirty()
             }
           }
           else {
             currentTarget.classList.remove('toggled-on')
             currentTarget.classList.add('toggled-off')
             this.hideModule(currentTarget.id)
+            this.refreshEditSaveButtonDirty()
           }
         },
       )
