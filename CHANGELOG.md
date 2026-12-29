@@ -2,6 +2,68 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [7.0.0](https://github.com/jopyth/MMM-Remote-Control/compare/v6.3.0...v7.0.0) (2026-12-29)
+
+### ⚠ BREAKING CHANGES
+
+- **api:** remove legacy GET /remote
+- **api:** remove legacy POST /post
+- **api:** replace legacy default config routes
+
+### Added
+
+- **backups:** add backup manager ([287ec9f](https://github.com/jopyth/MMM-Remote-Control/commit/287ec9f8a22056a0eb9416c00a7f79410f9f5102))
+- **config:** add tabbed settings editor ([e5f0ddd](https://github.com/jopyth/MMM-Remote-Control/commit/e5f0dddd35decb2650e16533bb47fa7d7489a495))
+- **config:** expose all general settings ([f332f5d](https://github.com/jopyth/MMM-Remote-Control/commit/f332f5d62d8d0c7e6dd055760465008e8d8d20b6))
+- **config:** move module editor to full page ([25cbe43](https://github.com/jopyth/MMM-Remote-Control/commit/25cbe43dd9b33f341ed73f754184a59f1e1d2073))
+- **remote:** clarify module catalog actions ([e30c521](https://github.com/jopyth/MMM-Remote-Control/commit/e30c521407208d1d02cd54f36a519c7f01342412))
+- **remote:** improve module catalog filters ([7ec9504](https://github.com/jopyth/MMM-Remote-Control/commit/7ec9504e973879fef80aa7bafe56f0fb583f5117))
+- **ui:** add changelog page ([2a6b021](https://github.com/jopyth/MMM-Remote-Control/commit/2a6b0217163ad373ed4ed443f4a97f46d6e3e3f7))
+- **ui:** add module details page ([cc1687f](https://github.com/jopyth/MMM-Remote-Control/commit/cc1687f39fa23b9e030191f09e1f5bd818229c0b))
+- **ui:** consolidate module management ([5bcee4c](https://github.com/jopyth/MMM-Remote-Control/commit/5bcee4c66c77982c619d493202c013577c30a377))
+- **ui:** highlight unsaved save actions ([e6df2b2](https://github.com/jopyth/MMM-Remote-Control/commit/e6df2b2596e6d6a0f12b5aa0a316caf754aaf5b2))
+- **ui:** organize edit menu into tabs ([2c02b0c](https://github.com/jopyth/MMM-Remote-Control/commit/2c02b0c49d5e504dbb4d0ddf851fd9bf52f05580))
+- **ui:** use inline status notifications ([1ac4ccb](https://github.com/jopyth/MMM-Remote-Control/commit/1ac4ccb48ef0d1c44d9c074756b7a6e0294e01ea))
+
+### Fixed
+
+- **auth:** localize login validation errors ([b84053d](https://github.com/jopyth/MMM-Remote-Control/commit/b84053dece7786e5ad0b7efb58f158df705f03ec))
+- **auth:** streamline remote security settings ([09ae168](https://github.com/jopyth/MMM-Remote-Control/commit/09ae168f8cb5ae07b60e4a8d62ca62b604848049))
+- **config:** clarify add-entry action ([1c836f6](https://github.com/jopyth/MMM-Remote-Control/commit/1c836f64f391f9a240e5951416d82d5afe45014d))
+- **config:** preserve source on config edits ([e8d7407](https://github.com/jopyth/MMM-Remote-Control/commit/e8d74070da9a1e8365fa2b1925abe019fffb49da))
+- **config:** reload modules after page navigation ([1fdef49](https://github.com/jopyth/MMM-Remote-Control/commit/1fdef49f28150de395e6e25d7c82d20f592ca864))
+- **config:** remove obsolete experimental warning ([7d9cd60](https://github.com/jopyth/MMM-Remote-Control/commit/7d9cd60d05a258b5393850a1e620883d8f124e42))
+- **config:** remove redundant editor headings ([a3d454b](https://github.com/jopyth/MMM-Remote-Control/commit/a3d454b3a82e3285ff46fa7710c7de5b86a941b9))
+- **config:** stack popup controls on mobile ([04c6a6b](https://github.com/jopyth/MMM-Remote-Control/commit/04c6a6b27af7c28ffe7f05c1cbf29c9bd6f4ae3d))
+- **config:** stack settings fields on mobile ([b520c99](https://github.com/jopyth/MMM-Remote-Control/commit/b520c992b7770fe24cf848445f46967176bf0035))
+- **config:** use schema defaults as fallback ([bb19c6e](https://github.com/jopyth/MMM-Remote-Control/commit/bb19c6ef27b91c09d899de08f9bd6c25f1160753))
+- **config:** validate backups under Electron ([e2981fa](https://github.com/jopyth/MMM-Remote-Control/commit/e2981fa91a8efa05cfb80f726afda3fe4f3e7b60))
+- **i18n:** localize remaining edit UI text ([575d46b](https://github.com/jopyth/MMM-Remote-Control/commit/575d46b15a87a901d1f90b31fc2ea213c978bf0b))
+- **security:** isolate web password login ([d8da2e2](https://github.com/jopyth/MMM-Remote-Control/commit/d8da2e2722dc7b66ab9ec2eb4ecbe78a7109ec29))
+- **ui:** clarify power menu groups ([c84b052](https://github.com/jopyth/MMM-Remote-Control/commit/c84b05298bf9152da00a3fc9caec378ca8ac8a54))
+- **ui:** hide empty module headers ([e3dee01](https://github.com/jopyth/MMM-Remote-Control/commit/e3dee0131a3bcabbb6ecea27c4668d367892f0a4))
+- **ui:** keep dialogs above page controls ([3b740de](https://github.com/jopyth/MMM-Remote-Control/commit/3b740de7d2fd53b26dabda61e14229cff67538c8))
+- **ui:** keep settings controls usable ([27711b3](https://github.com/jopyth/MMM-Remote-Control/commit/27711b3f9c2e4c06807945995d6a17264a667957))
+- **ui:** streamline mobile header layout ([59f0352](https://github.com/jopyth/MMM-Remote-Control/commit/59f0352e377871d3605fc651e98f8bd33ee54434))
+
+### Chores
+
+- **security:** deprecate insecure endpoint mode ([63b88ac](https://github.com/jopyth/MMM-Remote-Control/commit/63b88acb2212f50105f1046efe595d03d141a2b7))
+- update dependencies ([174c3d9](https://github.com/jopyth/MMM-Remote-Control/commit/174c3d9b1a655cafb51ca9cf54eedc0724d52743))
+
+### Code Refactoring
+
+- **api:** remove legacy GET /remote ([34f4baa](https://github.com/jopyth/MMM-Remote-Control/commit/34f4baa4ab26732019020480fa0c0dd2936bcdd4))
+- **api:** remove legacy POST /post ([418cfd1](https://github.com/jopyth/MMM-Remote-Control/commit/418cfd1fbe8f646c487f4ea61cd80315095ffbd0))
+- **api:** replace legacy default config routes ([74a9b0f](https://github.com/jopyth/MMM-Remote-Control/commit/74a9b0f862f06175fb19d358d2f04d692437f84d))
+- **ui:** new navigation menu styling ([fb6ec38](https://github.com/jopyth/MMM-Remote-Control/commit/fb6ec3814b9ace3d8634f616cd2d529f091750d5))
+- **ui:** remove legacy config help route ([2fc7e91](https://github.com/jopyth/MMM-Remote-Control/commit/2fc7e917f6b04fee44dfcc71882f0d778a3b34e0))
+- **ui:** unify responsive menu grids ([1058133](https://github.com/jopyth/MMM-Remote-Control/commit/1058133b725a1298861d31f1c19c10ba62516bd3))
+
+### Tests
+
+- **security:** cover untrusted remote config ([6bfd378](https://github.com/jopyth/MMM-Remote-Control/commit/6bfd378f356d243366e2d7753a51b70e5d74ef2a))
+
 ## [6.3.0](https://github.com/jopyth/MMM-Remote-Control/compare/v6.2.1...v6.3.0) (2026-12-21)
 
 ### Added
