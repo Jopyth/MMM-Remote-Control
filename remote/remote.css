@@ -9,6 +9,9 @@
   --text-color-medium: #999;
   --text-color-bright: #fff;
   --border-radius: 0.2em;
+  --surface-radius: calc(var(--border-radius) * 1.5);
+  --layout-gap: 12px;
+  --content-width: min(900px, 95%);
   --spacing-sm: 0.1em;
   --spacing-xs: 0.15em;
   --spacing-md: 0.4em;
@@ -454,14 +457,14 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  width: min(900px, 95%);
+  gap: var(--layout-gap);
+  width: var(--content-width);
   min-height: 44px;
   margin: 0 auto 8px;
   padding: 8px 10px;
   box-sizing: border-box;
   border: 1px solid rgba(76, 175, 80, 0.42);
-  border-radius: var(--border-radius);
+  border-radius: var(--surface-radius);
   background: rgba(30, 80, 30, 0.82);
   color: #e8ffe8;
 }
@@ -505,48 +508,63 @@ a {
   position: sticky;
   z-index: 10;
   top: 0;
-  width: min(900px, 95%);
+  width: var(--content-width);
   margin-inline: auto;
   padding-top: 6px;
   background: rgba(0, 0, 0, 0.94);
   box-shadow: 0 8px 12px rgba(0, 0, 0, 0.28);
 }
 
-.settings-tabs {
+:is(.settings-tabs, .edit-menu-tabs) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(900px, 95%);
-  margin: var(--spacing-sm) auto 0;
-  border: 1px solid var(--border-color-light);
+  width: min(600px, 95%);
+  min-height: var(--touch-target);
+  margin: 0 auto var(--spacing-md);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--surface-radius);
+  background: var(--glass-bg);
+  box-shadow: var(--shadow-subtle);
 }
 
-.settings-tab {
+.settings-tabs {
+  width: min(600px, 100%);
+}
+
+:is(.settings-tab, .edit-menu-tab) {
+  min-width: 0;
   min-height: var(--touch-target);
+  padding: 8px 16px;
   border: 0;
-  border-right: 1px solid var(--border-color-light);
-  background: var(--bg-color-alt);
+  border-right: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.28);
   color: var(--text-color-medium);
   cursor: pointer;
   font: inherit;
+  letter-spacing: 0;
 }
 
-.settings-tab:last-child {
+:is(.settings-tab, .edit-menu-tab):last-child {
   border-right: 0;
 }
 
-.settings-tab.active {
-  background: var(--text-color-bright);
-  color: var(--bg-color-base);
+:is(.settings-tab, .edit-menu-tab).active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-color-bright);
+  box-shadow: inset 0 -3px 0 var(--accent-color);
 }
 
-.settings-tab:hover,
-.settings-tab:focus-visible {
+:is(.settings-tab, .edit-menu-tab):hover,
+:is(.settings-tab, .edit-menu-tab):focus-visible {
+  color: var(--text-color-bright);
   outline: 2px solid var(--accent-color);
   outline-offset: -2px;
 }
 
 .settings-tab-panel {
-  width: min(900px, 95%);
+  width: var(--content-width);
   min-width: 0;
   margin-inline: auto;
 }
@@ -1085,6 +1103,29 @@ a {
     font-size: 14px;
   }
 
+  .form-action-toolbar {
+    gap: 6px;
+  }
+
+  .form-action-toolbar > .button {
+    min-height: 52px;
+    padding: 6px;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75em;
+  }
+
+  .form-action-toolbar > .button .text {
+    width: 100%;
+    margin-inline: 0;
+    text-align: center;
+  }
+
+  .form-action-toolbar > .button .fa {
+    margin: 0;
+    font-size: 1.2em;
+  }
+
   .security-warning-bar {
     width: 100vw;
     margin-inline: 0;
@@ -1248,8 +1289,9 @@ a {
 #visible-modules-results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: min(1200px, 85%);
+  gap: var(--layout-gap);
+  box-sizing: border-box;
+  width: 100%;
   margin-inline: auto;
 }
 
@@ -1264,7 +1306,7 @@ a {
 @media (max-width: 600px) {
   #visible-modules-results {
     grid-template-columns: minmax(0, 1fr);
-    width: 95%;
+    width: 100%;
   }
 }
 
@@ -1281,7 +1323,7 @@ a {
   background: var(--glass-bg);
   backdrop-filter: var(--backdrop-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--border-radius);
+  border-radius: var(--surface-radius);
   box-shadow: var(--shadow-subtle);
   transition: all var(--transition-fast);
 
@@ -1406,6 +1448,31 @@ input:focus.input-error {
   border-color: #f44;
 }
 
+.form-action-toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+  box-sizing: border-box;
+  width: min(600px, 95%);
+  padding: 0;
+  margin-inline: auto;
+}
+
+.form-action-toolbar > .button {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-target);
+  margin: 0;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+.remote-form {
+  box-sizing: border-box;
+  width: var(--content-width);
+  margin-inline: auto;
+}
+
 :is(#alert, #notification-form) :is(input, textarea) {
   box-sizing: border-box;
   width: 100%;
@@ -1430,7 +1497,7 @@ nav.notification-menu {
   margin-bottom: 0.8em;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  border-radius: calc(var(--border-radius) * 1.5);
+  border-radius: var(--surface-radius);
 }
 
 .config-label-info {
@@ -1856,16 +1923,30 @@ nav.notification-menu {
   .module-config-toolbar {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 5px;
   }
 
   .module-config-toolbar > .button {
-    justify-content: center;
     min-width: 0;
+    min-height: 52px;
     margin: 0;
+    padding: 6px;
+    flex-direction: column;
+    gap: 4px;
+    justify-content: center;
+    font-size: 0.75em;
   }
 
   .module-config-toolbar > .button .symbol-text-padding {
-    display: none;
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .add-input-wrapper .config-add-button-text {
@@ -2041,7 +2122,7 @@ pre {
   margin-inline: auto;
   padding: 6px;
   border: 1px solid var(--glass-border);
-  border-radius: calc(var(--border-radius) * 2);
+  border-radius: var(--surface-radius);
   background: rgba(0, 0, 0, 0.88);
   backdrop-filter: var(--backdrop-blur);
   box-shadow: var(--shadow-subtle);
@@ -2077,40 +2158,47 @@ pre {
   white-space: nowrap;
 }
 
-/* Stack buttons vertically on narrow screens */
+/* Keep compact action toolbars horizontal on mobile */
 @media (max-width: 600px) {
   .action-buttons-row {
-    grid-template-columns: minmax(0, 1fr);
-    width: 90%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: var(--content-width);
+    gap: 6px;
     margin-inline: auto;
   }
 
   .settings-toolbar {
-    flex-direction: row;
-    width: min(900px, 95%);
-    gap: 4px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
     padding: 5px;
   }
 
-  .settings-toolbar > .button {
-    width: auto;
+  .action-buttons-row > .button {
+    width: 100%;
     max-width: none;
     min-width: 0;
-    padding-inline: 6px;
-    font-size: 0.8em;
-  }
-
-  .settings-toolbar > .button {
+    min-height: 52px;
+    padding: 6px;
+    flex-direction: column;
+    gap: 4px;
     justify-content: center;
+    font-size: 0.75em;
   }
 
-  .settings-toolbar > .button .text {
-    display: none;
+  .action-buttons-row > .button .text {
+    display: block;
+    width: 100%;
+    margin-inline: 0;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .settings-toolbar > .button .fa {
+  .action-buttons-row > .button .fa {
     margin: 0;
-    font-size: 1.15em;
+    font-size: 1.2em;
   }
 
   /* Make module lines more compact on mobile */
@@ -2223,49 +2311,6 @@ pre {
   }
 }
 
-.edit-menu-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(600px, 85%);
-  min-height: var(--touch-target);
-  margin: 0 auto var(--spacing-md);
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--border-radius);
-  background: var(--glass-bg);
-  box-shadow: var(--shadow-subtle);
-}
-
-.edit-menu-tab {
-  min-width: 0;
-  min-height: var(--touch-target);
-  padding: 8px 16px;
-  border: 0;
-  border-right: 1px solid var(--glass-border);
-  background: rgba(0, 0, 0, 0.28);
-  color: var(--text-color-medium);
-  cursor: pointer;
-  font: inherit;
-  letter-spacing: 0;
-}
-
-.edit-menu-tab:last-child {
-  border-right: 0;
-}
-
-.edit-menu-tab.active {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text-color-bright);
-  box-shadow: inset 0 -3px 0 var(--accent-color);
-}
-
-.edit-menu-tab:hover,
-.edit-menu-tab:focus-visible {
-  color: var(--text-color-bright);
-  outline: 2px solid var(--accent-color);
-  outline-offset: -2px;
-}
-
 .edit-menu-tab-panel {
   min-width: 0;
   width: 100%;
@@ -2285,8 +2330,8 @@ pre {
 .edit-color-controls {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  width: min(1200px, 85%);
+  gap: var(--layout-gap);
+  width: var(--content-width);
   margin-inline: auto;
 }
 
@@ -2315,26 +2360,27 @@ pre {
 @media (max-width: 600px) {
   .edit-color-controls {
     grid-template-columns: minmax(0, 1fr);
-    width: 85%;
+    width: var(--content-width);
   }
 }
 
 .edit-menu .menu-element-container {
-  gap: 12px;
+  gap: var(--layout-gap);
 }
 
 .edit-menu .one-line {
   background: var(--glass-bg);
   backdrop-filter: var(--backdrop-blur);
   border: 1px solid var(--glass-border);
-  border-radius: calc(var(--border-radius) * 1.5);
+  border-radius: var(--surface-radius);
   padding: 14px 16px;
   min-height: 96px;
   margin: 0 auto;
   box-shadow: var(--shadow-subtle);
   transition: all var(--transition-fast);
   box-sizing: border-box;
-  width: min(1200px, 85%);
+  width: var(--content-width);
+  max-width: none;
   flex: 0 0 auto;
   gap: clamp(0.3em, 1vw, 0.5em);
 
@@ -2412,7 +2458,7 @@ pre {
   background: var(--glass-bg);
   backdrop-filter: var(--backdrop-blur);
   border: 1px solid var(--glass-border);
-  border-radius: var(--border-radius);
+  border-radius: var(--surface-radius);
   padding: 0.8em 1em;
   margin: var(--spacing-sm) auto;
   max-width: 85%;

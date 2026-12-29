@@ -259,7 +259,7 @@ Object.assign(Remote, {
    */
   renderAlertMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
+    return `<nav class="menu-nav form-action-toolbar">
         ${navButton('send-alert-button', 'fa-send-o', t('SENDALERT'))}
         ${navButton('hide-alert-button', 'fa-eye-slash', t('HIDEALERT'))}
       </nav>
@@ -274,7 +274,7 @@ Object.assign(Remote, {
    */
   renderNotificationMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
+    return `<nav class="menu-nav form-action-toolbar">
         ${navButton('send-notification-button', 'fa-send-o', t('SEND_NOTIFICATION'))}
         ${navButton('restore-notification-button', 'fa-history', t('RESTORE'))}
       </nav>
@@ -328,7 +328,7 @@ Object.assign(Remote, {
    */
   renderNotificationForm() {
     const t = key => this.translate(key)
-    return `<form id="notification-form" action="" method="GET">
+    return `<form id="notification-form" class="remote-form" action="" method="GET">
         <div class="xsmall">${t('FORM_NOTIFICATION_NAME')}</div>
         <input
           id="notification-name"
@@ -363,7 +363,7 @@ Object.assign(Remote, {
    */
   renderAlertForm() {
     const t = key => this.translate(key)
-    return `<form id="alert" action="" method="GET">
+    return `<form id="alert" class="remote-form" action="" method="GET">
         <input type="hidden" name="action" value="SHOW_ALERT" />
         <div class="xsmall">${t('FORM_TYPE')}</div>
         <select name="type">
