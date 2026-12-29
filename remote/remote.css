@@ -1381,8 +1381,22 @@ nav.notification-menu {
     top: 4%;
   }
 
-  .general-config-field {
+  .general-config-field,
+  .config-label.general-config-field {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "label"
+      "input";
+    align-items: stretch;
+  }
+
+  .general-config-field > .label-name {
+    grid-area: label;
+  }
+
+  .general-config-field > .global-config-input {
+    grid-area: input;
+    width: 100%;
   }
 
   .config-label {
