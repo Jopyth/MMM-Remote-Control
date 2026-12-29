@@ -785,9 +785,14 @@ Object.assign(
 
     cacheModuleConfigMetadata(moduleName, payload) {
       if (!this.moduleConfigMetadata) this.moduleConfigMetadata = new Map()
+      const schema = payload?.schema && typeof payload.schema === 'object' ? payload.schema : null
+      const schemaDefaults = Object.fromEntries(Object.entries(schema?.properties ?? {})
+        .filter(([, property]) => Object.hasOwn(property, 'default'))
+        .map(([key, property]) => [key, structuredClone(property.default)]))
+      const runtimeDefaults = payload?.data && typeof payload.data === 'object' ? payload.data : {}
       const metadata = {
-        defaults: payload?.data && typeof payload.data === 'object' ? payload.data : {},
-        schema: payload?.schema && typeof payload.schema === 'object' ? payload.schema : null,
+        defaults: { ...schemaDefaults, ...structuredClone(runtimeDefaults) },
+        schema,
       }
       this.moduleConfigMetadata.set(moduleName, metadata)
       return metadata

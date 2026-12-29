@@ -99,6 +99,35 @@ describe('config schema helpers', () => {
     }
   })
 
+  test('uses schema defaults when runtime defaults are unavailable', () => {
+    const metadata = Remote.cacheModuleConfigMetadata('MMM-Schema-Only', {
+      data: {},
+      schema: {
+        properties: {
+          enabled: { type: 'boolean', default: true },
+          timeout: { type: 'number', default: 500 },
+          optional: { type: 'string' },
+        },
+      },
+    })
+
+    assert.deepEqual(metadata.defaults, { enabled: true, timeout: 500 })
+  })
+
+  test('runtime defaults override schema defaults', () => {
+    const metadata = Remote.cacheModuleConfigMetadata('MMM-Overrides', {
+      data: { timeout: 1000 },
+      schema: {
+        properties: {
+          enabled: { type: 'boolean', default: true },
+          timeout: { type: 'number', default: 500 },
+        },
+      },
+    })
+
+    assert.deepEqual(metadata.defaults, { enabled: true, timeout: 1000 })
+  })
+
   test('suggests missing default and schema properties with their values', () => {
     const previousSchema = Remote.currentConfigSchema,
       previousDefaults = Remote.currentConfigDefaults
