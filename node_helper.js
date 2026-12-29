@@ -30,14 +30,6 @@ const os = require('node:os')
 const path = require('node:path')
 const { simpleGit } = require('simple-git')
 
-let defaultModules
-try {
-  defaultModules = require(path.resolve(`${__dirname}/../../defaultmodules/defaultmodules.js`))
-}
-catch {
-  // Fallback for test environment or standalone usage
-  defaultModules = require('./tests/shims/defaultmodules.js')
-}
 const { includes } = require('./lib/utils.js')
 const configManager = require('./lib/configManager.js')
 const configDiff = require('./lib/configDiff.js')
@@ -149,12 +141,6 @@ module.exports = NodeHelper.create({
       const { query } = request
 
       this.answerGet(query, response)
-    })
-
-    this.expressApp.get('/config-help.html', (request, response) => {
-      const { query } = request
-
-      this.answerConfigHelp(query, response)
     })
   },
 
@@ -294,42 +280,6 @@ module.exports = NodeHelper.create({
         Log.warn(`Could not load config schema for ${module.name}: ${error.message || error}`)
       }
     }
-  },
-
-  answerConfigHelp(query, response) {
-    if (defaultModules.includes(query.module)) {
-      // default module
-      const moduleDirectory = path.resolve(`${__dirname}/..`)
-      const git = simpleGit(moduleDirectory)
-      git.revparse(['HEAD'], (error, result) => {
-        if (error) {
-          Log.error(error)
-        }
-
-        response.writeHead(302, { Location: `https://github.com/MagicMirrorOrg/MagicMirror/tree/${result.trim()}/defaultmodules/${query.module}` })
-        response.end()
-      })
-      return
-    }
-    const modulePath = `${this.getModuleDir()}/${query.module}`
-    const git = simpleGit(modulePath)
-    git.getRemotes(true, (error, result) => {
-      if (error) {
-        Log.error(error)
-      }
-      let baseUrl = result[0].refs.fetch
-      // Normalize remote URLs like git@github.com:owner/repo.git to https://github.com/owner/repo
-      baseUrl = baseUrl.replace(/^git@/u, 'https://')
-      baseUrl = baseUrl.replace(/^https:\/\/github\.com:/u, 'https://github.com/')
-      baseUrl = baseUrl.replace(/\.git$/u, '')
-      git.revparse(['HEAD'], (error, result) => {
-        if (error) {
-          Log.error(error)
-        }
-        response.writeHead(302, { Location: `${baseUrl}/tree/${result.trim()}` })
-        response.end()
-      })
-    })
   },
 
   /**

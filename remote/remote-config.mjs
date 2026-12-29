@@ -655,18 +655,18 @@ Object.assign(
       return wrapper
     },
 
-    appendConfigMenu(index, wrapper) {
+    async appendConfigMenu(index, wrapper) {
       const menuDiv = document.createElement('div')
       menuDiv.className = 'fixed-size sub-menu'
+      const moduleName = this.currentConfig.module
+      const helpUrl = await this.getModuleUrl(moduleName)
+        || `https://github.com/MagicMirrorOrg/MagicMirror/tree/master/defaultmodules/${encodeURIComponent(moduleName)}`
 
       const help = this.createSymbolText(
         'fa fa-fw fa-question-circle',
         this.translate('HELP'),
         () => {
-          window.open(
-            `config-help.html?module=${this.currentConfig.module}`,
-            '_blank',
-          )
+          window.open(helpUrl, '_blank')
         },
       )
       menuDiv.append(help)
@@ -838,7 +838,7 @@ Object.assign(
         subtitle,
       )
 
-      this.appendConfigMenu(
+      await this.appendConfigMenu(
         index,
         wrapper,
       )

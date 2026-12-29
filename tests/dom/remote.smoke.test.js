@@ -34,6 +34,29 @@ describe('remote.js DOM smoke tests', () => {
     assert.equal(Remote.autoHideDelayInfo, 30 * 1000)
   })
 
+  test('config help opens the module repository in the browser', async () => {
+    const originalCurrentConfig = Remote.currentConfig,
+      originalGetModuleUrl = Remote.getModuleUrl,
+      originalOpen = window.open,
+      wrapper = document.createElement('div')
+    let openedUrl
+
+    Remote.currentConfig = { module: 'MMM-Test' }
+    Remote.getModuleUrl = async () => 'https://github.com/example/MMM-Test'
+    window.open = (url) => { openedUrl = url }
+
+    try {
+      await Remote.appendConfigMenu(0, wrapper)
+      wrapper.querySelector('.sub-menu').firstElementChild.click()
+      assert.equal(openedUrl, 'https://github.com/example/MMM-Test')
+    }
+    finally {
+      Remote.currentConfig = originalCurrentConfig
+      Remote.getModuleUrl = originalGetModuleUrl
+      window.open = originalOpen
+    }
+  })
+
   test('validPositions contains expected MagicMirror positions', () => {
     const expectedPositions = [
       'top_left',
