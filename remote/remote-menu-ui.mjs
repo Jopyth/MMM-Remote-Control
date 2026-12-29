@@ -516,7 +516,9 @@ function registerHeaderAndNavigation(remote) {
         const key = menuName || this.currentMenu || 'main-menu',
           titleKey = this.getMenuTitleKey(key)
         if (/^module-config-\d+$/u.test(key)) {
-          headerTitleElement.textContent = this.currentConfig?.module || this.translate('CONFIGURE_MENU_NAME')
+          const index = Number(key.slice('module-config-'.length))
+          const moduleName = this.currentConfig?.module || this.savedData?.config?.modules?.[index]?.module || this.translate('CONFIGURE_MENU_NAME')
+          headerTitleElement.textContent = `${moduleName} (#${index + 1})`
           return
         }
         if (key === 'backup-menu') {

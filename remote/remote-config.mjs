@@ -888,17 +888,6 @@ Object.assign(
       if (!wrapper) return
       wrapper.replaceChildren()
 
-      const title = document.createElement('div'),
-        subtitle = document.createElement('div')
-      title.className = 'bright title medium'
-      title.textContent = data.module ?? ''
-      subtitle.className = 'subtitle xsmall dimmed'
-      subtitle.textContent = `${data.module ?? ''} (#${index + 1})`
-      wrapper.append(
-        title,
-        subtitle,
-      )
-
       await this.appendConfigMenu(
         index,
         wrapper,
