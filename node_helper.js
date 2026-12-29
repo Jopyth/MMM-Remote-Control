@@ -389,6 +389,7 @@ module.exports = NodeHelper.create({
       await new Promise((resolve, reject) => {
         execFile(process.execPath, ['-e', validationScript], {
           cwd: path.dirname(configPath),
+          env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
           timeout: 10_000,
         }, (error, _stdout, stderr) => {
           if (error) {
