@@ -15,6 +15,7 @@ const MENU_TITLE_MAP = {
   'add-module-menu': 'ADD_MODULE',
   'update-menu': 'UPDATE_MENU_NAME',
   'alert-menu': 'ALERT_MENU_NAME',
+  'notification-menu': 'NOTIFICATION_MENU_NAME',
   'links-menu': 'LINKS',
   'classes-menu': 'CLASSES_MENU_NAME',
 }
@@ -26,6 +27,7 @@ const ICON_CLASS_MAP = {
   'classes-menu': 'icon-classes',
   'update-menu': 'icon-update',
   'alert-menu': 'icon-alert',
+  'notification-menu': 'icon-notification',
   'links-menu': 'icon-links',
   'add-module-menu': 'icon-add',
 }
@@ -313,7 +315,7 @@ function registerMenuRendering(remote) {
         return
       }
       const nav = document.createElement('nav')
-      nav.className = 'menu-nav'
+      nav.className = 'menu-nav responsive-menu-grid custom-menu-grid'
       main.append(nav)
       const menuItems = dynamicContent.items ?? []
       for (const item of menuItems) {
@@ -542,10 +544,12 @@ function registerHeaderAndNavigation(remote) {
           product.className = 'header-product-name'
           product.textContent = 'Remote Control'
           headerTitleElement.append(brand, separator, product)
-          headerTitleElement.classList.remove('icon-settings', 'icon-power', 'icon-edit', 'icon-classes', 'icon-update', 'icon-alert', 'icon-links', 'icon-add')
+          headerTitleElement.classList.remove('icon-settings', 'icon-power', 'icon-edit', 'icon-classes', 'icon-update', 'icon-alert', 'icon-notification', 'icon-links', 'icon-add')
           return
         }
         let titleText = titleKey ? this.translate(titleKey) : null
+        const dynamicMenu = this.findDynamicMenuData(key)
+        if (!titleText) titleText = dynamicMenu?.text || null
 
         // Special case for classes-menu: use button text if available
         if (!titleText && key === 'classes-menu') {
@@ -566,6 +570,12 @@ function registerHeaderAndNavigation(remote) {
         if (titleText) {
           headerTitleElement.textContent = titleText
         }
+        if (dynamicMenu?.icon) {
+          const dynamicIcon = document.createElement('span')
+          dynamicIcon.className = `fa fa-fw fa-${dynamicMenu.icon} dynamic-header-icon`
+          dynamicIcon.setAttribute('aria-hidden', 'true')
+          headerTitleElement.prepend(dynamicIcon)
+        }
 
         // Remove all icon classes
         headerTitleElement.classList.remove(
@@ -575,6 +585,7 @@ function registerHeaderAndNavigation(remote) {
           'icon-classes',
           'icon-update',
           'icon-alert',
+          'icon-notification',
           'icon-links',
           'icon-add',
         )

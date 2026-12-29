@@ -134,6 +134,34 @@ describe('remote.js DOM smoke tests', () => {
     }
   })
 
+  test('custom menu has a title without a rendered source button', () => {
+    document.body.innerHTML = '<header class="header"><span class="header-title"></span></header>'
+    Remote.translations = { TITLE: 'MagicMirror²' }
+    const previousMenus = Remote.dynamicMenus
+    Remote.dynamicMenus = { custom: { id: 'custom', text: 'Custom tools', type: 'menu', icon: 'star' } }
+
+    try {
+      Remote.updateHeaderTitle('custom-menu')
+      assert.equal(document.querySelector('.header-title').textContent, 'Custom tools')
+      assert.equal(document.querySelector('.dynamic-header-icon').classList.contains('fa-star'), true)
+    }
+    finally {
+      Remote.dynamicMenus = previousMenus
+    }
+  })
+
+  test('notification menu has an explicit header title', () => {
+    document.body.innerHTML = '<header class="header"><span class="header-title"></span></header>'
+    Remote.translations = { NOTIFICATION_MENU_NAME: 'Notification', TITLE: 'MagicMirror²' }
+
+    Remote.updateHeaderTitle('notification-menu')
+
+    assert.equal(document.querySelector('.header-title').textContent, 'Notification')
+    assert.equal(document.querySelector('.header-title').classList.contains('icon-notification'), true)
+    Remote.updateHeaderTitle('main-menu')
+    assert.equal(document.querySelector('.header-title').classList.contains('icon-notification'), false)
+  })
+
   test('config help opens the module repository in the browser', async () => {
     const originalCurrentConfig = Remote.currentConfig,
       originalGetModuleUrl = Remote.getModuleUrl,

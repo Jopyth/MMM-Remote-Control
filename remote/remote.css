@@ -194,7 +194,8 @@ body {
   font-weight: 300;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: clamp(0.5em, 2vw, 1em) 0;
+  padding-block: 0;
+  padding-inline: var(--spacing-md);
   margin-bottom: 0;
   background: linear-gradient(
     135deg,
@@ -242,6 +243,10 @@ body.remote-auth-screen .main-content {
 
 .header-title {
   grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
   text-align: center;
   line-height: 1.2;
   min-width: 0;
@@ -250,8 +255,9 @@ body.remote-auth-screen .main-content {
   white-space: nowrap;
 
   &::before {
+    color: var(--accent-color);
     font-family: FontAwesome, sans-serif;
-    margin-inline-end: 0.5em;
+    margin-inline-end: 0;
     opacity: 0.9;
   }
 
@@ -272,6 +278,9 @@ body.remote-auth-screen .main-content {
   }
   &.icon-alert::before {
     content: "\f003";
+  }
+  &.icon-notification::before {
+    content: "\f0f3";
   }
   &.icon-links::before {
     content: "\f0c1";
@@ -712,6 +721,11 @@ a {
   padding-block: 0;
 }
 
+.dynamic-header-icon {
+  flex: 0 0 auto;
+  color: var(--accent-color);
+}
+
 .header-title.main-menu-title {
   display: flex;
   min-height: 0;
@@ -740,24 +754,19 @@ a {
   display: none;
 }
 
+.responsive-menu-grid > .button {
+  width: min(100%, 400px);
+  min-width: min(260px, 100%);
+  box-sizing: border-box;
+}
+
 .responsive-menu-grid > .button > .fa,
 .responsive-menu-grid > .button > .stack {
   color: var(--accent-color);
 }
 
-.links-tile-grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--spacing-sm);
-  width: 100%;
-}
-
-.links-tile-grid > .button {
-  width: min(calc(100% - 12px), 400px);
+.custom-menu-grid > :not(.button) {
   min-width: 0;
-  box-sizing: border-box;
-  margin-inline: auto;
 }
 
 @media (min-width: 700px) {
@@ -768,11 +777,6 @@ a {
     width: min(920px, 95%);
     padding: 12px;
     margin-inline: auto;
-  }
-
-  .menu-tile-grid:has(> .links-tile-grid) {
-    display: block;
-    padding: 0;
   }
 
   .responsive-menu-grid > .button {
@@ -2235,8 +2239,30 @@ pre {
   }
 }
 
+#classes-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: min(100%, 424px);
+  margin-inline: auto;
+}
+
+#classes-results > .button {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+#classes-results > .button .text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* ===== Classes Menu Status Badges ===== */
 .class-status-badge {
+  flex: 0 0 2.8em;
   margin-inline-start: auto;
   padding: 0.3em 0.6em;
   border-radius: 1em;

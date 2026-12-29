@@ -264,10 +264,8 @@ Object.assign(Remote, {
    * @returns {string} HTML string for the links menu nav
    */
   renderLinksMenu() {
-    return `<nav class="menu-nav menu-tile-grid">
-        <div id="links-container-nav" class="responsive-menu-grid links-tile-grid">
-          <!-- Links will be dynamically inserted here -->
-        </div>
+    return `<nav id="links-container-nav" class="menu-nav responsive-menu-grid links-tile-grid">
+        <!-- Links will be dynamically inserted here -->
       </nav>`
   },
 
