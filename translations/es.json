@@ -49,7 +49,6 @@
   "CANCEL": "Cancelar",
   "NO_MODULES_LOADED": "No hay modulos cargados.",
   "SAVE": "Guardar",
-  "EXPERIMENTAL": "Esta es una función experimental, puede corromper tu archivo config. Haz copia de tu configuración primero, por si acaso!",
   "CONFIRM_SHUTDOWN": "El sistema se apagará.",
   "CONFIRM_REBOOT": "El sistema se reiniciará.",
   "CONFIRM_RESTARTMM": "El MagicMirror² se reiniciará.",

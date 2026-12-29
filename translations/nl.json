@@ -49,7 +49,6 @@
   "CANCEL": "Annuleren",
   "NO_MODULES_LOADED": "Geen module geladen.",
   "SAVE": "Opslaan",
-  "EXPERIMENTAL": "Dit is een experimentele feature, het kan je configuratie bestand onleesbaar maken. Sla voor de zekerheid eerst je configuratie op!",
   "CONFIRM_SHUTDOWN": "Het systeem wordt uitgeschakeld.",
   "CONFIRM_REBOOT": "Het systeem wordt opnieuw gestart.",
   "CONFIRM_RESTARTMM": "MagicMirror² wordt opnieuw gestart.",

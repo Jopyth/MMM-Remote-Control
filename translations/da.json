@@ -49,7 +49,6 @@
   "CANCEL": "Annullere",
   "NO_MODULES_LOADED": "Ingen moduler indlæst.",
   "SAVE": "Gem",
-  "EXPERIMENTAL": "Dette er en eksperimentel funktion, det kan ødelægge din konfigurationsfil. Sikkerhedskopier først din konfiguration, hvis det er tilfældet!",
   "CONFIRM_SHUTDOWN": "Systemet lukker ned.",
   "CONFIRM_REBOOT": "Systemet genstarter.",
   "CONFIRM_RESTARTMM": "MagicMirror² genstarter.",

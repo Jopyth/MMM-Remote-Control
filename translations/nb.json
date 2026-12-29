@@ -49,7 +49,6 @@
   "CANCEL": "Avbryt",
   "NO_MODULES_LOADED": "Ingen modul lastet.",
   "SAVE": "Lagre",
-  "EXPERIMENTAL": "Dette er en eksperimentell funksjon, det kan ødelegge konfigurasjonsfilen din. Sikkerhetskopier din konfigurasjon først, bare i tilfelle!",
   "CONFIRM_SHUTDOWN": "Systemet slås av.",
   "CONFIRM_REBOOT": "Systemet vil starte på nytt.",
   "CONFIRM_RESTARTMM": "MagicMirror² vil starte på nytt.",

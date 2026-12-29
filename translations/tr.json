@@ -49,7 +49,6 @@
   "CANCEL": "İptal",
   "NO_MODULES_LOADED": "Modül yüklenmedi.",
   "SAVE": "Kaydet",
-  "EXPERIMENTAL": "Bu deneysel bir özellik dolayısıyla config.js dosyanız zarar görebilir. Önce config.js dosyanızı yedekleyin!",
   "CONFIRM_SHUTDOWN": "Sistem kapatılacak.",
   "CONFIRM_REBOOT": "Sistem yeniden başlatılacak.",
   "CONFIRM_RESTARTMM": "MagicMirror² yeniden başlatılacak.",

@@ -661,7 +661,6 @@
                     "CANCEL": "Cancel",
                     "NO_MODULES_LOADED": "No module loaded.",
                     "SAVE": "Save",
-                    "EXPERIMENTAL": "This is an experimental feature, it could corrupt your config file. Backup your config first, just in case!",
                     "CONFIRM_SHUTDOWN": "The system will shut down.",
                     "CONFIRM_REBOOT": "The system will restart.",
                     "CONFIRM_RESTARTMM": "MagicMirror² will restart.",

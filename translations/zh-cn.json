@@ -49,7 +49,6 @@
   "CANCEL": "取消",
   "NO_MODULES_LOADED": "无模块.",
   "SAVE": "保存",
-  "EXPERIMENTAL": "这是一个实验特性, 它可能会损坏你的配置文件.",
   "CONFIRM_SHUTDOWN": "即将关机.",
   "CONFIRM_REBOOT": "系统即将重启.",
   "CONFIRM_RESTARTMM": "MagicMirror²即将重启.",

@@ -398,11 +398,7 @@ Object.assign(Remote, {
    */
   renderSettingsMenuContent() {
     const t = key => this.translate(key)
-    return `<div id="settings-warning" class="settings-warning">
-        <span class="fa fa-fw fa-exclamation-triangle" aria-hidden="true"></span>
-        <span>${t('EXPERIMENTAL')}</span>
-      </div>
-      <div class="action-buttons-row">
+    return `<div class="action-buttons-row">
         <div id="save-config" class="button">
           <span class="fa fa-fw fa-save" aria-hidden="true"></span>
           <span class="text">${t('SAVE')}</span>

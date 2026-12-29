@@ -49,7 +49,6 @@
   "CANCEL": "Annulla",
   "NO_MODULES_LOADED": "Nessun modulo caricato.",
   "SAVE": "Salva",
-  "EXPERIMENTAL": "Questa è una funzione sperimentale e potrebbe rendere illeggibile il file config. Effettua prima il backup del tuo config per sicurezza!",
   "CONFIRM_SHUTDOWN": "Il sistema verrà arrestato.",
   "CONFIRM_REBOOT": "Il sistema verrà riavviato.",
   "CONFIRM_RESTARTMM": "MagicMirror² verrà riavviato.",

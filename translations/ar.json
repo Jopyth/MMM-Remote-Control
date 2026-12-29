@@ -49,7 +49,6 @@
   "CANCEL": "إلغاء",
   "NO_MODULES_LOADED": "لم تُحمَّل أي وحدة.",
   "SAVE": "حفظ",
-  "EXPERIMENTAL": "هذه ميزة تجريبية وقد تتلف ملف الإعدادات. انسخ ملف الإعدادات احتياطيًا أولًا تحسبًا لذلك!",
   "CONFIRM_SHUTDOWN": "سيتم إيقاف تشغيل النظام.",
   "CONFIRM_REBOOT": "سيُعاد تشغيل النظام.",
   "CONFIRM_RESTARTMM": "سيُعاد تشغيل MagicMirror².",

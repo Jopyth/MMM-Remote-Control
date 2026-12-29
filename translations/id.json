@@ -49,7 +49,6 @@
   "CANCEL": "Membatalkan",
   "NO_MODULES_LOADED": "Tidak ada modul yang dimuat.",
   "SAVE": "Simpan",
-  "EXPERIMENTAL": "Ini adalah fitur percobaan, dapat merusak file config Anda. Backup config Anda terlebih dahulu, untuk berjaga-jaga!",
   "CONFIRM_SHUTDOWN": "Sistem akan matikan.",
   "CONFIRM_REBOOT": "Sistem akan restart.",
   "CONFIRM_RESTARTMM": "MagicMirror² akan restart.",
