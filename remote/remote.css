@@ -225,8 +225,8 @@ body {
 body.remote-auth-screen .header {
   width: min(420px, calc(100% - 24px));
   max-width: none;
-  min-height: 72px;
-  height: 72px;
+  min-height: 64px;
+  height: 64px;
   margin-bottom: 0;
   padding: 0 12px;
   border: 1px solid var(--glass-border);
@@ -970,6 +970,8 @@ a {
 .security-warning-bar {
   flex: 0 0 auto;
   position: sticky;
+  width: 100vw;
+  margin-inline: 0;
   z-index: 50;
   top: 0;
   display: grid;
@@ -977,7 +979,6 @@ a {
   align-items: center;
   gap: 8px;
   box-sizing: border-box;
-  width: 100%;
   min-height: 36px;
   padding: 6px 10px;
   border-bottom: 1px solid rgba(255, 110, 110, 0.42);
@@ -1032,8 +1033,22 @@ a {
 }
 
 @media (max-width: 600px) {
+  .header {
+    flex-basis: 64px;
+    width: 100vw;
+    max-width: none;
+    min-height: 64px;
+    height: 64px;
+    margin-inline: 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: clamp(0.95em, 3vw, 1.45em);
+  }
+
   .header-title.main-menu-title {
-    font-size: 24px;
+    font-size: 20px;
+    line-height: 1.05;
   }
 
   body.remote-auth-screen .header {
@@ -1068,6 +1083,11 @@ a {
   .remote-login-warning,
   .security-warning-bar {
     font-size: 14px;
+  }
+
+  .security-warning-bar {
+    width: 100vw;
+    margin-inline: 0;
   }
 
   .security-warning-summary {
@@ -2059,10 +2079,6 @@ pre {
 
 /* Stack buttons vertically on narrow screens */
 @media (max-width: 600px) {
-  .header {
-    max-width: 95%;
-  }
-
   .action-buttons-row {
     grid-template-columns: minmax(0, 1fr);
     width: 90%;
