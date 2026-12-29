@@ -957,9 +957,9 @@ Object.assign(
           moduleData = configData.modules
         this.configModulesOriginal = structuredClone(moduleData)
         this.generalConfigOriginal = Object.fromEntries(
-          ['address', 'port', 'ipWhitelist']
-            .filter(key => Object.hasOwn(configData, key))
-            .map(key => [key, structuredClone(configData[key])]),
+          Object.entries(configData)
+            .filter(([key]) => key !== 'modules')
+            .map(([key, value]) => [key, structuredClone(value)]),
         )
         this.renderGeneralConfigSettings(configData)
         if (this.addModule) {
@@ -1012,43 +1012,62 @@ Object.assign(
 
       const fields = document.createElement('div')
       fields.className = 'general-config-fields'
-      const addField = (key, type, value, help) => {
+      const sensitiveKeys = new Set(['address', 'port', 'ipWhitelist'])
+      const addField = (key, value) => {
         const label = document.createElement('label')
         label.className = 'config-label general-config-field'
         const name = document.createElement('span')
         name.className = 'label-name'
         name.textContent = key
-        const input = document.createElement(key === 'ipWhitelist' ? 'textarea' : 'input')
+        const isStringList = Array.isArray(value) && value.every(item => typeof item === 'string')
+        const isJsonValue = (Array.isArray(value) && !isStringList) || (value !== null && typeof value === 'object')
+        const input = document.createElement(isStringList || isJsonValue ? 'textarea' : 'input')
         input.className = 'global-config-input'
         input.dataset.configKey = key
-        if (key === 'ipWhitelist') {
+        input.dataset.configType = isStringList ? 'string-list' : typeof value
+        if (isJsonValue) input.dataset.configType = 'json'
+        if (typeof value === 'boolean') {
+          input.type = 'checkbox'
+          input.checked = value
+        }
+        else if (typeof value === 'number') {
+          input.type = 'number'
+          input.value = String(value)
+          input.step = 'any'
+        }
+        else if (isStringList) {
           input.rows = 4
-          input.value = Array.isArray(value) ? value.join('\n') : ''
-          input.placeholder = 'One IP address or CIDR range per line'
+          input.value = value.join('\n')
+          input.placeholder = 'One value per line'
+        }
+        else if (isJsonValue || value === null) {
+          input.dataset.configType = 'json'
+          input.rows = 6
+          input.value = JSON.stringify(value, null, 2)
+          input.spellcheck = false
         }
         else {
-          input.type = type
+          input.type = 'text'
           input.value = value ?? ''
-          if (key === 'port') {
-            input.required = true
-            input.min = '1'
-            input.max = '65535'
-            input.step = '1'
-          }
+        }
+        if (key === 'port') {
+          input.required = true
+          input.min = '1'
+          input.max = '65535'
+          input.step = '1'
         }
         input.addEventListener('input', () => {
           this.generalConfigChanged.add(key)
-          warning.hidden = false
+          warning.hidden = [...sensitiveKeys].every(sensitiveKey => !this.generalConfigChanged.has(sensitiveKey))
           document.querySelector('#save-config')?.classList.add('highlight')
         })
-        label.title = help
         label.append(name, input)
         fields.append(label)
       }
 
-      addField('address', 'text', configData.address, 'MagicMirror listen address')
-      addField('port', 'number', configData.port, 'MagicMirror server port')
-      addField('ipWhitelist', 'text', configData.ipWhitelist, 'Allowed client IP addresses or CIDR ranges')
+      for (const [key, value] of Object.entries(configData)) {
+        if (key !== 'modules') addField(key, value)
+      }
       container.replaceChildren(heading, warning, fields)
     },
 
@@ -1216,6 +1235,16 @@ Object.assign(
       )
     },
 
+    readGeneralConfigInput(input) {
+      switch (input.dataset.configType) {
+        case 'boolean': return input.checked
+        case 'number': return input.valueAsNumber
+        case 'string-list': return input.value.split(/\r?\n/u).map(value => value.trim()).filter(Boolean)
+        case 'json': return JSON.parse(input.value)
+        default: return input.value
+      }
+    },
+
     saveConfig() {
       // Prevent saving before current saving is finished
       if (this.saving) {
@@ -1250,19 +1279,18 @@ Object.assign(
       const globalInputs = [...document.querySelectorAll('.global-config-input')]
       for (const key of changedGeneralConfigKeys) {
         const input = globalInputs.find(element => element.dataset.configKey === key)
-        if (key === 'port') {
-          if (!input.reportValidity()) {
-            this.saving = false
-            this.setStatus('error')
-            return
-          }
-          updatedGeneralConfig[key] = input.valueAsNumber
+        if (!input || !input.reportValidity()) {
+          this.saving = false
+          this.setStatus('error')
+          return
         }
-        else if (key === 'ipWhitelist') {
-          updatedGeneralConfig[key] = input.value.split(/\r?\n/u).map(value => value.trim()).filter(Boolean)
+        try {
+          updatedGeneralConfig[key] = this.readGeneralConfigInput(input)
         }
-        else {
-          updatedGeneralConfig[key] = input.value
+        catch (error) {
+          this.saving = false
+          this.setStatus('error', `${key}: ${error.message}`)
+          return
         }
       }
       this.appendConfigDiff([], this.generalConfigOriginal || {}, updatedGeneralConfig, operations)

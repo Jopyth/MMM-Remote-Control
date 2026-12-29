@@ -61,7 +61,16 @@ describe('remote config operation builder', () => {
     document.body.append(container, saveButton)
     let notification
     Remote.generalConfigChanged = new Set()
-    Remote.generalConfigOriginal = { address: 'localhost', port: 8080, ipWhitelist: ['127.0.0.1'] }
+    Remote.generalConfigOriginal = {
+      address: 'localhost',
+      port: 8080,
+      ipWhitelist: ['127.0.0.1'],
+      language: 'en',
+      logLevel: ['INFO'],
+      timeFormat: 24,
+      useHttps: false,
+      electronOptions: { fullscreen: true },
+    }
     Remote.savedData = { config: { ...Remote.generalConfigOriginal, modules: [] } }
     Remote.configModulesOriginal = []
     Remote.deletedModules = []
@@ -76,16 +85,28 @@ describe('remote config operation builder', () => {
       const warning = document.querySelector('.general-config-warning')
       assert.equal(address.value, 'localhost')
       assert.equal(document.querySelector('[data-config-key="port"]').value, '8080')
+      assert.equal(document.querySelector('[data-config-key="language"]').value, 'en')
+      assert.equal(document.querySelector('[data-config-key="logLevel"]').value, 'INFO')
+      assert.equal(document.querySelector('[data-config-key="useHttps"]').type, 'checkbox')
+      assert.equal(JSON.parse(document.querySelector('[data-config-key="electronOptions"]').value).fullscreen, true)
       assert.equal(warning.hidden, true)
 
       address.value = '0.0.0.0'
       address.dispatchEvent(new window.Event('input'))
       assert.equal(warning.hidden, false)
+      const language = document.querySelector('[data-config-key="language"]')
+      language.value = 'de'
+      language.dispatchEvent(new window.Event('input'))
+      const useHttps = document.querySelector('[data-config-key="useHttps"]')
+      useHttps.checked = true
+      useHttps.dispatchEvent(new window.Event('input'))
 
       Remote.saveConfig()
       assert.equal(notification.name, 'NEW_CONFIG')
       assert.deepEqual(notification.payload.operations, [
         { op: 'set', path: ['address'], value: '0.0.0.0' },
+        { op: 'set', path: ['language'], value: 'de' },
+        { op: 'set', path: ['useHttps'], value: true },
       ])
     }
     finally {
