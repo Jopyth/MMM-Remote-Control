@@ -34,6 +34,7 @@ const { WebSessionStore } = require('./lib/webSession.js')
 const { includes } = require('./lib/utils.js')
 const configManager = require('./lib/configManager.js')
 const configDiff = require('./lib/configDiff.js')
+const backupManager = require('./lib/backupManager.js')
 const configSource = require('./lib/configSource.js')
 const moduleManager = require('./lib/moduleManager.js')
 const systemControl = require('./lib/systemControl.js')
@@ -332,6 +333,7 @@ module.exports = NodeHelper.create({
       await fs.promises.copyFile(configPath, backupPath)
       hasBackup = true
       await this.writeConfigAtomically(configPath, configContent, configStats.mode)
+      await backupManager.clearBackupMetadata(backupSlot.slot)
       this.configOnHd = newConfig
       this.thisConfig = newConfig.modules.find(module_ => module_.module === 'MMM-Remote-Control')?.config || {}
       this.getApiKey()

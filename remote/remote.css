@@ -32,6 +32,135 @@
   --letter-spacing: 0.05em;
 }
 
+.backup-manager {
+  max-height: 75vh;
+  overflow: auto;
+}
+
+.backup-diff-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+
+.backup-diff-view h2 {
+  flex: 0 0 auto;
+  margin-block: 0.2em 0.4em;
+  font-size: 1em;
+}
+
+.backup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.backup-table th,
+.backup-table td {
+  padding: 0.55em;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.backup-table tr.pinned {
+  background: rgba(74, 158, 255, 0.15);
+}
+
+.backup-actions {
+  display: flex;
+  gap: 0.35em;
+}
+
+.backup-action {
+  min-width: 2.5em;
+  min-height: 2.5em;
+  padding: 0.35em;
+}
+
+.backup-diff-comparison {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(22rem, 1fr) minmax(22rem, 1fr);
+  min-height: 0;
+  overflow: auto;
+  background: var(--bg-color-back);
+  border: 1px solid var(--border-color);
+  font-size: 0.75em;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.backup-diff-column-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.65em 0.8em;
+  background: #303030;
+  border-bottom: 1px solid var(--border-color-light);
+  color: var(--text-color-bright);
+  font-weight: bold;
+}
+
+.backup-diff-cell {
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  min-width: 0;
+  border-bottom: 1px solid rgba(153, 153, 153, 0.15);
+}
+
+.backup-diff-cell code {
+  display: block;
+  min-height: 1.5em;
+  overflow: visible;
+  padding: 0.05em 0.65em;
+  color: var(--text-color-bright);
+  white-space: pre;
+}
+
+.backup-diff-line-number {
+  padding: 0.05em 0.55em;
+  border-right: 1px solid rgba(153, 153, 153, 0.25);
+  color: var(--text-color-medium);
+  text-align: right;
+  user-select: none;
+}
+
+.backup-diff-before.backup-diff-removed,
+.backup-diff-before.backup-diff-changed {
+  background: rgba(210, 70, 70, 0.28);
+}
+
+.backup-diff-after.backup-diff-added,
+.backup-diff-after.backup-diff-changed {
+  background: rgba(55, 155, 95, 0.28);
+}
+
+.backup-diff-cell:has(.backup-diff-line-number:empty) {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+@media (max-width: 640px) {
+  .backup-diff-comparison {
+    grid-template-columns: minmax(14rem, 1fr) minmax(14rem, 1fr);
+  }
+  .backup-table th:nth-child(3),
+  .backup-table td:nth-child(3) {
+    display: none;
+  }
+
+  .backup-table th,
+  .backup-table td {
+    padding: 0.4em 0.25em;
+    font-size: 0.8em;
+  }
+
+  .backup-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 2.5em);
+  }
+}
+
 html {
   cursor: auto;
   scroll-behavior: smooth;
@@ -526,7 +655,60 @@ a {
 
 #result-contents {
   padding: 0.5em;
+  min-height: 0;
   overflow-y: auto;
+}
+
+.result:has(.backup-diff-view) {
+  width: calc(100% - 2em);
+  height: calc(100% - 2em);
+  inset: 1em;
+  font-size: clamp(14px, 1.25vw, 22px);
+}
+
+.result:has(.backup-diff-view) #result-contents {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  overflow: hidden;
+  padding-top: 0.6em;
+}
+
+.result:has(.backup-diff-view) #close-result {
+  position: absolute;
+  top: 0.45em;
+  right: 0.45em;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+}
+
+.result:has(.backup-diff-view) #close-result .delete-button {
+  display: grid;
+  inset: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #111;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 26px;
+  opacity: 1;
+}
+
+.result:has(.backup-diff-view) #close-result .delete-button:hover,
+.result:has(.backup-diff-view) #close-result .delete-button:focus-visible {
+  background: #b93232;
+  color: #fff;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  transform: none;
+}
+
+.result:has(.backup-diff-view) .backup-diff-view h2 {
+  padding-right: 56px;
 }
 
 .module-line {

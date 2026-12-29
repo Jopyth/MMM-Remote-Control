@@ -240,6 +240,41 @@ describe('configManager.findBestBackupSlot', () => {
     assert.deepEqual(result.mtime, new Date(0))
   })
 
+  test('skips pinned backup slots when all slots exist', async () => {
+    const metadata = { 2: { name: 'Important', pinned: true } }
+    const originalReadFile = fs.promises.readFile
+    fs.promises.readFile = async filePath => filePath.endsWith('backups.json')
+      ? JSON.stringify(metadata)
+      : originalReadFile(filePath)
+    fs.promises.stat = async (filePath) => {
+      const slot = Number((/backup(\d+)$/u).exec(filePath)?.[1])
+      return { mtime: new Date(Date.UTC(2025, 0, slot)) }
+    }
+
+    try {
+      const result = await configManager.findBestBackupSlot()
+      assert.equal(result.slot, 1)
+    }
+    finally {
+      fs.promises.readFile = originalReadFile
+    }
+  })
+
+  test('returns no slot when all backups are pinned', async () => {
+    const metadata = Object.fromEntries(Array.from({ length: 30 }, (_, index) => [index + 1, { name: '', pinned: true }]))
+    const originalReadFile = fs.promises.readFile
+    fs.promises.readFile = async filePath => filePath.endsWith('backups.json') ? JSON.stringify(metadata) : originalReadFile(filePath)
+    fs.promises.stat = async () => ({ mtime: new Date() })
+
+    try {
+      const result = await configManager.findBestBackupSlot()
+      assert.equal(result, null)
+    }
+    finally {
+      fs.promises.readFile = originalReadFile
+    }
+  })
+
   test('retains 30 backup files in addition to the current config', () => {
     assert.equal(configManager.BACKUP_HISTORY_SIZE - 1, 30)
   })

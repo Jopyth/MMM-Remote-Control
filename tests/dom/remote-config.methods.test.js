@@ -411,6 +411,88 @@ describe('schema descriptions', () => {
   })
 })
 
+describe('backup manager requests', () => {
+  test('renaming sends an uppercase PATCH request', async () => {
+    const originalFetch = fetch
+    const originalRefresh = Remote.restoreConfigMenu
+    const originalSetStatus = Remote.setStatus
+    let request
+    Object.defineProperty(globalThis, 'fetch', {
+      configurable: true,
+      value: async (url, options) => {
+        request = { url, options }
+        return Response.json({ success: true }, { status: 200 })
+      },
+    })
+    Remote.restoreConfigMenu = async () => {}
+    Remote.setStatus = () => {}
+
+    try {
+      await Remote.updateBackup(7, { name: 'Before update' })
+      assert.equal(request.options.method, 'PATCH')
+      assert.equal(request.url, './api/backups/7')
+      assert.deepEqual(JSON.parse(request.options.body), { name: 'Before update' })
+    }
+    finally {
+      Object.defineProperty(globalThis, 'fetch', {
+        configurable: true,
+        value: originalFetch,
+      })
+      Remote.restoreConfigMenu = originalRefresh
+      Remote.setStatus = originalSetStatus
+    }
+  })
+
+  test('reports an HTTP error for an empty API response', async () => {
+    await assert.rejects(
+      Remote.parseBackupResponse(new Response('', { status: 405 })),
+      /Backup request failed \(HTTP 405\)/u,
+    )
+  })
+
+  test('renders aligned backup and current lines side by side', async () => {
+    const originalFetch = fetch
+    const originalSetStatus = Remote.setStatus
+    let rendered
+    Object.defineProperty(globalThis, 'fetch', {
+      configurable: true,
+      value: async () => Response.json({
+        success: true,
+        diff: {
+          text: 'unused',
+          rows: [{
+            type: 'changed',
+            before: 'old value',
+            after: 'new value',
+            beforeNumber: 4,
+            afterNumber: 4,
+          }],
+        },
+      }),
+    })
+    Remote.setStatus = (_status, _message, content) => {
+      if (content) rendered = content
+    }
+
+    try {
+      await Remote.showBackupDiff(2, 'Before update')
+      const cells = rendered.querySelectorAll('.backup-diff-cell')
+      assert.equal(cells.length, 2)
+      assert.match(cells[0].textContent, /4old value/u)
+      assert.match(cells[1].textContent, /4new value/u)
+      assert.equal(cells[0].classList.contains('backup-diff-changed'), true)
+      assert.equal(rendered.querySelectorAll('.backup-diff-column-heading').length, 2)
+    }
+    finally {
+      Object.defineProperty(globalThis, 'fetch', {
+        configurable: true,
+        value: originalFetch,
+      })
+      Remote.setStatus = originalSetStatus
+    }
+  })
+})
+
 describe('updateSliderThumbColor', () => {
   test('brightness at 0% -> dark thumb color', () => {
     const slider = makeSlider(0)

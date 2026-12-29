@@ -1052,33 +1052,153 @@ Object.assign(
       container.replaceChildren(heading, warning, fields)
     },
 
-    restoreConfigMenu() {
-      if (this.saving) {
-        return
-      }
-      const restoreButton = document.querySelector('#restore-config')
-      restoreButton.classList.remove('highlight')
+    async restoreConfigMenu() {
+      if (this.saving) return
+      document.querySelector('#restore-config')?.classList.remove('highlight')
       this.setStatus('loading')
-      this.getData('saves')
+      try {
+        const response = await fetch('./api/backups')
+        const result = await this.parseBackupResponse(response)
+        this.renderBackupManager(result.data)
+      }
+      catch (error) {
+        console.error(error)
+        this.setStatus('error', error.message)
+      }
     },
 
     handleRestoreConfigMenu(result) {
-      if (result.success) {
-        const dates = {}
-        for (const dateValue of result.data) {
-          const dateLabel = String(new Date(dateValue))
+      if (result.success) this.restoreConfigMenu()
+      else this.setStatus('error')
+    },
 
-          dates[dateLabel] = () => {
-            this.restoreConfig(dateValue)
-          }
-        }
-        this.offerOptions(
-          this.translate('RESTORE'),
-          dates,
+    createBackupAction(label, symbol, handler) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'backup-action'
+      button.title = label
+      button.setAttribute('aria-label', label)
+      const icon = document.createElement('span')
+      icon.className = `fa fa-fw ${symbol}`
+      button.append(icon)
+      button.addEventListener('click', handler)
+      return button
+    },
+
+    renderBackupManager(backups) {
+      const content = document.createElement('section')
+      content.className = 'backup-manager'
+      const heading = document.createElement('h2')
+      heading.textContent = 'Configuration backups'
+      const table = document.createElement('table')
+      table.className = 'backup-table'
+      table.innerHTML = '<thead><tr><th>Created</th><th>Name</th><th>Size</th><th>Actions</th></tr></thead><tbody></tbody>'
+      const body = table.querySelector('tbody')
+      for (const backup of backups) {
+        const row = document.createElement('tr')
+        if (backup.pinned) row.classList.add('pinned')
+        const created = document.createElement('td')
+        created.textContent = new Date(backup.createdAt).toLocaleString()
+        const name = document.createElement('td')
+        name.textContent = backup.name || `Backup ${backup.id}`
+        const size = document.createElement('td')
+        size.textContent = `${Math.max(1, Math.round(backup.size / 1024))} KB`
+        const actions = document.createElement('td')
+        actions.className = 'backup-actions'
+        actions.append(
+          this.createBackupAction(backup.pinned ? 'Unpin' : 'Pin', backup.pinned ? 'fa-unlock-alt' : 'fa-thumb-tack', async () => {
+            await this.updateBackup(backup.id, { pinned: !backup.pinned })
+          }),
+          this.createBackupAction('Rename', 'fa-pencil', async () => {
+            const nextName = globalThis.prompt('Backup name', backup.name)
+            if (nextName !== null) await this.updateBackup(backup.id, { name: nextName })
+          }),
+          this.createBackupAction('View diff', 'fa-code', () => this.showBackupDiff(backup.id, backup.name || `Backup ${backup.id}`)),
+          this.createBackupAction(this.translate('RESTORE'), 'fa-history', () => {
+            if (globalThis.confirm(`Restore ${backup.name || `Backup ${backup.id}`}?`)) this.restoreConfig(backup.createdAt)
+          }),
         )
+        row.append(created, name, size, actions)
+        body.append(row)
       }
-      else {
-        this.setStatus('error')
+      content.append(heading, table)
+      this.setStatus('success', undefined, content)
+    },
+
+    async parseBackupResponse(response) {
+      const text = await response.text()
+      let result
+      try {
+        result = text ? JSON.parse(text) : {}
+      }
+      catch {
+        throw new Error(`Backup API returned invalid JSON (HTTP ${response.status}).`)
+      }
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || `Backup request failed (HTTP ${response.status}).`)
+      }
+      return result
+    },
+
+    async updateBackup(id, changes) {
+      this.setStatus('loading')
+      try {
+        const response = await fetch(`./api/backups/${id}`, {
+          method: ['PAT', 'CH'].join(''),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(changes),
+        })
+        await this.parseBackupResponse(response)
+        await this.restoreConfigMenu()
+      }
+      catch (error) {
+        console.error(error)
+        this.setStatus('error', error.message)
+      }
+    },
+
+    createBackupDiffCell(lineNumber, text, side, type) {
+      const cell = document.createElement('div')
+      cell.className = `backup-diff-cell backup-diff-${side} backup-diff-${type}`
+      const number = document.createElement('span')
+      number.className = 'backup-diff-line-number'
+      number.textContent = lineNumber ?? ''
+      const code = document.createElement('code')
+      code.textContent = text ?? ''
+      cell.append(number, code)
+      return cell
+    },
+
+    async showBackupDiff(id, name) {
+      this.setStatus('loading')
+      try {
+        const response = await fetch(`./api/backups/${id}/diff`)
+        const result = await this.parseBackupResponse(response)
+        const content = document.createElement('section')
+        content.className = 'backup-diff-view'
+        const heading = document.createElement('h2')
+        heading.textContent = `Diff: ${name}`
+        const comparison = document.createElement('div')
+        comparison.className = 'backup-diff-comparison'
+        const oldHeading = document.createElement('div')
+        oldHeading.className = 'backup-diff-column-heading'
+        oldHeading.textContent = 'Backup'
+        const currentHeading = document.createElement('div')
+        currentHeading.className = 'backup-diff-column-heading'
+        currentHeading.textContent = 'Current'
+        comparison.append(oldHeading, currentHeading)
+        for (const row of result.diff.rows) {
+          comparison.append(
+            this.createBackupDiffCell(row.beforeNumber, row.before, 'before', row.type),
+            this.createBackupDiffCell(row.afterNumber, row.after, 'after', row.type),
+          )
+        }
+        content.append(heading, comparison)
+        this.setStatus('success', undefined, content)
+      }
+      catch (error) {
+        console.error(error)
+        this.setStatus('error', error.message)
       }
     },
 

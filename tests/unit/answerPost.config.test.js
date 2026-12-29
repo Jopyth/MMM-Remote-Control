@@ -124,7 +124,10 @@ describe('answerPost config persistence', () => {
 
     let written
     let renamed
-    fs.promises.readFile = async () => BASE_CONFIG_SOURCE
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return BASE_CONFIG_SOURCE
+    }
     fs.promises.copyFile = async (source, destination) => {
       assert.equal(source, expectedConfigPath)
       assert.equal(destination, path.resolve('config/config.js.backup3'))
@@ -202,7 +205,10 @@ describe('answerPost config persistence', () => {
       error_.code = 'ENOENT'
       throw error_
     }
-    fs.promises.readFile = async () => BASE_CONFIG_SOURCE
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return BASE_CONFIG_SOURCE
+    }
     fs.promises.copyFile = async () => {
       // Copy succeeds
     }
@@ -235,7 +241,10 @@ describe('answerPost config persistence', () => {
       error.code = 'ENOENT'
       throw error
     }
-    fs.promises.readFile = async () => BASE_CONFIG_SOURCE
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return BASE_CONFIG_SOURCE
+    }
     fs.promises.copyFile = async () => {}
     fs.promises.chmod = async () => {}
     let written
@@ -279,7 +288,10 @@ describe('answerPost config persistence', () => {
       error.code = 'ENOENT'
       throw error
     }
-    fs.promises.readFile = async () => originalSource
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return originalSource
+    }
     let hasBackup = false
     let wasConfigWritten = false
     let wasConfigReplaced = false

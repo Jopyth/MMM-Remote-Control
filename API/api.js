@@ -11,11 +11,55 @@
 const path = require('node:path')
 const { randomUUID } = require('node:crypto')
 const express = require('express')
+const backupManager = require('../lib/backupManager.js')
 const {
   DEFAULT_SESSION_COOKIE,
   DEFAULT_SESSION_LIFETIME,
   isSecureEqual,
 } = require('../lib/webSession.js')
+
+/**
+ * Register backup management routes.
+ * @param {object} api API context with an Express router
+ * @returns {void}
+ */
+function registerBackupRoutes(api) {
+  api.expressRouter.get('/backups', async (_request, response) => {
+    try {
+      response.json({ success: true, data: await backupManager.listBackups() })
+    }
+    catch (error) {
+      response.status(500).json({ success: false, message: error.message })
+    }
+  })
+  api.expressRouter.get('/backups/:id/diff', async (request, response) => {
+    const id = Number(request.params.id)
+    if (!Number.isSafeInteger(id) || id < 1 || id >= 31) {
+      response.status(400).json({ success: false, message: 'Invalid backup id.' })
+      return
+    }
+    try {
+      response.json({ success: true, diff: await backupManager.getBackupDiff(id) })
+    }
+    catch (error) {
+      response.status(error.code === 'ENOENT' ? 404 : 500).json({ success: false, message: error.message })
+    }
+  })
+  api.expressRouter.patch('/backups/:id', async (request, response) => {
+    const id = Number(request.params.id)
+    if (!Number.isSafeInteger(id) || id < 1 || id >= 31) {
+      response.status(400).json({ success: false, message: 'Invalid backup id.' })
+      return
+    }
+    try {
+      const metadata = await backupManager.updateBackupMetadata(id, request.body ?? {})
+      response.json({ success: true, data: { id, ...metadata } })
+    }
+    catch (error) {
+      response.status(error.code === 'ENOENT' ? 404 : 500).json({ success: false, message: error.message })
+    }
+  })
+}
 
 const getActions = (handler) => {
   const content = typeof handler === 'function'
@@ -334,6 +378,8 @@ module.exports = {
 
       next() // make sure we go to the next routes and don't stop here
     })
+
+    registerBackupRoutes(this)
 
     this.expressRouter.route([
       '/saves',
