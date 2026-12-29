@@ -517,8 +517,18 @@ Object.assign(
           select.value = ''
           if (!isCustom) selectedOption.remove()
         },
-        symbol = document.createElement('span')
-      symbol.className = 'fa fa-fw fa-plus-square button'
+        symbol = document.createElement('button'),
+        icon = document.createElement('span'),
+        text = document.createElement('span')
+      symbol.className = 'config-add-button button'
+      symbol.type = 'button'
+      symbol.setAttribute('aria-label', this.translate('ADD_ENTRY'))
+      symbol.title = this.translate('ADD_ENTRY')
+      icon.className = 'fa fa-fw fa-plus'
+      icon.setAttribute('aria-hidden', 'true')
+      text.className = 'config-add-button-text'
+      text.textContent = this.translate('ADD_ENTRY')
+      symbol.append(icon, text)
       symbol.addEventListener(
         'click',
         addFunction,

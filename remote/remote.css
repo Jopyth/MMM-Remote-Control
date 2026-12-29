@@ -1540,9 +1540,25 @@ nav.notification-menu {
   min-width: 0;
 }
 
-.add-input-wrapper .fa-plus {
+.add-input-wrapper .config-add-button {
   flex: 0 0 auto;
-  justify-content: space-around;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 10px;
+  justify-content: center;
+  white-space: nowrap;
+  color: var(--text-color-bright);
+}
+
+.config-add-button-text {
+  margin-inline-start: 2px;
+}
+
+@media (max-width: 480px) {
+  .add-input-wrapper .config-add-button-text {
+    display: none;
+  }
 }
 
 #load-error {

@@ -359,7 +359,9 @@ describe('config schema helpers', () => {
       assert.equal(select.options[1].dataset.key, 'suggested')
       select.value = 'suggestion-0'
       select.dispatchEvent(new document.defaultView.Event('change'))
-      editor.querySelector(':scope .add-input-wrapper .fa-plus-square').click()
+      const addButton = editor.querySelector(':scope .config-add-button')
+      assert.equal(addButton.textContent.includes('ADD_ENTRY'), true)
+      addButton.click()
       assert.deepEqual(config, { suggested: true })
       assert.deepEqual(Remote.getModuleConfigFromUI().config, { suggested: true })
     }
@@ -391,7 +393,7 @@ describe('config schema helpers', () => {
       select.value = 'custom-property'
       select.dispatchEvent(new document.defaultView.Event('change'))
       input.value = 'manualKey'
-      editor.querySelector(':scope .add-input-wrapper .fa-plus-square').click()
+      editor.querySelector(':scope .config-add-button').click()
       assert.deepEqual(config, { manualKey: '' })
       assert.deepEqual(Remote.getModuleConfigFromUI().config, { manualKey: '' })
     }
