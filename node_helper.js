@@ -39,6 +39,19 @@ const configSource = require('./lib/configSource.js')
 const moduleManager = require('./lib/moduleManager.js')
 const systemControl = require('./lib/systemControl.js')
 
+/**
+ * Check whether a JSON schema contains any default value recursively.
+ * @param {object|undefined} schema - Schema node to inspect
+ * @returns {boolean} Whether the node or one of its children has a default
+ */
+function hasSchemaDefaults(schema) {
+  return Boolean(schema && typeof schema === 'object') && (
+    Object.hasOwn(schema, 'default')
+    || hasSchemaDefaults(schema.items)
+    || Object.values(schema.properties ?? {}).some(property => hasSchemaDefaults(property))
+  )
+}
+
 // Shim of the frontend "Module" object so module files using Module.register() can be loaded server-side
 Module = {
   configDefaults: {},
@@ -69,6 +82,9 @@ module.exports = NodeHelper.create({
     this.template = ''
     this.modulesAvailable = []
     this.modulesInstalled = []
+    this.modulePaths = new Map()
+    this.moduleMetadataWarnings = new Map()
+    this.loadedModuleMetadata = new Set()
 
     this.delayedQueryTimers = {}
     this.webSessions = new WebSessionStore()
@@ -177,8 +193,8 @@ module.exports = NodeHelper.create({
       const result = await moduleManager.readModuleData(
         __dirname,
         this.getModuleDir(),
-        async (module, modulePath) => {
-          await this.loadModuleDefaultConfig(module, modulePath)
+        (module, modulePath) => {
+          this.modulePaths.set(module.name, modulePath)
         },
       )
 
@@ -213,8 +229,8 @@ module.exports = NodeHelper.create({
       modulesDirectory: this.getModuleDir(),
       modulesAvailable: this.modulesAvailable,
       modulesInstalled: this.modulesInstalled,
-      onModuleLoaded: async (module, modulePath) => {
-        await this.loadModuleDefaultConfig(module, modulePath)
+      onModuleLoaded: (module, modulePath) => {
+        this.modulePaths.set(module.name, modulePath)
       },
       onUpdateCheckQueued: (check) => {
         // Track pending update check
@@ -258,24 +274,16 @@ module.exports = NodeHelper.create({
   },
 
   async loadModuleDefaultConfig(module, modulePath) {
+    this.moduleMetadataWarnings ??= new Map()
+    this.loadedModuleMetadata ??= new Set()
+    let runtimeDefaults
     try {
-      await moduleManager.loadModuleDefaultConfig(module, modulePath)
+      runtimeDefaults = await moduleManager.loadModuleDefaultConfig(module, modulePath)
     }
     catch (error) {
-      if (error instanceof ReferenceError) {
-        Log.log(`Could not get defaults for ${module.name}. See #335.`)
-      }
-      else if (error.code === 'MODULE_NOT_FOUND' || error.code === 'ENOENT') {
-        Log.error(`Could not find main module js file for ${module.name}`)
-      }
-      else if (error instanceof SyntaxError) {
-        Log.error(`Could not validate main module js file for ${module.name}`)
-        Log.error(error)
-      }
-      else {
-        Log.error(`Could not load main module js file for ${module.name}. Error found: ${error}`)
-      }
+      Log.error(`Could not load main module js file for ${module.name}. Error found: ${error}`)
     }
+
     try {
       const schemaPath = path.join(modulePath, 'config.schema.json')
       Module.configSchemas[module.name] = JSON.parse(await fs.promises.readFile(schemaPath, 'utf8'))
@@ -286,6 +294,37 @@ module.exports = NodeHelper.create({
         Log.warn(`Could not load config schema for ${module.name}: ${error.message || error}`)
       }
     }
+
+    if (runtimeDefaults?.runtimeDefaultsAvailable) return
+    const schema = Module.configSchemas[module.name]
+    const hasDefaultsInSchema = hasSchemaDefaults(schema)
+    const warnings = []
+    switch (runtimeDefaults?.reason) {
+      case 'module-not-found':
+        Log.error(`Could not find main module js file for ${module.name}`)
+        warnings.push(`Could not find main module js file for ${module.name}`)
+        break
+      case 'syntax-error':
+        Log.error(`Could not validate main module js file for ${module.name}`)
+        Log.error(runtimeDefaults.error)
+        warnings.push(`Could not validate main module js file for ${module.name}`)
+        break
+      case 'browser-globals':
+        if (hasDefaultsInSchema) {
+          Log.debug(`Runtime defaults unavailable for ${module.name}: using defaults from config.schema.json.`)
+        }
+        else {
+          const warning = schema
+            ? `Runtime defaults unavailable for ${module.name}; config.schema.json contains no defaults. Please open an issue in the module repository.`
+            : `Runtime defaults unavailable for ${module.name}; config.schema.json was not found. Please open an issue in the module repository.`
+          Log.warn(warning)
+          warnings.push(warning)
+        }
+        break
+    }
+    if (warnings.length > 0) this.moduleMetadataWarnings.set(module.name, warnings)
+    else this.moduleMetadataWarnings.delete(module.name)
+    this.loadedModuleMetadata.add(module.name)
   },
 
   /**
@@ -499,10 +538,19 @@ module.exports = NodeHelper.create({
     this.sendResponse(response, undefined, { query, data: times.toSorted((a, b) => b - a) })
   },
 
-  handleGetDefaultConfig(query, response) {
+  async handleGetDefaultConfig(query, response) {
+    this.modulePaths ??= new Map()
+    this.moduleMetadataWarnings ??= new Map()
+    this.loadedModuleMetadata ??= new Set()
+    const modulePath = this.modulePaths.get(query.module)
+    if (modulePath && !this.loadedModuleMetadata.has(query.module)) {
+      await this.loadModuleDefaultConfig({ name: query.module }, modulePath)
+    }
+
     const config = Object.hasOwn(Module.configDefaults, query.module) ? Module.configDefaults[query.module] : {}
     const schema = Module.configSchemas[query.module]
-    this.sendResponse(response, undefined, { query, data: config, ...(schema && { schema }) })
+    const warnings = this.moduleMetadataWarnings.get(query.module) ?? []
+    this.sendResponse(response, undefined, { query, data: config, ...(schema && { schema }), ...(warnings.length > 0 && { warnings }) })
   },
 
   handleGetModules(query, response) {
@@ -577,8 +625,7 @@ module.exports = NodeHelper.create({
     const handler = handlers[query.data]
 
     if (handler) {
-      handler(query, response)
-      return
+      return handler(query, response)
     }
 
     // Unknown Command, Return Error

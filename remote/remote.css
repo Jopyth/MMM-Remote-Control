@@ -2008,6 +2008,24 @@ nav.notification-menu {
   min-width: 0;
 }
 
+.module-config-metadata-warning {
+  margin-bottom: var(--layout-gap);
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 193, 7, 0.42);
+  border-radius: var(--surface-radius);
+  background: rgba(105, 76, 0, 0.32);
+  color: #ffe7a3;
+  line-height: 1.4;
+}
+
+.module-config-metadata-warning p {
+  margin: 0;
+}
+
+.module-config-metadata-warning p + p {
+  margin-top: 6px;
+}
+
 .module-config-toolbar {
   position: sticky;
   z-index: 20;

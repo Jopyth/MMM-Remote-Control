@@ -67,6 +67,41 @@ describe('answerGet contract coverage', () => {
     }
   })
 
+  test('distinguishes schema defaults from schema without defaults for browser-only modules', async () => {
+    const helper = freshHelper()
+    const logger = require('logger')
+    const originalDebug = logger.debug
+    const originalWarn = logger.warn
+    const schemasMap = globalThis.Module.configSchemas
+    const defaultsMap = globalThis.Module.configDefaults
+    const messages = { debug: [], warn: [] }
+    const modulePath = await fs.mkdtemp(path.join(os.tmpdir(), 'mmm-remote-schema-fallback-'))
+    const moduleName = 'browser-schema-fixture'
+    logger.debug = (message) => { messages.debug.push(message) }
+    logger.warn = (message) => { messages.warn.push(message) }
+
+    try {
+      await fs.writeFile(path.join(modulePath, `${moduleName}.js`), 'unknownBrowserGlobal.createElement("div")')
+      await fs.writeFile(path.join(modulePath, 'config.schema.json'), JSON.stringify({ properties: { enabled: { default: true } } }))
+      await helper.loadModuleDefaultConfig({ name: moduleName }, modulePath)
+      assert.ok(messages.debug.some(message => message.includes('using defaults from config.schema.json')))
+      assert.equal(messages.warn.length, 0)
+
+      messages.debug.length = 0
+      await fs.writeFile(path.join(modulePath, 'config.schema.json'), JSON.stringify({ properties: { enabled: { type: 'boolean' } } }))
+      await helper.loadModuleDefaultConfig({ name: moduleName }, modulePath)
+      assert.ok(messages.warn.some(message => message.includes('contains no defaults') && message.includes('module repository')))
+    }
+    finally {
+      logger.debug = originalDebug
+      logger.warn = originalWarn
+      delete require.cache[require.resolve(path.join(modulePath, `${moduleName}.js`))]
+      delete schemasMap[moduleName]
+      delete defaultsMap[moduleName]
+      await fs.rm(modulePath, { recursive: true, force: true })
+    }
+  })
+
   test('moduleInstalled returns array of metadata objects', () => {
     const helper = freshHelper()
     helper.modulesAvailable = [
@@ -268,7 +303,7 @@ describe('answerGet contract coverage', () => {
     assert.equal(payload.result, '#abcdef')
   })
 
-  test('defaultConfig returns module config defaults when module exists', () => {
+  test('defaultConfig returns module config defaults when module exists', async () => {
     const helper = freshHelper()
     helper.handleGetDefaultConfig = helperFactory.handleGetDefaultConfig.bind(helper)
 
@@ -280,7 +315,7 @@ describe('answerGet contract coverage', () => {
     schemasMap.clock = { type: 'object', properties: { timeFormat: { enum: [12, 24] } } }
 
     try {
-      helper.answerGet({ data: 'defaultConfig', module: 'clock' })
+      await helper.answerGet({ data: 'defaultConfig', module: 'clock' })
 
       const { payload } = helper.__responses[0]
       assert.deepEqual(payload.query, { data: 'defaultConfig', module: 'clock' })
@@ -303,15 +338,35 @@ describe('answerGet contract coverage', () => {
     }
   })
 
-  test('defaultConfig returns empty object when module not found', () => {
+  test('defaultConfig returns empty object when module not found', async () => {
     const helper = freshHelper()
     helper.handleGetDefaultConfig = helperFactory.handleGetDefaultConfig.bind(helper)
 
-    helper.answerGet({ data: 'defaultConfig', module: 'unknown' })
+    await helper.answerGet({ data: 'defaultConfig', module: 'unknown' })
 
     const { payload } = helper.__responses[0]
     assert.deepEqual(payload.query, { data: 'defaultConfig', module: 'unknown' })
     assert.deepEqual(payload.data, {})
+  })
+
+  test('defaultConfig lazy-loads module metadata only once', async () => {
+    const helper = freshHelper()
+    helper.handleGetDefaultConfig = helperFactory.handleGetDefaultConfig.bind(helper)
+    helper.modulePaths = new Map([['lazy-module', '/tmp/lazy-module']])
+    helper.moduleMetadataWarnings = new Map()
+    helper.loadedModuleMetadata = new Set()
+    let loadCount = 0
+    helper.loadModuleDefaultConfig = async () => {
+      loadCount++
+      helper.moduleMetadataWarnings.set('lazy-module', ['No defaults available'])
+      helper.loadedModuleMetadata.add('lazy-module')
+    }
+
+    await helper.answerGet({ data: 'defaultConfig', module: 'lazy-module' })
+    await helper.answerGet({ data: 'defaultConfig', module: 'lazy-module' })
+
+    assert.equal(loadCount, 1)
+    assert.deepEqual(helper.__responses[1].payload.warnings, ['No defaults available'])
   })
 
   test('userPresence returns current user presence state', () => {

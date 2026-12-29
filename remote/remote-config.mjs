@@ -828,6 +828,7 @@ Object.assign(
       const metadata = {
         defaults: { ...schemaDefaults, ...structuredClone(runtimeDefaults) },
         schema,
+        warnings: Array.isArray(payload?.warnings) ? payload.warnings : [],
       }
       this.moduleConfigMetadata.set(moduleName, metadata)
       return metadata
@@ -887,6 +888,18 @@ Object.assign(
       const wrapper = document.querySelector('.module-config-editor')
       if (!wrapper) return
       wrapper.replaceChildren()
+
+      if (metadata.warnings.length > 0) {
+        const warning = document.createElement('div')
+        warning.className = 'module-config-metadata-warning'
+        warning.setAttribute('role', 'status')
+        warning.replaceChildren(...metadata.warnings.map((message) => {
+          const line = document.createElement('p')
+          line.textContent = message
+          return line
+        }))
+        wrapper.append(warning)
+      }
 
       await this.appendConfigMenu(
         index,
