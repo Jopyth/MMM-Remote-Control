@@ -94,6 +94,9 @@ Object.assign(Remote, {
       'system-menu': () => this.renderPowerMenu(),
       'edit-menu': () => this.renderEditMenu(),
       'settings-menu': () => this.renderSettingsMenu(),
+      'modules-menu': () => this.renderModulesMenu(),
+      'installed-modules-menu': () => this.renderInstalledModulesMenu(),
+      'module-visibility-menu': () => this.renderModuleVisibilityMenu(),
       'backup-menu': () => this.renderBackupMenu(),
       'classes-menu': () => this.renderClassesMenu(),
       'update-menu': () => this.renderUpdateMenu(),
@@ -115,9 +118,9 @@ Object.assign(Remote, {
     return `<nav class="menu-nav responsive-menu-grid main-menu-grid">
         ${navButton('system-button', 'fa-power-off', t('SHUTDOWN_MENU_NAME'), true, 'system-menu')}
         ${stackButton('edit-button', 'fa-pencil', t('EDIT_MENU_NAME'), true, 'edit-menu')}
+        ${navButton('modules-button', 'fa-cubes', t('MODULES_LABEL'), true, 'modules-menu')}
         ${navButton('settings-button', 'fa-wrench', t('CONFIGURE_MENU_NAME'), true, 'settings-menu')}
         ${navButton('classes-button', 'fa-object-group', t('CLASSES_MENU_NAME'), true, 'classes-menu')}
-        ${navButton('update-button', 'fa-download', t('UPDATE_MENU_NAME'), true, 'update-menu')}
         ${navButton('alert-button', 'fa-envelope-o', t('ALERT_MENU_NAME'), true, 'alert-menu')}
         ${navButton('notification-button', 'fa-bell-o', t('NOTIFICATION_MENU_NAME'), true, 'notification-menu')}
         ${navButton('links-button', 'fa-link', t('LINKS'), true, 'links-menu')}
@@ -139,6 +142,7 @@ Object.assign(Remote, {
             ${navButton('restart-button', 'fa-refresh', t('REBOOT'))}
             ${navButton('restart-mm-button', 'fa-recycle', t('RESTARTMM'))}
             ${navButton('refresh-mm-button', 'fa-globe', t('REFRESHMM'))}
+            ${navButton('system-update-button', 'fa-download', t('UPDATE_MENU_NAME'), true, 'update-menu')}
           </nav>
         </section>
         <section class="system-menu-group">
@@ -164,20 +168,51 @@ Object.assign(Remote, {
    * @returns {string} HTML string for the edit menu section
    */
   renderEditMenu() {
-    const t = key => this.translate(key)
     return `<section class="menu-content edit-menu">
-        <div class="edit-menu-tabs" role="tablist" aria-label="${t('EDIT_SECTIONS')}">
-          <button id="edit-display-tab" class="edit-menu-tab active" type="button" role="tab" aria-selected="true" aria-controls="edit-display-panel" tabindex="0">${t('DISPLAY_CONTROL_GROUP')}</button>
-          <button id="edit-modules-tab" class="edit-menu-tab" type="button" role="tab" aria-selected="false" aria-controls="edit-modules-panel" tabindex="-1">${t('MODULES_LABEL')}</button>
-        </div>
-        <div id="edit-display-panel" class="edit-menu-tab-panel" role="tabpanel" aria-labelledby="edit-display-tab">
-          ${this.renderEditMenuContent(false)}
-        </div>
-        <div id="edit-modules-panel" class="edit-menu-tab-panel hidden" role="tabpanel" aria-labelledby="edit-modules-tab">
-          ${this.renderEditMenuContent(true)}
-          ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
-        </div>
+        ${this.renderEditMenuContent()}
       </section>`
+  },
+
+  renderModulesMenu() {
+    const t = key => this.translate(key)
+    return `<nav class="menu-nav responsive-menu-grid modules-hub-grid">
+      ${navButton('module-manage-button', 'fa-cubes', t('MANAGE_MODULES'), true, 'installed-modules-menu')}
+      ${navButton('module-visibility-button', 'fa-eye', t('MODULE_VISIBILITY'), true, 'module-visibility-menu')}
+      <div class="modules-dynamic-menu-slot dynamic-menu-slot"></div>
+    </nav>`
+  },
+
+  renderModuleManagerFilters(active) {
+    const t = key => this.translate(key)
+    const filter = (route, label) => `<button class="module-manager-filter-button${active === route ? ' active' : ''}" type="button" data-hash="${route}">${label}</button>`
+    return `<div class="module-manager-filters" role="group" aria-label="${t('MODULE_FILTER')}">
+      ${filter('installed-modules-menu', t('INSTALLED'))}
+      ${filter('add-module-menu', t('AVAILABLE'))}
+      ${filter('update-menu', t('UPDATE_MENU_NAME'))}
+    </div>`
+  },
+
+  renderInstalledModulesMenu() {
+    const t = key => this.translate(key)
+    return `<section class="menu-content installed-modules-page module-manager-page">
+      ${this.renderModuleManagerFilters('installed-modules-menu')}
+      <div class="settings-save-notice hidden" role="status" aria-live="polite"></div>
+      <div class="action-buttons-row settings-toolbar module-list-toolbar">
+        <div id="save-config" class="button" role="button" tabindex="0" aria-label="${t('SAVE')}" title="${t('SAVE')}">
+          <span class="fa fa-fw fa-save" aria-hidden="true"></span>
+          <span class="text">${t('SAVE')}</span>
+        </div>
+      </div>
+      ${resultList('config-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+    </section>`
+  },
+
+  renderModuleVisibilityMenu() {
+    const t = key => this.translate(key)
+    return `<section class="menu-content module-visibility-page">
+      ${this.renderEditMenuContent(true)}
+      ${resultList('visible-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
+    </section>`
   },
 
   renderModuleDetailsMenu() {
@@ -214,21 +249,13 @@ Object.assign(Remote, {
    * @returns {string} HTML string for the settings menu section
    */
   renderSettingsMenu() {
-    const t = key => this.translate(key)
     return `<section class="menu-content">
         <div class="settings-save-notice hidden" role="status" aria-live="polite"></div>
         <div class="settings-sticky-controls">
           ${this.renderSettingsMenuContent()}
-          <div class="settings-tabs" role="tablist" aria-label="${t('CONFIGURATION_SECTIONS')}">
-            <button id="settings-general-tab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="settings-general-panel">${t('GENERAL_LABEL')}</button>
-            <button id="settings-modules-tab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="settings-modules-panel">${t('MODULES_LABEL')}</button>
-          </div>
         </div>
-        <div id="settings-general-panel" class="settings-tab-panel" role="tabpanel">
+        <div class="settings-content">
           <div id="general-config-settings"></div>
-        </div>
-        <div id="settings-modules-panel" class="settings-tab-panel hidden" role="tabpanel">
-          ${resultList('config-modules', t('LOADING'), t('NO_MODULES_LOADED'))}
         </div>
       </section>`
   },
@@ -250,18 +277,10 @@ Object.assign(Remote, {
    */
   renderUpdateMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
-        <div id="update-filter-toggle" class="button toggled-off" role="checkbox" aria-checked="false" tabindex="0">
-          <span class="stack fa-fw">
-            <span class="fa fa-fw fa-toggle-on outer-label fa-stack-1x" aria-hidden="true"></span>
-            <span class="fa fa-fw fa-toggle-off outer-label fa-stack-1x" aria-hidden="true"></span>
-          </span>
-          <span class="text">${t('UPDATE_FILTER_LABEL')}</span>
-        </div>
-      </nav>
-      <section class="menu-content">
-        ${resultList('update-module', t('LOADING'), t('NO_MODULES_LOADED'))}
-      </section>`
+    return `<section class="menu-content module-manager-page update-modules-page">
+      ${this.renderModuleManagerFilters('update-menu')}
+      ${resultList('update-module', t('LOADING'), t('NO_MODULES_LOADED'))}
+    </section>`
   },
 
   /**
@@ -310,7 +329,9 @@ Object.assign(Remote, {
    */
   renderAddModuleMenu() {
     const t = key => this.translate(key)
-    return `<nav class="menu-nav">
+    return `<section class="menu-content module-manager-page available-modules-page">
+      ${this.renderModuleManagerFilters('add-module-menu')}
+      <nav class="menu-nav module-manager-tools">
         <div id="search-container" class="search-container">
           <span class="fa fa-fw fa-search" aria-hidden="true"></span>
           <input
@@ -322,15 +343,9 @@ Object.assign(Remote, {
           />
           <span id="delete-search-input" class="fa fa-times-circle delete-button hidden"></span>
         </div>
-        <div class="module-filter" role="group" aria-label="${t('MODULE_FILTER')}">
-          <button type="button" class="module-filter-button active" data-module-filter="all">${t('ALL')}</button>
-          <button type="button" class="module-filter-button" data-module-filter="installed">${t('INSTALLED')}</button>
-          <button type="button" class="module-filter-button" data-module-filter="available">${t('AVAILABLE')}</button>
-        </div>
       </nav>
-      <section class="menu-content">
-        ${resultList('add-module', t('LOADING'), t('NO_MODULES_LOADED'), 'settings')}
-      </section>`
+      ${resultList('add-module', t('LOADING'), t('NO_MODULES_LOADED'), 'modules')}
+    </section>`
   },
 
   /**
@@ -470,10 +485,6 @@ Object.assign(Remote, {
         <div id="restore-config" class="button" role="button" tabindex="0" aria-label="${t('BACKUPS')}" title="${t('BACKUPS')}">
           <span class="fa fa-fw fa-archive" aria-hidden="true"></span>
           <span class="text">${t('BACKUPS')}</span>
-        </div>
-        <div id="add-module" class="button" role="button" tabindex="0" data-hash="add-module-menu" aria-label="${t('ADD_MODULE')}" title="${t('ADD_MODULE')}">
-          <span class="fa fa-fw fa-plus" aria-hidden="true"></span>
-          <span class="text">${t('ADD_MODULE')}</span>
         </div>
       </div>`
   },

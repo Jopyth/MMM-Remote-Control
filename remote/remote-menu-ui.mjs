@@ -12,18 +12,36 @@ const MENU_TITLE_MAP = {
   'system-menu': 'SHUTDOWN_MENU_NAME',
   'edit-menu': 'EDIT_MENU_NAME',
   'settings-menu': 'CONFIGURE_MENU_NAME',
-  'add-module-menu': 'ADD_MODULE',
-  'update-menu': 'UPDATE_MENU_NAME',
+  'modules-menu': 'MODULES_LABEL',
+  'installed-modules-menu': 'MANAGE_MODULES',
+  'module-visibility-menu': 'MODULE_VISIBILITY',
+  'add-module-menu': 'MANAGE_MODULES',
+  'update-menu': 'MANAGE_MODULES',
   'alert-menu': 'ALERT_MENU_NAME',
   'notification-menu': 'NOTIFICATION_MENU_NAME',
   'links-menu': 'LINKS',
   'classes-menu': 'CLASSES_MENU_NAME',
 }
 
+const DYNAMIC_MENU_OWNERS = {
+  'main-menu': {
+    parent: 'main',
+    slot: '#alert-button',
+  },
+  'modules-menu': {
+    parent: 'modules',
+    slot: '.modules-dynamic-menu-slot',
+    menuIds: new Set(['module-control']),
+  },
+}
+
 const ICON_CLASS_MAP = {
   'system-menu': 'icon-power',
   'edit-menu': 'icon-edit',
   'settings-menu': 'icon-settings',
+  'modules-menu': 'icon-modules',
+  'installed-modules-menu': 'icon-modules',
+  'module-visibility-menu': 'icon-modules',
   'classes-menu': 'icon-classes',
   'update-menu': 'icon-update',
   'alert-menu': 'icon-alert',
@@ -57,8 +75,6 @@ function registerFormAndInputListeners(remote) {
   Object.assign(remote, {
 
     attachEditMenuListeners() {
-      this.initializeEditMenuTabs()
-
       for (const { selector, type, action } of EDIT_SLIDERS) {
         const slider = document.querySelector(selector)
         slider.dataset.initialSaveValue = slider.value
@@ -90,40 +106,6 @@ function registerFormAndInputListeners(remote) {
       }
     },
 
-    selectEditMenuTab(tabName, shouldFocus = false) {
-      for (const name of ['display', 'modules']) {
-        const isActive = name === tabName
-        const tab = document.querySelector(`#edit-${name}-tab`)
-        tab?.classList.toggle('active', isActive)
-        tab?.setAttribute('aria-selected', String(isActive))
-        tab?.setAttribute('tabindex', isActive ? '0' : '-1')
-        document.querySelector(`#edit-${name}-panel`)?.classList.toggle('hidden', !isActive)
-      }
-      if (shouldFocus) document.querySelector(`#edit-${tabName}-tab`)?.focus()
-    },
-
-    initializeEditMenuTabs() {
-      const tabs = [...document.querySelectorAll('.edit-menu-tab')]
-      for (const [index, tab] of tabs.entries()) {
-        tab.addEventListener('click', () => {
-          this.selectEditMenuTab(tab.id.replace('edit-', '').replace('-tab', ''))
-        })
-        tab.addEventListener('keydown', (event) => {
-          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
-          event.preventDefault()
-          let targetIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
-          if (event.key === 'Home') {
-            targetIndex = 0
-          }
-          else if (event.key === 'End') {
-            targetIndex = tabs.length - 1
-          }
-          const tabName = tabs[targetIndex].id.replace('edit-', '').replace('-tab', '')
-          this.selectEditMenuTab(tabName, true)
-        })
-      }
-    },
-
     attachSearchListeners() {
       const input = document.querySelector('#add-module-search'),
         deleteButton = document.querySelector('#delete-search-input')
@@ -149,46 +131,11 @@ function registerFormAndInputListeners(remote) {
         },
         { capture: false },
       )
-
-      for (const button of document.querySelectorAll('[data-module-filter]')) {
-        button.addEventListener('click', () => {
-          for (const candidate of document.querySelectorAll('[data-module-filter]')) {
-            candidate.classList.toggle('active', candidate === button)
-          }
-          this.applyModuleFilters()
-        })
-      }
     },
 
     applyModuleFilters() {
       const input = document.querySelector('#add-module-search')
-      const filter = document.querySelector('[data-module-filter].active')?.dataset.moduleFilter ?? 'all'
-      this.filterModules(input?.value ?? '', filter)
-    },
-
-    attachUpdateFilterListener() {
-      const toggle = document.querySelector('#update-filter-toggle')
-      if (!toggle) {
-        return
-      }
-
-      const isActive = localStorage.getItem('mmrc_update_filter_active') === 'true'
-      toggle.classList.toggle('toggled-on', isActive)
-      toggle.classList.toggle('toggled-off', !isActive)
-      toggle.setAttribute('aria-checked', String(isActive))
-
-      toggle.addEventListener(
-        'click',
-        () => {
-          const isNowActive = !toggle.classList.contains('toggled-on')
-          toggle.classList.toggle('toggled-on', isNowActive)
-          toggle.classList.toggle('toggled-off', !isNowActive)
-          toggle.setAttribute('aria-checked', String(isNowActive))
-          localStorage.setItem('mmrc_update_filter_active', String(isNowActive))
-          this.applyUpdateFilter()
-        },
-        { capture: false },
-      )
+      this.filterModules(input?.value ?? '', 'available')
     },
 
     setupNotificationForm() {
@@ -422,7 +369,7 @@ function registerMenuRendering(remote) {
           return
         }
       }
-      if (this.currentMenu === 'settings-menu') {
+      if (['settings-menu', 'installed-modules-menu'].includes(this.currentMenu)) {
         // Check for unsaved changes
         const changes = this.deletedModules.length + this.changedModules.length
         if (changes > 0) {
@@ -588,7 +535,7 @@ function registerHeaderAndNavigation(remote) {
           product.className = 'header-product-name'
           product.textContent = 'Remote Control'
           headerTitleElement.append(brand, separator, product)
-          headerTitleElement.classList.remove('icon-settings', 'icon-power', 'icon-edit', 'icon-classes', 'icon-update', 'icon-alert', 'icon-notification', 'icon-links', 'icon-add')
+          headerTitleElement.classList.remove('icon-settings', 'icon-modules', 'icon-power', 'icon-edit', 'icon-classes', 'icon-update', 'icon-alert', 'icon-notification', 'icon-links', 'icon-add')
           return
         }
         let titleText = titleKey ? this.translate(titleKey) : null
@@ -626,6 +573,7 @@ function registerHeaderAndNavigation(remote) {
           'icon-power',
           'icon-edit',
           'icon-settings',
+          'icon-modules',
           'icon-classes',
           'icon-update',
           'icon-alert',
@@ -714,6 +662,13 @@ function registerHeaderAndNavigation(remote) {
 function registerDynamicMenus(remote) {
   Object.assign(remote, {
 
+    getDynamicMenuOwner(menuId) {
+      for (const [targetMenu, owner] of Object.entries(DYNAMIC_MENU_OWNERS)) {
+        if (owner.menuIds?.has(menuId)) return targetMenu
+      }
+      return 'main-menu'
+    },
+
     findDynamicMenuData(menuName) {
       const menuId = menuName.replace(/-menu$/u, '')
       if (Object.hasOwn(this.dynamicMenus ?? {}, menuId)) {
@@ -746,13 +701,13 @@ function registerDynamicMenus(remote) {
       return null
     },
 
-    injectDynamicMenuButtons() {
-      const alertButton = document.querySelector('#alert-button')
-      if (!alertButton) {
-        return
-      }
+    injectDynamicMenuButtons(targetMenu = 'main-menu') {
+      const owner = DYNAMIC_MENU_OWNERS[targetMenu]
+      if (!owner) return
+      const anchor = document.querySelector(owner.slot)
+      if (!anchor) return
 
-      // Menus queued before the main menu was shown are already registered, so each is rendered once
+      // Menus queued before their target menu was shown are already registered.
       const pendingMenus = this.pendingDynamicMenus ?? []
       for (const pending of pendingMenus) {
         this.dynamicMenus = { ...this.dynamicMenus, [pending.id]: pending }
@@ -760,14 +715,10 @@ function registerDynamicMenus(remote) {
       this.pendingDynamicMenus = []
 
       const dynamicMenus = Object.values(this.dynamicMenus ?? {})
+        .filter(menu => this.getDynamicMenuOwner(menu.id) === targetMenu)
       for (const menu of dynamicMenus) {
         this.removeDynamicMenuButtons(menu)
-        this.createMenuElement(
-          menu,
-          'main',
-          alertButton,
-          true,
-        )
+        this.createMenuElement(menu, owner.parent, anchor, true)
       }
     },
 
@@ -788,43 +739,27 @@ function registerDynamicMenus(remote) {
         return
       }
 
-      /*
-       * If not currently on main-menu, the button can't be injected now.
-       * Store for when main-menu is next rendered via showMenu → injectDynamicMenuButtons.
-       */
-      if (this.currentMenu !== 'main-menu' || !document.querySelector('#alert-button')) {
+      const targetMenu = this.getDynamicMenuOwner(content.id)
+      const owner = DYNAMIC_MENU_OWNERS[targetMenu]
+      const targetAnchor = document.querySelector(owner.slot)
+      if (!targetAnchor || this.currentMenu !== targetMenu) {
         const pendingMenus = this.pendingDynamicMenus ?? [],
           pendingMenusWithoutCurrent = pendingMenus.filter(menu => menu.id !== content.id)
         this.pendingDynamicMenus = [...pendingMenusWithoutCurrent, content]
         this.dynamicMenus = { ...this.dynamicMenus, [content.id]: content }
 
         const activeMenu = this.getCurrentHashMenu()
-        if (activeMenu !== 'main-menu' && this.findDynamicMenuData(activeMenu)) {
+        if (activeMenu !== targetMenu && this.findDynamicMenuData(activeMenu)) {
           this.showMenu(activeMenu)
         }
         return
       }
 
-      /*
-       * Remove any previously injected DOM button for the same menu id (and nested children)
-       * Must remove both the old registration and the new one's structure via the previously stored menu
-       */
       const previousMenu = this.dynamicMenus?.[content.id]
-      if (previousMenu) {
-        this.removeDynamicMenuButtons(previousMenu)
-      }
+      if (previousMenu) this.removeDynamicMenuButtons(previousMenu)
       this.removeDynamicMenuButtons(content)
-
-      // Register and inject into the currently rendered main menu
       this.dynamicMenus = { ...this.dynamicMenus, [content.id]: content }
-
-      const alertButton = document.querySelector('#alert-button')
-      this.createMenuElement(
-        content,
-        'main',
-        alertButton,
-        true,
-      )
+      this.createMenuElement(content, owner.parent, targetAnchor, true)
     },
 
   })
@@ -1040,7 +975,7 @@ function registerMenuElementAssembly(remote) {
         item.classList.add('hidden')
       }
 
-      if (insertAfter.tagName === 'NAV' || insertAfter.tagName === 'SECTION' || insertAfter.classList.contains('menu-element-container')) {
+      if (insertAfter.tagName === 'NAV' || insertAfter.tagName === 'SECTION' || insertAfter.classList.contains('menu-element-container') || insertAfter.classList.contains('dynamic-menu-slot')) {
         insertAfter.append(item)
       }
       else {

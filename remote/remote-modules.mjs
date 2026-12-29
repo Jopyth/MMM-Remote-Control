@@ -366,7 +366,7 @@ Object.assign(
       item.classList.add(classStatus.status)
     },
 
-    createAddingPopup(index) {
+    navigateToModuleDetails(index) {
       this.navigateToMenu(`module-details-${Number.parseInt(index)}`)
     },
 
@@ -412,7 +412,7 @@ Object.assign(
           this.translate('ADD_THIS'),
           () => {
             this.addModule = data.name
-            this.navigateToMenu('settings-menu')
+            this.navigateToMenu('installed-modules-menu')
           },
         ))
       }
@@ -503,7 +503,7 @@ Object.assign(
                 const index_ = event.currentTarget.id.startsWith(installPrefix)
                   ? event.currentTarget.id.slice(installPrefix.length)
                   : ''
-                this.createAddingPopup(index_)
+                this.navigateToModuleDetails(index_)
               },
               'span',
             )
@@ -616,12 +616,12 @@ Object.assign(
       if (!parent) {
         return
       }
-      const isActive = document.querySelector('#update-filter-toggle')?.classList.contains('toggled-on') ?? false
       for (const line of parent.children) {
         const isUpdatable = line.classList.contains('module-updatable')
+        const isSystemEntry = line.id === 'mm-update-container'
         line.classList.toggle(
           'hidden',
-          isActive && !isUpdatable,
+          !isUpdatable && !isSystemEntry,
         )
       }
     },
@@ -641,7 +641,10 @@ Object.assign(
           'beforeend',
           `
         <div class="module-line mm-update-line" id="mm-update-container">
-          <div class="module-name">MagicMirror²</div>
+          <div class="module-info">
+            <div class="module-name">MagicMirror²</div>
+            <div class="module-kind">${this.translate('SYSTEM_CONTROL_GROUP')}</div>
+          </div>
           <div class="module-buttons"></div>
         </div>
       `,

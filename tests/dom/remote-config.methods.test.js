@@ -118,15 +118,13 @@ describe('config schema helpers', () => {
 
   test('module catalog uses action labels instead of status labels', async () => {
     const originalLoadList = Remote.loadList,
-      originalCreateAddingPopup = Remote.createAddingPopup,
-      originalGetPopupContent = Remote.getPopupContent
+      originalNavigateToModuleDetails = Remote.navigateToModuleDetails
     document.body.innerHTML = '<div id="add-module-results"></div>'
     Remote.loadList = async () => ({ data: [
       { name: 'MMM-Installed', installed: true },
       { name: 'MMM-Available', installed: false },
     ] })
-    Remote.createAddingPopup = () => {}
-    Remote.getPopupContent = () => document.body
+    Remote.navigateToModuleDetails = () => {}
     Remote.translations = { ADD_TO_CONFIG: 'Add to config', INSTALL: 'Install' }
 
     try {
@@ -138,8 +136,7 @@ describe('config schema helpers', () => {
     }
     finally {
       Remote.loadList = originalLoadList
-      Remote.createAddingPopup = originalCreateAddingPopup
-      Remote.getPopupContent = originalGetPopupContent
+      Remote.navigateToModuleDetails = originalNavigateToModuleDetails
       document.body.replaceChildren()
     }
   })

@@ -263,7 +263,7 @@ Module.register('MMM-Remote-Control', {
 
     modules.enumerate((module) => {
       if (Object.hasOwn(hideModules, module.identifier)) {
-        module.hide(0, options)
+        module.hide(0, () => {}, options)
       }
     })
 

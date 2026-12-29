@@ -43,32 +43,12 @@ const buttons = {
   },
   'back-button'() {
     const activeMenu = Remote.getCurrentHashMenu()
-
-    if (activeMenu === 'backup-menu' || /^module-config-\d+$/u.test(activeMenu)) {
-      Remote.navigateToMenu('settings-menu')
-      return
-    }
-    if (/^module-details-\d+$/u.test(activeMenu)) {
-      Remote.navigateToMenu('add-module-menu')
-      return
-    }
-    if (/^backup-diff-\d+$/u.test(activeMenu)) {
-      Remote.navigateToMenu('backup-menu')
-      return
-    }
-    if (activeMenu === 'add-module-menu') {
-      Remote.navigateToMenu('settings-menu')
-      return
-    }
-    const currentButton = document.querySelector(`#${activeMenu}`.replace(
-      '-menu',
-      '-button',
-    ))
-    if (currentButton && currentButton.dataset.parent) {
-      Remote.navigateToMenu(`${currentButton.dataset.parent}-menu`)
-      return
-    }
-    Remote.navigateToMenu('main-menu')
+    const declaredTarget = Remote.getBackMenu(activeMenu)
+    const currentButton = document.querySelector(`#${activeMenu}`.replace('-menu', '-button'))
+    const target = declaredTarget === 'main-menu' && currentButton?.dataset.parent
+      ? `${currentButton.dataset.parent}-menu`
+      : declaredTarget
+    Remote.navigateToMenu(target)
   },
 
   // Edit menu buttons

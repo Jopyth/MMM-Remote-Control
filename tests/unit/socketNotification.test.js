@@ -253,6 +253,24 @@ describe('socketNotificationReceived', () => {
     assert.equal(menu.payload.id, 'module-control')
   })
 
+  test('builds the module menu before replying to a remote client when missing', () => {
+    const helper = freshHelper()
+    helper.moduleApiMenu = {}
+    helper.loadCustomMenus = () => {}
+    let updateCalls = 0
+    helper.updateModuleApiMenu = () => {
+      updateCalls++
+      helper.moduleApiMenu = { id: 'module-control', items: [] }
+    }
+    helper.socketNotificationReceived = helperFactory.socketNotificationReceived.bind(helper)
+
+    helper.socketNotificationReceived('REMOTE_CLIENT_CONNECTED', {})
+
+    assert.equal(updateCalls, 1)
+    const menu = helper.__socketNotifications.find(notification => notification.action === 'REMOTE_CLIENT_MODULEAPI_MENU')
+    assert.equal(menu.payload.id, 'module-control')
+  })
+
   test('handles REMOTE_NOTIFICATION_ECHO_IN by forwarding payload', () => {
     const helper = freshHelper()
     helper.socketNotificationReceived = helperFactory.socketNotificationReceived.bind(helper)

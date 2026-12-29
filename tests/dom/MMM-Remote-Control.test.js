@@ -83,6 +83,45 @@ describe('MMM-Remote-Control.js module', () => {
     })
   })
 
+  test('handleDefaultSettings passes a callback before hide options', () => {
+    const calls = []
+    const originalGetModules = window.MM.getModules
+    window.MM.getModules = () => ({
+      enumerate: callback => callback({
+        identifier: 'module_1',
+        hide: (...args) => { calls.push(args) },
+      }),
+    })
+
+    try {
+      Module.handleDefaultSettings.call({
+        identifier: 'MMM-Remote-Control',
+        settingsVersion: 1,
+        setBrightness: () => {},
+        setTemp: () => {},
+        setZoom: () => {},
+        setBackgroundColor: () => {},
+        setFontColor: () => {},
+      }, {
+        settingsVersion: 1,
+        moduleData: [{ identifier: 'module_1', lockStrings: ['MMM-Remote-Control'] }],
+        brightness: 100,
+        temp: 327,
+        zoom: 100,
+        backgroundColor: '',
+        fontColor: '',
+      })
+
+      assert.equal(calls.length, 1)
+      assert.equal(calls[0][0], 0)
+      assert.equal(typeof calls[0][1], 'function')
+      assert.equal(calls[0][2].lockString, 'MMM-Remote-Control')
+    }
+    finally {
+      window.MM.getModules = originalGetModules
+    }
+  })
+
   test('handleDefaultSettings handles non-array lockStrings', () => {
     const payload = {
       settingsVersion: 1,

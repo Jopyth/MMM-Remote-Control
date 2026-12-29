@@ -1149,6 +1149,9 @@ module.exports = NodeHelper.create({
       case 'REMOTE_CLIENT_CONNECTED':
         this.sendSocketNotification('REMOTE_CLIENT_CONNECTED')
         this.loadCustomMenus()
+        if (!('id' in this.moduleApiMenu)) {
+          this.updateModuleApiMenu()
+        }
         if ('id' in this.moduleApiMenu) {
           this.sendSocketNotification('REMOTE_CLIENT_MODULEAPI_MENU', this.moduleApiMenu)
         }

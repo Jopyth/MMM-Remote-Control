@@ -273,6 +273,9 @@ body.remote-auth-screen .main-content {
   &.icon-settings::before {
     content: "\f0ad";
   }
+  &.icon-modules::before {
+    content: "\f1b3";
+  }
   &.icon-classes::before {
     content: "\f247";
   }
@@ -515,66 +518,10 @@ a {
   box-shadow: 0 8px 12px rgba(0, 0, 0, 0.28);
 }
 
-:is(.settings-tabs, .edit-menu-tabs) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: min(600px, 95%);
-  min-height: var(--touch-target);
-  margin: 0 auto var(--spacing-md);
-  box-sizing: border-box;
-  overflow: hidden;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--surface-radius);
-  background: var(--glass-bg);
-  box-shadow: var(--shadow-subtle);
-}
-
-.settings-tabs {
-  width: min(600px, 100%);
-}
-
-:is(.settings-tab, .edit-menu-tab) {
-  min-width: 0;
-  min-height: var(--touch-target);
-  padding: 8px 16px;
-  border: 0;
-  border-right: 1px solid var(--glass-border);
-  background: rgba(0, 0, 0, 0.28);
-  color: var(--text-color-medium);
-  cursor: pointer;
-  font: inherit;
-  letter-spacing: 0;
-}
-
-:is(.settings-tab, .edit-menu-tab):last-child {
-  border-right: 0;
-}
-
-:is(.settings-tab, .edit-menu-tab).active {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--text-color-bright);
-  box-shadow: inset 0 -3px 0 var(--accent-color);
-}
-
-:is(.settings-tab, .edit-menu-tab):hover,
-:is(.settings-tab, .edit-menu-tab):focus-visible {
-  color: var(--text-color-bright);
-  outline: 2px solid var(--accent-color);
-  outline-offset: -2px;
-}
-
-.settings-tab-panel {
+.settings-content {
   width: var(--content-width);
   min-width: 0;
   margin-inline: auto;
-}
-
-.settings-tab-panel.hidden {
-  display: none;
-}
-
-.settings-tab-panel > .result-list {
-  margin-top: 0;
 }
 
 #settings-general-panel,
@@ -774,19 +721,77 @@ a {
   display: none;
 }
 
-.responsive-menu-grid > .button {
+.responsive-menu-grid > .button,
+.modules-dynamic-menu-slot > .button {
   width: min(100%, 400px);
   min-width: min(260px, 100%);
   box-sizing: border-box;
 }
 
 .responsive-menu-grid > .button > .fa,
-.responsive-menu-grid > .button > .stack {
+.responsive-menu-grid > .button > .stack,
+.modules-dynamic-menu-slot > .button > .fa,
+.modules-dynamic-menu-slot > .button > .stack {
   color: var(--accent-color);
 }
 
 .custom-menu-grid > :not(.button) {
   min-width: 0;
+}
+
+.modules-dynamic-menu-slot {
+  display: contents;
+}
+
+.module-manager-page {
+  width: var(--content-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.module-manager-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(600px, 100%);
+  margin: 0 auto var(--layout-gap);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--surface-radius);
+  background: var(--glass-bg);
+}
+
+.module-manager-filter-button {
+  min-height: var(--touch-target);
+  padding: 8px 10px;
+  border: 0;
+  border-right: 1px solid var(--glass-border);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text-color-medium);
+  cursor: pointer;
+  font: inherit;
+}
+
+.module-manager-filter-button:last-child {
+  border-right: 0;
+}
+
+.module-manager-filter-button.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-color-bright);
+  box-shadow: inset 0 -3px 0 var(--accent-color);
+}
+
+.module-manager-filter-button:hover,
+.module-manager-filter-button:focus-visible {
+  color: var(--text-color-bright);
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.module-manager-tools {
+  width: 100%;
+  margin-top: 0;
+  padding-inline: 0;
 }
 
 .system-menu-groups {
@@ -839,7 +844,8 @@ a {
     margin-inline: auto;
   }
 
-  .responsive-menu-grid > .button {
+  .responsive-menu-grid > .button,
+  .modules-dynamic-menu-slot > .button {
     width: auto;
     min-width: 0;
     min-height: 92px;
@@ -849,12 +855,15 @@ a {
   }
 
   .responsive-menu-grid > .button > .fa,
-  .responsive-menu-grid > .button > .stack {
+  .responsive-menu-grid > .button > .stack,
+  .modules-dynamic-menu-slot > .button > .fa,
+  .modules-dynamic-menu-slot > .button > .stack {
     font-size: 1.25em;
     color: var(--accent-color);
   }
 
-  .responsive-menu-grid > .button .text {
+  .responsive-menu-grid > .button .text,
+  .modules-dynamic-menu-slot > .button .text {
     font-size: 1.05em;
   }
 }
@@ -1152,33 +1161,6 @@ a {
   }
 }
 
-.module-filter {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(520px, calc(100% - 24px));
-  margin: 8px auto 0;
-  border: 1px solid #555;
-}
-
-.module-filter-button {
-  min-height: 36px;
-  border: 0;
-  border-inline-end: 1px solid #555;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-
-.module-filter-button:last-child {
-  border-inline-end: 0;
-}
-
-.module-filter-button.active {
-  background: #fff;
-  color: #000;
-}
-
 .overlay {
   position: absolute;
   z-index: 200;
@@ -1384,6 +1366,14 @@ a {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
+}
+
+.module-kind {
+  color: var(--accent-color);
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .module-description {
@@ -2219,6 +2209,15 @@ pre {
   margin: 0;
 }
 
+.settings-toolbar:not(.module-list-toolbar) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.action-buttons-row.module-list-toolbar {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(600px, 100%);
+}
+
 .action-buttons-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2252,10 +2251,14 @@ pre {
   }
 
   .settings-toolbar {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
     gap: 6px;
     padding: 5px;
+  }
+
+  .module-list-toolbar {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .action-buttons-row > .button {
@@ -2392,21 +2395,6 @@ pre {
   #show-all-button,
   #hide-all-button {
     max-width: 350px;
-  }
-}
-
-.edit-menu-tab-panel {
-  min-width: 0;
-  width: 100%;
-}
-
-.edit-menu-tab-panel.hidden {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .edit-menu-tabs {
-    width: 95%;
   }
 }
 

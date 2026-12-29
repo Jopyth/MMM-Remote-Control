@@ -869,7 +869,7 @@ Object.assign(
       const moduleData = this.savedData.config.modules,
         data = moduleData[index]
       if (!data) {
-        this.navigateToMenu('settings-menu')
+        this.navigateToMenu('installed-modules-menu')
         return
       }
 
@@ -991,24 +991,6 @@ Object.assign(
       }
     },
 
-    selectSettingsTab(tabName) {
-      for (const name of ['general', 'modules']) {
-        const isActive = name === tabName
-        document.querySelector(`#settings-${name}-tab`)?.classList.toggle('active', isActive)
-        document.querySelector(`#settings-${name}-tab`)?.setAttribute('aria-selected', String(isActive))
-        document.querySelector(`#settings-${name}-panel`)?.classList.toggle('hidden', !isActive)
-      }
-    },
-
-    initializeSettingsTabs() {
-      const tabs = [...document.querySelectorAll('.settings-tab')]
-      for (const tab of tabs) {
-        if (tab.dataset.bound === 'true') continue
-        tab.dataset.bound = 'true'
-        tab.addEventListener('click', () => this.selectSettingsTab(tab.id.replace('settings-', '').replace('-tab', '')))
-      }
-    },
-
     refreshConfigSaveState() {
       let isGeneralDirty = false
       for (const input of document.querySelectorAll('.global-config-input')) {
@@ -1039,10 +1021,9 @@ Object.assign(
       }
     },
 
-    async loadConfigModules() {
+    async loadConfigModules({ shouldRenderGeneral = true, shouldRenderModules = true } = {}) {
       this.changedModules = []
       this.generalConfigChanged = new Set()
-      this.initializeSettingsTabs()
 
       try {
         const { 'data': configData } = await this.loadList(
@@ -1057,11 +1038,12 @@ Object.assign(
             .filter(([key]) => key !== 'modules')
             .map(([key, value]) => [key, structuredClone(value)]),
         )
-        this.renderGeneralConfigSettings(configData)
+        if (shouldRenderGeneral) this.renderGeneralConfigSettings(configData)
         if (this.pendingConfigSaveNotice) {
           this.pendingConfigSaveNotice = false
           this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
         }
+        if (!shouldRenderModules) return
         if (this.addModule) {
           const name = this.addModule
           // We came here from adding a module
@@ -1104,7 +1086,7 @@ Object.assign(
       const container = document.querySelector('#general-config-settings')
       if (!container) return
       const heading = document.createElement('h2')
-      heading.textContent = 'General settings'
+      heading.textContent = this.translate('GENERAL_LABEL')
       const warning = document.createElement('div')
       warning.className = 'settings-warning general-config-warning'
       warning.hidden = true
@@ -1515,12 +1497,17 @@ Object.assign(
       this.clearSaveButtonDirty('.config-editor-save-button')
       if (/^module-config-\d+$/u.test(this.currentMenu)) {
         this.pendingConfigSaveNotice = true
-        this.navigateToMenu('settings-menu')
+        this.navigateToMenu('installed-modules-menu')
         return
       }
 
       this.renderConfigSaveNotice(this.translate('DONE'), { actions: true })
-      if (this.currentMenu === 'settings-menu') this.loadConfigModules()
+      if (this.currentMenu === 'settings-menu') {
+        this.loadConfigModules({ shouldRenderModules: false })
+      }
+      else if (this.currentMenu === 'installed-modules-menu') {
+        this.loadConfigModules({ shouldRenderGeneral: false })
+      }
     },
 
   },

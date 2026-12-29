@@ -5,6 +5,9 @@ export const STATIC_MENU_NAMES = new Set([
   'system-menu',
   'edit-menu',
   'settings-menu',
+  'modules-menu',
+  'installed-modules-menu',
+  'module-visibility-menu',
   'backup-menu',
   'classes-menu',
   'update-menu',
@@ -14,18 +17,38 @@ export const STATIC_MENU_NAMES = new Set([
   'add-module-menu',
 ])
 
+const BACK_TARGETS = {
+  'backup-menu': 'settings-menu',
+  'module-control-menu': 'modules-menu',
+  'installed-modules-menu': 'modules-menu',
+  'module-visibility-menu': 'modules-menu',
+  'add-module-menu': 'modules-menu',
+  'update-menu': 'modules-menu',
+}
+
 export const MENU_SIDE_EFFECTS = {
   async 'main-menu'() {
-    this.injectDynamicMenuButtons()
+    this.injectDynamicMenuButtons('main-menu')
     await this.applyMainMenuVisibilityRules()
+  },
+  'modules-menu'() {
+    this.injectDynamicMenuButtons('modules-menu')
+    if (!this.dynamicMenus?.['module-control']) {
+      this.sendSocketNotification('REMOTE_CLIENT_CONNECTED')
+    }
   },
   'edit-menu'() {
     this.attachEditMenuListeners()
-    this.loadVisibleModules()
     this.loadSettings()
   },
   'settings-menu'() {
-    this.loadConfigModules()
+    this.loadConfigModules({ shouldRenderModules: false })
+  },
+  'installed-modules-menu'() {
+    this.loadConfigModules({ shouldRenderGeneral: false })
+  },
+  'module-visibility-menu'() {
+    this.loadVisibleModules()
   },
   'backup-menu'() {
     this.loadBackupManager()
@@ -34,7 +57,6 @@ export const MENU_SIDE_EFFECTS = {
     this.loadClasses()
   },
   'update-menu'() {
-    this.attachUpdateFilterListener()
     this.loadModulesToUpdate()
   },
   'links-menu'() {
@@ -73,6 +95,13 @@ export function registerRemoteMenuRouting(remote = Remote) {
 
     getCurrentHashMenu() {
       return this.normalizeMenuName(location.hash || 'main-menu')
+    },
+
+    getBackMenu(menuName) {
+      if (/^module-config-\d+$/u.test(menuName)) return 'installed-modules-menu'
+      if (/^module-details-\d+$/u.test(menuName)) return 'add-module-menu'
+      if (/^backup-diff-\d+$/u.test(menuName)) return 'backup-menu'
+      return BACK_TARGETS[menuName] ?? 'main-menu'
     },
 
     navigateToMenu(menuName, options = {}) {

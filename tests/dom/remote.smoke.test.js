@@ -19,6 +19,29 @@ describe('remote.js DOM smoke tests', () => {
     Remote = await setupRemote()
   })
 
+  test('module hub requests a missing module-control menu', async () => {
+    const { MENU_SIDE_EFFECTS } = await import('../../remote/remote-menu-routing.mjs')
+    const originalMenus = Remote.dynamicMenus
+    const originalSend = Remote.sendSocketNotification
+    let notification
+    Remote.dynamicMenus = {}
+    Remote.sendSocketNotification = (value) => { notification = value }
+
+    try {
+      MENU_SIDE_EFFECTS['modules-menu'].call(Remote)
+      assert.equal(notification, 'REMOTE_CLIENT_CONNECTED')
+
+      notification = undefined
+      Remote.dynamicMenus = { 'module-control': { id: 'module-control' } }
+      MENU_SIDE_EFFECTS['modules-menu'].call(Remote)
+      assert.equal(notification, undefined)
+    }
+    finally {
+      Remote.dynamicMenus = originalMenus
+      Remote.sendSocketNotification = originalSend
+    }
+  })
+
   test('Remote object is defined with expected structure', () => {
     assert.ok(Remote, 'Remote object should exist')
     assert.equal(Remote.name, 'MMM-Remote-Control')
@@ -326,8 +349,8 @@ describe('remote.js DOM smoke tests', () => {
     Remote.createDynamicMenu(guessedMenu)
     Remote.createDynamicMenu(explicitMenu)
 
-    // Top-level menu button is present in DOM
-    assert.ok(document.querySelector('#module-control-button'))
+    // Module controls are owned by the dedicated module control page, not the main menu.
+    assert.equal(document.querySelector('#module-control-button'), null)
     // Nested items are NOT pre-rendered (lazy rendering: loaded on navigation)
     assert.equal(document.querySelector('#mc-pages-button'), null)
     assert.equal(document.querySelector('#mc-pages-pagechanged-button'), null)
@@ -357,13 +380,14 @@ describe('remote.js DOM smoke tests', () => {
       Remote.injectDynamicMenuButtons()
 
       assert.equal(countButtons('custom'), 1)
-      assert.equal(countButtons('module-control'), 1)
+      assert.equal(countButtons('module-control'), 0)
       assert.equal(Remote.pendingDynamicMenus.length, 0)
+      assert.equal(Remote.dynamicMenus['module-control'].id, 'module-control')
 
-      // Rendering again must not duplicate buttons either
+      // Rendering again must not duplicate main-menu buttons.
       Remote.injectDynamicMenuButtons()
       assert.equal(countButtons('custom'), 1)
-      assert.equal(countButtons('module-control'), 1)
+      assert.equal(countButtons('module-control'), 0)
     }
     finally {
       Remote.currentMenu = originalCurrentMenu
