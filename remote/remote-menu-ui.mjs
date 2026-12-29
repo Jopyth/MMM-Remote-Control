@@ -87,7 +87,7 @@ function registerFormAndInputListeners(remote) {
       input.addEventListener(
         'input',
         () => {
-          this.filterModules(input.value)
+          this.applyModuleFilters()
           deleteButton.classList.toggle(
             'hidden',
             input.value === '',
@@ -100,11 +100,26 @@ function registerFormAndInputListeners(remote) {
         'click',
         () => {
           input.value = ''
-          this.filterModules(input.value)
+          this.applyModuleFilters()
           deleteButton.classList.add('hidden')
         },
         { capture: false },
       )
+
+      for (const button of document.querySelectorAll('[data-module-filter]')) {
+        button.addEventListener('click', () => {
+          for (const candidate of document.querySelectorAll('[data-module-filter]')) {
+            candidate.classList.toggle('active', candidate === button)
+          }
+          this.applyModuleFilters()
+        })
+      }
+    },
+
+    applyModuleFilters() {
+      const input = document.querySelector('#add-module-search')
+      const filter = document.querySelector('[data-module-filter].active')?.dataset.moduleFilter ?? 'all'
+      this.filterModules(input?.value ?? '', filter)
     },
 
     attachUpdateFilterListener() {

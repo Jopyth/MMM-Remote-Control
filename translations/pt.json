@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Aviso de segurança: a palavra-passe padrão 123456 está ativa. Configure o seu próprio remotePassword.",
   "AUTH_UNSECURE_BANNER": "Aviso de segurança: secureEndpoints está desativado. Este modo está obsoleto e não é seguro; o acesso remoto não está autenticado.",
   "AUTH_LOCK": "Bloquear",
-  "AUTH_LOCK_ARIA": "Bloquear controlo remoto"
+  "AUTH_LOCK_ARIA": "Bloquear controlo remoto",
+  "ALL": "Todos",
+  "AVAILABLE": "Disponível",
+  "MODULE_FILTER": "Filtro de módulos"
 }

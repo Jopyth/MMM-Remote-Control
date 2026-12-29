@@ -437,7 +437,9 @@ Object.assign(
             'moduleAvailable',
           ),
           parent = document.querySelector('#add-module-results')
-        for (const [index, module] of modules.entries()) {
+        const sortedModules = modules.toSorted((left, right) => Number(right.installed) - Number(left.installed) || left.name.localeCompare(right.name))
+        for (const module of sortedModules) {
+          const index = modules.indexOf(module)
           const moduleLine = document.createElement('div'),
             moduleInfo = document.createElement('div'),
             moduleName = document.createElement('div'),
@@ -500,6 +502,7 @@ Object.assign(
           installButton.id = `install-module-${index}`
           buttonsContainer.append(installButton)
         }
+        this.applyModuleFilters()
       }
       catch (error) {
         console.error(

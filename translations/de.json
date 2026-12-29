@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Sicherheitswarnung: Das Standardpasswort 123456 ist aktiv. Konfiguriere dein eigenes remotePassword.",
   "AUTH_UNSECURE_BANNER": "Sicherheitswarnung: secureEndpoints ist deaktiviert. Dieser Modus ist veraltet und unsicher; der Remote-Zugriff ist nicht authentifiziert.",
   "AUTH_LOCK": "Sperren",
-  "AUTH_LOCK_ARIA": "Remote Control sperren"
+  "AUTH_LOCK_ARIA": "Remote Control sperren",
+  "ALL": "Alle",
+  "AVAILABLE": "Verfügbar",
+  "MODULE_FILTER": "Modulfilter"
 }

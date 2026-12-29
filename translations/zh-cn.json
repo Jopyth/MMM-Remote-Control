@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "安全警告：默认密码 123456 已启用。请配置自己的 remotePassword。",
   "AUTH_UNSECURE_BANNER": "安全警告：secureEndpoints 已禁用。此模式已弃用且不安全；远程访问未进行身份验证。",
   "AUTH_LOCK": "锁定",
-  "AUTH_LOCK_ARIA": "锁定远程控制"
+  "AUTH_LOCK_ARIA": "锁定远程控制",
+  "ALL": "全部",
+  "AVAILABLE": "可用",
+  "MODULE_FILTER": "模块筛选"
 }

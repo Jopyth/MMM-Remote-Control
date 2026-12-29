@@ -12,7 +12,7 @@ Object.assign(
       return this.translations[pattern]
     },
 
-    filterModules(pattern) {
+    filterModules(pattern, availability = 'all') {
       let isFilterInstalled = false
       if (pattern.includes('installed')) {
         isFilterInstalled = true
@@ -35,17 +35,14 @@ Object.assign(
         if (!element) {
           continue
         }
-        if (!pattern) {
-          // Cleared search input, show all
-          element.classList.remove('hidden')
-          continue
-        }
-
-        let match = isFilterInstalled && currentData.installed
-        match ||= searchIn.some(key => currentData[key]?.match(regex))
+        const matchesAvailability = availability === 'all'
+          || (availability === 'installed' && currentData.installed)
+          || (availability === 'available' && !currentData.installed)
+        let isSearchMatch = !pattern || searchIn.some(key => currentData[key]?.match(regex))
+        if (isFilterInstalled) isSearchMatch &&= currentData.installed
         element.classList.toggle(
           'hidden',
-          !match,
+          !(matchesAvailability && isSearchMatch),
         )
       }
     },

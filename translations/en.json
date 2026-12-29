@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Security warning: default password 123456 is active. Configure your own remotePassword.",
   "AUTH_UNSECURE_BANNER": "Security warning: secureEndpoints is disabled. This mode is deprecated and insecure; remote access is unauthenticated.",
   "AUTH_LOCK": "Lock",
-  "AUTH_LOCK_ARIA": "Lock Remote Control"
+  "AUTH_LOCK_ARIA": "Lock Remote Control",
+  "ALL": "All",
+  "AVAILABLE": "Available",
+  "MODULE_FILTER": "Module filter"
 }

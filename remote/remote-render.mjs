@@ -256,6 +256,11 @@ Object.assign(Remote, {
           />
           <span id="delete-search-input" class="fa fa-times-circle delete-button hidden"></span>
         </div>
+        <div class="module-filter" role="group" aria-label="${t('MODULE_FILTER')}">
+          <button type="button" class="module-filter-button active" data-module-filter="all">${t('ALL')}</button>
+          <button type="button" class="module-filter-button" data-module-filter="installed">${t('INSTALLED')}</button>
+          <button type="button" class="module-filter-button" data-module-filter="available">${t('AVAILABLE')}</button>
+        </div>
       </nav>
       <section class="menu-content">
         ${resultList('add-module', t('LOADING'), t('NO_MODULES_LOADED'), 'settings')}

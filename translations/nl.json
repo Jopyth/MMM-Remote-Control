@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Beveiligingswaarschuwing: standaardwachtwoord 123456 is actief. Stel een eigen remotePassword in.",
   "AUTH_UNSECURE_BANNER": "Beveiligingswaarschuwing: secureEndpoints is uitgeschakeld. Deze modus is verouderd en onveilig; toegang op afstand is niet geauthenticeerd.",
   "AUTH_LOCK": "Vergrendelen",
-  "AUTH_LOCK_ARIA": "Afstandsbediening vergrendelen"
+  "AUTH_LOCK_ARIA": "Afstandsbediening vergrendelen",
+  "ALL": "Alle",
+  "AVAILABLE": "Beschikbaar",
+  "MODULE_FILTER": "Modulefilter"
 }

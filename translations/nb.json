@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Sikkerhetsadvarsel: standardpassordet 123456 er aktivt. Konfigurer ditt eget remotePassword.",
   "AUTH_UNSECURE_BANNER": "Sikkerhetsadvarsel: secureEndpoints er deaktivert. Denne modusen er utdatert og usikker; fjerntilgang er ikke godkjent.",
   "AUTH_LOCK": "Lås",
-  "AUTH_LOCK_ARIA": "Lås fjernkontrollen"
+  "AUTH_LOCK_ARIA": "Lås fjernkontrollen",
+  "ALL": "Alle",
+  "AVAILABLE": "Tilgjengelig",
+  "MODULE_FILTER": "Modulfilter"
 }

@@ -471,6 +471,33 @@ a {
   color: #ff8a80;
 }
 
+.module-filter {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(520px, calc(100% - 24px));
+  margin: 8px auto 0;
+  border: 1px solid #555;
+}
+
+.module-filter-button {
+  min-height: 36px;
+  border: 0;
+  border-inline-end: 1px solid #555;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.module-filter-button:last-child {
+  border-inline-end: 0;
+}
+
+.module-filter-button.active {
+  background: #fff;
+  color: #000;
+}
+
 .overlay {
   position: absolute;
   width: 100%;

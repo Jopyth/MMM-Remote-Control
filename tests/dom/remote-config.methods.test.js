@@ -75,6 +75,24 @@ describe('getTypeAsString', () => {
 })
 
 describe('config schema helpers', () => {
+  test('module catalog filter combines installed state and search text', () => {
+    Remote.savedData.moduleAvailable = [
+      { name: 'MMM-Alpha', maintainer: 'One', description: 'Installed weather', installed: true },
+      { name: 'MMM-Beta', maintainer: 'Two', description: 'Available weather', installed: false },
+      { name: 'MMM-Gamma', maintainer: 'Three', description: 'Available transport', installed: false },
+    ]
+    document.body.innerHTML = Remote.savedData.moduleAvailable.map((module, index) => `
+      <div class="module-line" id="module-${index}">
+        <span id="install-module-${index}"></span>
+      </div>`).join('')
+
+    Remote.filterModules('weather', 'installed')
+    assert.deepEqual([...document.querySelectorAll('.module-line')].map(element => element.classList.contains('hidden')), [false, true, true])
+
+    Remote.filterModules('weather', 'available')
+    assert.deepEqual([...document.querySelectorAll('.module-line')].map(element => element.classList.contains('hidden')), [true, false, true])
+  })
+
   test('loads module defaults through the module API', async () => {
     const previousGet = Remote.get,
       previousMetadata = Remote.moduleConfigMetadata

@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "تحذير أمني: كلمة المرور الافتراضية 123456 فعالة. اضبط remotePassword أو apiKey خاصين بك.",
   "AUTH_UNSECURE_BANNER": "تحذير أمني: تم تعطيل secureEndpoints. هذا الوضع قديم وغير آمن؛ الوصول عن بُعد غير موثق.",
   "AUTH_LOCK": "قفل",
-  "AUTH_LOCK_ARIA": "قفل التحكم عن بُعد"
+  "AUTH_LOCK_ARIA": "قفل التحكم عن بُعد",
+  "ALL": "الكل",
+  "AVAILABLE": "متاح",
+  "MODULE_FILTER": "تصفية الوحدات"
 }

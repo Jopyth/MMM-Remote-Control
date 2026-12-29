@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Avís de seguretat: la contrasenya predeterminada 123456 està activa. Configura un remotePassword propi.",
   "AUTH_UNSECURE_BANNER": "Avís de seguretat: secureEndpoints està desactivat. Aquest mode és obsolet i insegur; l’accés remot no està autenticat.",
   "AUTH_LOCK": "Bloqueja",
-  "AUTH_LOCK_ARIA": "Bloqueja el control remot"
+  "AUTH_LOCK_ARIA": "Bloqueja el control remot",
+  "ALL": "Tots",
+  "AVAILABLE": "Disponible",
+  "MODULE_FILTER": "Filtre de mòduls"
 }

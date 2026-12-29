@@ -95,5 +95,8 @@
   "AUTH_DEFAULT_PASSWORD_BANNER": "Peringatan keamanan: kata sandi bawaan 123456 aktif. Atur remotePassword Anda sendiri.",
   "AUTH_UNSECURE_BANNER": "Peringatan keamanan: secureEndpoints dinonaktifkan. Mode ini tidak digunakan lagi dan tidak aman; akses jarak jauh tidak diautentikasi.",
   "AUTH_LOCK": "Kunci",
-  "AUTH_LOCK_ARIA": "Kunci kendali jarak jauh"
+  "AUTH_LOCK_ARIA": "Kunci kendali jarak jauh",
+  "ALL": "Semua",
+  "AVAILABLE": "Tersedia",
+  "MODULE_FILTER": "Filter modul"
 }
