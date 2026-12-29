@@ -1412,15 +1412,35 @@ nav.notification-menu {
   }
 
   .config-label {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "info info"
-      "control actions";
+      "info"
+      "control"
+      "actions";
     align-items: flex-start;
+  }
+
+  .config-label-control {
+    width: 100%;
+  }
+
+  .config-label-control > .config-input,
+  .config-label-control > select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .config-label-actions {
     flex-wrap: wrap;
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+
+  .config-label-actions .module-remove {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .module-remove {
