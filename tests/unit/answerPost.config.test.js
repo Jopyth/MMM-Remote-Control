@@ -278,6 +278,28 @@ describe('answerPost config persistence', () => {
     assert.equal(helper.__responses[0].payload.query.data, 'config_update')
   })
 
+  test('rejects short remote passwords before backup or overwrite', async () => {
+    const helper = freshHelper()
+    let isFilesystemTouched = false
+    fs.promises.stat = async () => {
+      isFilesystemTouched = true
+      throw new Error('stat should not run')
+    }
+    const responsePromise = new Promise((resolve) => {
+      helper.sendResponse = (_res, error, payload) => resolve({ error, payload })
+    })
+
+    await helper.answerPost({ data: 'config' }, {
+      body: {
+        modules: [{ module: 'MMM-Remote-Control', config: { remotePassword: '12345' } }],
+      },
+    }, {})
+    const { error } = await responsePromise
+
+    assert.match(error.message, /at least 6 characters/u)
+    assert.equal(isFilesystemTouched, false)
+  })
+
   test('rejects invalid config before backup or overwrite', async () => {
     const helper = freshHelper()
     const expectedConfigPath = path.resolve(__dirname, '../../../../config/config.js')

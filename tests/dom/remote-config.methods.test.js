@@ -75,6 +75,47 @@ describe('getTypeAsString', () => {
 })
 
 describe('config schema helpers', () => {
+  test('puts remote security settings first in the editor', () => {
+    const previousConfig = Remote.currentConfig
+    const previousTranslate = Remote.translate
+    Remote.currentConfig = { module: 'MMM-Remote-Control' }
+    Remote.translate = key => key
+
+    try {
+      const editor = Remote.createObjectGUI('<root>/config', 'config', {
+        customMenu: 'menu.json',
+        apiKey: 'key',
+        remotePassword: '123456',
+        secureEndpoints: true,
+        classes: {},
+      })
+      const labels = [...editor.querySelectorAll('.label-name')]
+      const propertyKeys = new Set(['secureEndpoints', 'remotePassword', 'apiKey', 'customMenu', 'classes'])
+      const visibleKeys = labels.map(label => label.textContent.trim()).filter(key => propertyKeys.has(key))
+
+      assert.deepEqual(visibleKeys.slice(0, 3), ['secureEndpoints', 'remotePassword', 'apiKey'])
+      assert.equal(visibleKeys.indexOf('customMenu') > visibleKeys.indexOf('apiKey'), true)
+    }
+    finally {
+      Remote.currentConfig = previousConfig
+      Remote.translate = previousTranslate
+    }
+  })
+
+  test('applies schema minimum length to string inputs', () => {
+    const label = Remote.createConfigElement('string')(
+      '<root>/config/remotePassword',
+      'remotePassword',
+      '123456',
+      'string',
+      false,
+      { type: 'string', minLength: 6 },
+    )
+    const input = label.querySelector('input')
+
+    assert.equal(input.minLength, 6)
+  })
+
   test('module catalog uses action labels instead of status labels', async () => {
     const originalLoadList = Remote.loadList,
       originalCreateAddingPopup = Remote.createAddingPopup,

@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Tilføj til konfiguration",
   "INSTALL": "Installer",
   "AUTH_INVALID_CREDENTIAL": "Ugyldige legitimationsoplysninger.",
-  "AUTH_PASSWORD_TOO_SHORT": "Brug mindst 6 tegn."
+  "AUTH_PASSWORD_TOO_SHORT": "Brug mindst 6 tegn.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Standardadgangskode aktiv",
+  "AUTH_SECURITY_DETAILS": "Sikkerhedsdetaljer",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Åbn indstillinger",
+  "AUTH_UNSECURE_SHORT": "Fjernadgang uden godkendelse"
 }

@@ -177,6 +177,7 @@ body {
 }
 
 .header {
+  flex: 0 0 100px;
   font-size: clamp(1em, 3.5vw, 1.7em);
   font-weight: 300;
   letter-spacing: 0.1em;
@@ -200,9 +201,9 @@ body {
   max-width: 85%;
   min-height: 100px;
   height: 100px;
-  display: flex;
+  display: grid;
+  grid-template-columns: var(--touch-target) minmax(0, 1fr) var(--touch-target);
   align-items: center;
-  justify-content: space-between;
   gap: clamp(0.3em, 1vw, 0.5em);
   padding-inline: var(--spacing-md);
   box-sizing: border-box;
@@ -228,12 +229,13 @@ body.remote-auth-screen .main-content {
 }
 
 .header-title {
-  flex: 1;
+  grid-column: 2;
   text-align: center;
   line-height: 1.2;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 
   &::before {
     font-family: FontAwesome, sans-serif;
@@ -268,11 +270,16 @@ body.remote-auth-screen .main-content {
 }
 
 .header-spacer {
-  width: clamp(28px, 6vw, var(--touch-target));
-  flex-shrink: 0;
+  grid-column: 3;
+  width: var(--touch-target);
+}
+
+.header:has(.remote-logout) .header-spacer {
+  display: none;
 }
 
 #back-button {
+  grid-column: 1;
   margin: 0;
   padding: 0.4em;
   font-size: 0.7em;
@@ -721,6 +728,9 @@ a {
 }
 
 .remote-logout {
+  grid-column: 3;
+  width: var(--touch-target);
+  height: var(--touch-target);
   border: 0;
   background: transparent;
   color: #fff;
@@ -743,12 +753,62 @@ a {
   overflow-wrap: anywhere;
 }
 
-.remote-default-password-warning,
-.remote-unsecure-warning {
+.security-warning-bar {
+  flex: 0 0 auto;
   position: sticky;
   z-index: 1000;
   top: 0;
-  text-align: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 110, 110, 0.42);
+  background: rgba(116, 30, 30, 0.94);
+  color: #ffd8d8;
+  font-size: 0.8em;
+  line-height: 1.25;
+}
+
+.security-warning-summary {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-warning-toggle,
+.security-warning-action {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 216, 216, 0.55);
+  border-radius: var(--border-radius);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.security-warning-details {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0 2px;
+}
+
+.security-warning-details.hidden {
+  display: none;
+}
+
+.security-warning-action {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .remote-login-error {
@@ -788,9 +848,21 @@ a {
   }
 
   .remote-login-warning,
-  .remote-default-password-warning,
-  .remote-unsecure-warning {
+  .security-warning-bar {
     font-size: 14px;
+  }
+
+  .security-warning-summary {
+    white-space: normal;
+  }
+
+  .security-warning-details {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .security-warning-action {
+    width: 100%;
   }
 }
 

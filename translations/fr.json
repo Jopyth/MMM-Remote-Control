@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Ajouter à la configuration",
   "INSTALL": "Installer",
   "AUTH_INVALID_CREDENTIAL": "Identifiant invalide.",
-  "AUTH_PASSWORD_TOO_SHORT": "Utilisez au moins 6 caractères."
+  "AUTH_PASSWORD_TOO_SHORT": "Utilisez au moins 6 caractères.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Mot de passe par défaut actif",
+  "AUTH_SECURITY_DETAILS": "Détails de sécurité",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Ouvrir les réglages",
+  "AUTH_UNSECURE_SHORT": "Accès distant non authentifié"
 }

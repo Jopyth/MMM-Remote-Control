@@ -155,7 +155,9 @@ let config
               hide: ['newsfeed'],
             },
           },
+          remotePassword: '1234',
         },
+        header: '',
       },
     ],
   }

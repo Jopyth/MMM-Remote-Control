@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Toevoegen aan configuratie",
   "INSTALL": "Installeren",
   "AUTH_INVALID_CREDENTIAL": "Ongeldige aanmeldgegevens.",
-  "AUTH_PASSWORD_TOO_SHORT": "Gebruik minimaal 6 tekens."
+  "AUTH_PASSWORD_TOO_SHORT": "Gebruik minimaal 6 tekens.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Standaardwachtwoord actief",
+  "AUTH_SECURITY_DETAILS": "Beveiligingsdetails",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Instellingen openen",
+  "AUTH_UNSECURE_SHORT": "Externe toegang zonder verificatie"
 }

@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "إضافة إلى الإعدادات",
   "INSTALL": "تثبيت",
   "AUTH_INVALID_CREDENTIAL": "بيانات اعتماد غير صالحة.",
-  "AUTH_PASSWORD_TOO_SHORT": "يرجى استخدام 6 أحرف على الأقل."
+  "AUTH_PASSWORD_TOO_SHORT": "يرجى استخدام 6 أحرف على الأقل.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "كلمة المرور الافتراضية مفعلة",
+  "AUTH_SECURITY_DETAILS": "تفاصيل الأمان",
+  "AUTH_SECURITY_OPEN_SETTINGS": "فتح الإعدادات",
+  "AUTH_UNSECURE_SHORT": "وصول بعيد بلا مصادقة"
 }

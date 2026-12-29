@@ -86,7 +86,18 @@ describe('remote.js DOM smoke tests', () => {
 
     try {
       assert.equal(await Remote.authenticate(), true)
-      assert.match(document.querySelector('#remote-default-password-warning').textContent, /123456/u)
+      const warning = document.querySelector('#remote-default-password-warning')
+      assert.match(warning.textContent, /Default password active/u)
+      assert.equal(warning.querySelector('.security-warning-details').classList.contains('hidden'), true)
+      warning.querySelector('.security-warning-toggle').click()
+      assert.equal(warning.querySelector('.security-warning-details').classList.contains('hidden'), false)
+      assert.match(warning.querySelector('.security-warning-details').textContent, /123456/u)
+      const settingsAction = warning.querySelector('.security-warning-action')
+      assert.ok(settingsAction)
+      Remote.openRemoteControlSettings = () => {}
+      settingsAction.click()
+      assert.equal(warning.querySelector('.security-warning-toggle').getAttribute('aria-expanded'), 'false')
+      assert.equal(warning.querySelector('.security-warning-details').classList.contains('hidden'), true)
       assert.equal(document.querySelector('#remote-logout').getAttribute('aria-label'), 'Lock Remote Control')
     }
     finally {

@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Legg til i konfigurasjonen",
   "INSTALL": "Installer",
   "AUTH_INVALID_CREDENTIAL": "Ugyldig pålogging.",
-  "AUTH_PASSWORD_TOO_SHORT": "Bruk minst 6 tegn."
+  "AUTH_PASSWORD_TOO_SHORT": "Bruk minst 6 tegn.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Standardpassord aktivt",
+  "AUTH_SECURITY_DETAILS": "Sikkerhetsdetaljer",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Åpne innstillinger",
+  "AUTH_UNSECURE_SHORT": "Ekstern tilgang uten autentisering"
 }

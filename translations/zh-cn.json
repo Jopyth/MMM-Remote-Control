@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "添加到配置",
   "INSTALL": "安装",
   "AUTH_INVALID_CREDENTIAL": "凭据无效。",
-  "AUTH_PASSWORD_TOO_SHORT": "请至少使用 6 个字符。"
+  "AUTH_PASSWORD_TOO_SHORT": "请至少使用 6 个字符。",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "默认密码已启用",
+  "AUTH_SECURITY_DETAILS": "安全详情",
+  "AUTH_SECURITY_OPEN_SETTINGS": "打开设置",
+  "AUTH_UNSECURE_SHORT": "未认证的远程访问"
 }

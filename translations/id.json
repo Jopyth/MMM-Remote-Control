@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Tambahkan ke konfigurasi",
   "INSTALL": "Pasang",
   "AUTH_INVALID_CREDENTIAL": "Kredensial tidak valid.",
-  "AUTH_PASSWORD_TOO_SHORT": "Gunakan setidaknya 6 karakter."
+  "AUTH_PASSWORD_TOO_SHORT": "Gunakan setidaknya 6 karakter.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Kata sandi bawaan aktif",
+  "AUTH_SECURITY_DETAILS": "Detail keamanan",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Buka pengaturan",
+  "AUTH_UNSECURE_SHORT": "Akses jarak jauh tanpa autentikasi"
 }

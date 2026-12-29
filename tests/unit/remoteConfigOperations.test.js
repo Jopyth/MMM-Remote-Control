@@ -72,6 +72,46 @@ describe('remote config operation builder', () => {
     }
   })
 
+  test('opens Remote Control module settings directly', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    const previousLocation = Reflect.get(globalThis, 'location')
+    Reflect.set(globalThis, 'document', window.document)
+    Reflect.set(globalThis, 'location', window.location)
+    const originalShowMenu = Remote.showMenu
+    const originalSelectTab = Remote.selectSettingsTab
+    const originalCreatePopup = Remote.createConfigPopup
+    let selectedTab
+    let popupIndex
+    Remote.savedData = { config: { modules: [
+      { module: 'clock', config: {} },
+      { module: 'MMM-Remote-Control', config: {} },
+    ] } }
+    Remote.showMenu = async () => {}
+    Remote.selectSettingsTab = (tab) => { selectedTab = tab }
+    Remote.createConfigPopup = async (index) => { popupIndex = index }
+
+    try {
+      await Remote.openRemoteControlSettings()
+      assert.equal(location.hash, '#settings-menu')
+      assert.equal(selectedTab, 'modules')
+      assert.equal(popupIndex, 1)
+    }
+    finally {
+      Remote.showMenu = originalShowMenu
+      Remote.selectSettingsTab = originalSelectTab
+      Remote.createConfigPopup = originalCreatePopup
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      if (previousLocation === undefined) Reflect.deleteProperty(globalThis, 'location')
+      else Reflect.set(globalThis, 'location', previousLocation)
+      window.happyDOM.abort()
+    }
+  })
+
   test('renders global settings and saves changed fields as root operations', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')

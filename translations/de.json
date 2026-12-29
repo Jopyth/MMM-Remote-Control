@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Hinzufügen",
   "INSTALL": "Installieren",
   "AUTH_INVALID_CREDENTIAL": "Ungültiges Passwort.",
-  "AUTH_PASSWORD_TOO_SHORT": "Bitte mindestens 6 Zeichen verwenden."
+  "AUTH_PASSWORD_TOO_SHORT": "Bitte mindestens 6 Zeichen verwenden.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Standardpasswort aktiv",
+  "AUTH_SECURITY_DETAILS": "Sicherheitsdetails",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Einstellungen öffnen",
+  "AUTH_UNSECURE_SHORT": "Remote-Zugriff ohne Anmeldung"
 }

@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Aggiungi alla configurazione",
   "INSTALL": "Installa",
   "AUTH_INVALID_CREDENTIAL": "Credenziale non valida.",
-  "AUTH_PASSWORD_TOO_SHORT": "Usa almeno 6 caratteri."
+  "AUTH_PASSWORD_TOO_SHORT": "Usa almeno 6 caratteri.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Password predefinita attiva",
+  "AUTH_SECURITY_DETAILS": "Dettagli di sicurezza",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Apri impostazioni",
+  "AUTH_UNSECURE_SHORT": "Accesso remoto non autenticato"
 }

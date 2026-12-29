@@ -2,6 +2,13 @@ import { Remote } from './remote.mjs'
 import { marked } from 'marked'
 import { createSanitizedMarkdownBlock } from './remote-sanitize.mjs'
 
+const SECURITY_WARNING_KEYS = {
+  defaultPasswordDetail: 'AUTH_DEFAULT_PASSWORD_BANNER',
+  defaultPasswordShort: 'AUTH_DEFAULT_PASSWORD_SHORT',
+  unsecureDetail: 'AUTH_UNSECURE_BANNER',
+  unsecureShort: 'AUTH_UNSECURE_SHORT',
+}
+
 /**
  * Socket communication methods for MMM-Remote-Control.
  * Covers server communication, action handling, and list loading.
@@ -50,7 +57,11 @@ Object.assign(
         AUTH_DEFAULT_PASSWORD_INVALID: 'Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.',
         AUTH_DEFAULT_PASSWORD_LOGIN: 'Default password 123456 is active. Configure your own remotePassword after signing in.',
         AUTH_DEFAULT_PASSWORD_BANNER: 'Security warning: default password 123456 is active. Configure your own remotePassword.',
+        AUTH_DEFAULT_PASSWORD_SHORT: 'Default password active',
+        AUTH_SECURITY_DETAILS: 'Security details',
+        AUTH_SECURITY_OPEN_SETTINGS: 'Open settings',
         AUTH_UNSECURE_BANNER: 'Security warning: secureEndpoints is disabled. This mode is deprecated and insecure; remote access is unauthenticated.',
+        AUTH_UNSECURE_SHORT: 'Unauthenticated remote access',
         AUTH_LOCK: 'Lock',
         AUTH_LOCK_ARIA: 'Lock Remote Control',
       }
@@ -156,26 +167,65 @@ Object.assign(
       document.querySelector('#load-error')?.remove()
     },
 
-    addDefaultPasswordWarning() {
-      if (document.querySelector('#remote-default-password-warning')) return
+    createSecurityWarning(id, shortKey, detailKey, canOpenSettings = false) {
       const app = document.querySelector('.app')
+      if (!app || document.querySelector(`#${id}`)) return
       const warning = document.createElement('div')
-      warning.id = 'remote-default-password-warning'
-      warning.className = 'remote-default-password-warning'
+      warning.id = id
+      warning.className = 'security-warning-bar'
       warning.setAttribute('role', 'alert')
-      warning.textContent = this.authText('AUTH_DEFAULT_PASSWORD_BANNER')
-      app?.prepend(warning)
+      const icon = document.createElement('span')
+      icon.className = 'fa fa-fw fa-exclamation-triangle'
+      icon.setAttribute('aria-hidden', 'true')
+      const summary = document.createElement('span')
+      summary.className = 'security-warning-summary'
+      summary.textContent = this.authText(shortKey)
+      const detailsButton = document.createElement('button')
+      detailsButton.className = 'security-warning-toggle'
+      detailsButton.type = 'button'
+      detailsButton.textContent = this.authText('AUTH_SECURITY_DETAILS')
+      detailsButton.setAttribute('aria-expanded', 'false')
+      const details = document.createElement('div')
+      details.className = 'security-warning-details hidden'
+      details.textContent = this.authText(detailKey)
+      if (canOpenSettings) {
+        const settingsButton = document.createElement('button')
+        settingsButton.className = 'security-warning-action'
+        settingsButton.type = 'button'
+        settingsButton.textContent = this.authText('AUTH_SECURITY_OPEN_SETTINGS')
+        settingsButton.addEventListener('click', () => {
+          detailsButton.setAttribute('aria-expanded', 'false')
+          details.classList.add('hidden')
+          warning.classList.remove('expanded')
+          this.openRemoteControlSettings()
+        })
+        details.append(settingsButton)
+      }
+      detailsButton.addEventListener('click', () => {
+        const isExpanded = detailsButton.getAttribute('aria-expanded') === 'true'
+        detailsButton.setAttribute('aria-expanded', String(!isExpanded))
+        details.classList.toggle('hidden', isExpanded)
+        warning.classList.toggle('expanded', !isExpanded)
+      })
+      warning.append(icon, summary, detailsButton, details)
+      app.prepend(warning)
+    },
+
+    addDefaultPasswordWarning() {
+      this.createSecurityWarning(
+        'remote-default-password-warning',
+        SECURITY_WARNING_KEYS.defaultPasswordShort,
+        SECURITY_WARNING_KEYS.defaultPasswordDetail,
+        true,
+      )
     },
 
     addUnsecureWarning() {
-      if (document.querySelector('#remote-unsecure-warning')) return
-      const app = document.querySelector('.app')
-      const warning = document.createElement('div')
-      warning.id = 'remote-unsecure-warning'
-      warning.className = 'remote-unsecure-warning'
-      warning.setAttribute('role', 'alert')
-      warning.textContent = this.authText('AUTH_UNSECURE_BANNER')
-      app?.prepend(warning)
+      this.createSecurityWarning(
+        'remote-unsecure-warning',
+        SECURITY_WARNING_KEYS.unsecureShort,
+        SECURITY_WARNING_KEYS.unsecureDetail,
+      )
     },
 
     addLogoutButton() {

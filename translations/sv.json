@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Lägg till i konfigurationen",
   "INSTALL": "Installera",
   "AUTH_INVALID_CREDENTIAL": "Ogiltiga inloggningsuppgifter.",
-  "AUTH_PASSWORD_TOO_SHORT": "Använd minst 6 tecken."
+  "AUTH_PASSWORD_TOO_SHORT": "Använd minst 6 tecken.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Standardlösenord aktivt",
+  "AUTH_SECURITY_DETAILS": "Säkerhetsdetaljer",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Öppna inställningar",
+  "AUTH_UNSECURE_SHORT": "Fjärråtkomst utan autentisering"
 }

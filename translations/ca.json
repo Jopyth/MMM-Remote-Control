@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Afegeix a la configuració",
   "INSTALL": "Instal·la",
   "AUTH_INVALID_CREDENTIAL": "Credencial no vàlida.",
-  "AUTH_PASSWORD_TOO_SHORT": "Fes servir almenys 6 caràcters."
+  "AUTH_PASSWORD_TOO_SHORT": "Fes servir almenys 6 caràcters.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Contrasenya predeterminada activa",
+  "AUTH_SECURITY_DETAILS": "Detalls de seguretat",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Obre la configuració",
+  "AUTH_UNSECURE_SHORT": "Accés remot sense autenticació"
 }

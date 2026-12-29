@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Yapılandırmaya ekle",
   "INSTALL": "Yükle",
   "AUTH_INVALID_CREDENTIAL": "Geçersiz kimlik bilgisi.",
-  "AUTH_PASSWORD_TOO_SHORT": "Lütfen en az 6 karakter kullanın."
+  "AUTH_PASSWORD_TOO_SHORT": "Lütfen en az 6 karakter kullanın.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Varsayılan parola etkin",
+  "AUTH_SECURITY_DETAILS": "Güvenlik ayrıntıları",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Ayarları aç",
+  "AUTH_UNSECURE_SHORT": "Kimlik doğrulamasız uzaktan erişim"
 }

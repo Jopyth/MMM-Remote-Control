@@ -101,5 +101,9 @@
   "ADD_TO_CONFIG": "Add to config",
   "INSTALL": "Install",
   "AUTH_INVALID_CREDENTIAL": "Invalid credential.",
-  "AUTH_PASSWORD_TOO_SHORT": "Please use at least 6 characters."
+  "AUTH_PASSWORD_TOO_SHORT": "Please use at least 6 characters.",
+  "AUTH_DEFAULT_PASSWORD_SHORT": "Default password active",
+  "AUTH_SECURITY_DETAILS": "Security details",
+  "AUTH_SECURITY_OPEN_SETTINGS": "Open settings",
+  "AUTH_UNSECURE_SHORT": "Unauthenticated remote access"
 }

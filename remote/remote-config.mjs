@@ -222,7 +222,13 @@ Object.assign(
               schema,
             ),
             input = this.createSchemaEnumInput(key, value, schema) ?? this.createConfigInput(key, value)
-          if (input.tagName.toLowerCase() === 'input') input.type = 'text'
+          if (input.tagName.toLowerCase() === 'input') {
+            input.type = 'text'
+            if (Number.isSafeInteger(schema?.minLength)) {
+              input.minLength = schema.minLength
+              input.addEventListener('input', () => input.setCustomValidity(''))
+            }
+          }
           this.appendConfigControl(label, input)
           if (key === '<root>/header' && input.tagName.toLowerCase() === 'input') {
             input.placeholder = this.translate('NO_HEADER')
@@ -627,6 +633,10 @@ Object.assign(
         wrapper.append(this.createObjectAddElement(path, dataToEdit, type))
       }
       let keys = Object.keys(dataToEdit)
+      if (path === '<root>/config' && this.currentConfig?.module === 'MMM-Remote-Control') {
+        const priorityKeys = ['secureEndpoints', 'remotePassword', 'apiKey']
+        keys = [...priorityKeys.filter(key => Object.hasOwn(dataToEdit, key)), ...keys.filter(key => !priorityKeys.includes(key))]
+      }
       if (path === '<root>') {
         keys = [
           'module',
@@ -682,8 +692,15 @@ Object.assign(
         'fa fa-fw fa-save',
         this.translate('SAVE'),
         () => {
+          const candidate = this.getModuleConfigFromUI()
+          const passwordInput = document.getElementById('<root>/config/remotePassword')
+          if (this.currentConfig.module === 'MMM-Remote-Control' && typeof candidate.config?.remotePassword === 'string' && candidate.config.remotePassword.length < 6) {
+            passwordInput?.setCustomValidity(this.authText('AUTH_PASSWORD_TOO_SHORT'))
+            passwordInput?.reportValidity()
+            return
+          }
           this.clearSaveButtonDirty('.config-popup-save-button')
-          this.savedData.config.modules[index] = this.getModuleConfigFromUI()
+          this.savedData.config.modules[index] = candidate
           this.changedModules.push(index)
           this.refreshConfigSaveState()
           const parent = document.getElementById(`edit-module-${index}`).parentNode
@@ -820,6 +837,15 @@ Object.assign(
       catch {
         return this.cacheModuleConfigMetadata(moduleName, null)
       }
+    },
+
+    async openRemoteControlSettings() {
+      this.skipHashChange = true
+      location.hash = 'settings-menu'
+      await this.showMenu('settings-menu')
+      this.selectSettingsTab('modules')
+      const index = this.savedData?.config?.modules?.findIndex(module_ => module_.module === 'MMM-Remote-Control') ?? -1
+      if (index >= 0) await this.createConfigPopup(index)
     },
 
     async createConfigPopup(index) {

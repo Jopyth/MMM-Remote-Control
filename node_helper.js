@@ -302,6 +302,15 @@ module.exports = NodeHelper.create({
   },
 
   async saveConfigWithBackup(configData, response, query, operations) {
+    const remoteControlConfig = configData?.modules?.find(module_ => module_.module === 'MMM-Remote-Control')?.config
+    if (remoteControlConfig && Object.hasOwn(remoteControlConfig, 'remotePassword')
+      && (typeof remoteControlConfig.remotePassword !== 'string' || remoteControlConfig.remotePassword.length < 6)) {
+      const error = new TypeError('remotePassword must be at least 6 characters long.')
+      Log.error(error.message)
+      this.sendResponse(response, error, { query })
+      return
+    }
+
     const configPath = configManager.getConfigPath(__dirname)
     const backupSlot = await configManager.findBestBackupSlot()
 
