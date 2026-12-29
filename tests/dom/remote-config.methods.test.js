@@ -75,6 +75,34 @@ describe('getTypeAsString', () => {
 })
 
 describe('config schema helpers', () => {
+  test('module catalog uses action labels instead of status labels', async () => {
+    const originalLoadList = Remote.loadList,
+      originalCreateAddingPopup = Remote.createAddingPopup,
+      originalGetPopupContent = Remote.getPopupContent
+    document.body.innerHTML = '<div id="add-module-results"></div>'
+    Remote.loadList = async () => ({ data: [
+      { name: 'MMM-Installed', installed: true },
+      { name: 'MMM-Available', installed: false },
+    ] })
+    Remote.createAddingPopup = () => {}
+    Remote.getPopupContent = () => document.body
+    Remote.translations = { ADD_TO_CONFIG: 'Add to config', INSTALL: 'Install' }
+
+    try {
+      await Remote.loadModulesToAdd()
+      const buttons = [...document.querySelectorAll('.module-buttons .button')]
+      assert.equal(buttons.some(button => button.textContent.includes('Add to config')), true)
+      assert.equal(buttons.some(button => button.textContent.includes('Install')), true)
+      assert.equal(buttons.some(button => button.textContent.trim() === 'Installed'), false)
+    }
+    finally {
+      Remote.loadList = originalLoadList
+      Remote.createAddingPopup = originalCreateAddingPopup
+      Remote.getPopupContent = originalGetPopupContent
+      document.body.replaceChildren()
+    }
+  })
+
   test('module catalog filter combines installed state and search text', () => {
     Remote.savedData.moduleAvailable = [
       { name: 'MMM-Alpha', maintainer: 'One', description: 'Installed weather', installed: true },

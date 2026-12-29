@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Kunci kendali jarak jauh",
   "ALL": "Semua",
   "AVAILABLE": "Tersedia",
-  "MODULE_FILTER": "Filter modul"
+  "MODULE_FILTER": "Filter modul",
+  "ADD_TO_CONFIG": "Tambahkan ke konfigurasi",
+  "INSTALL": "Pasang"
 }

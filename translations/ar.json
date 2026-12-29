@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "قفل التحكم عن بُعد",
   "ALL": "الكل",
   "AVAILABLE": "متاح",
-  "MODULE_FILTER": "تصفية الوحدات"
+  "MODULE_FILTER": "تصفية الوحدات",
+  "ADD_TO_CONFIG": "إضافة إلى الإعدادات",
+  "INSTALL": "تثبيت"
 }

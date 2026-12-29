@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Bloqueja el control remot",
   "ALL": "Tots",
   "AVAILABLE": "Disponible",
-  "MODULE_FILTER": "Filtre de mòduls"
+  "MODULE_FILTER": "Filtre de mòduls",
+  "ADD_TO_CONFIG": "Afegeix a la configuració",
+  "INSTALL": "Instal·la"
 }

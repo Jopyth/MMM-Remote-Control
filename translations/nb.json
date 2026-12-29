@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Lås fjernkontrollen",
   "ALL": "Alle",
   "AVAILABLE": "Tilgjengelig",
-  "MODULE_FILTER": "Modulfilter"
+  "MODULE_FILTER": "Modulfilter",
+  "ADD_TO_CONFIG": "Legg til i konfigurasjonen",
+  "INSTALL": "Installer"
 }

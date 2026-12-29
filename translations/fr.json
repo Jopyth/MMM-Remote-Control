@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Verrouiller le contrôle à distance",
   "ALL": "Tous",
   "AVAILABLE": "Disponible",
-  "MODULE_FILTER": "Filtre des modules"
+  "MODULE_FILTER": "Filtre des modules",
+  "ADD_TO_CONFIG": "Ajouter à la configuration",
+  "INSTALL": "Installer"
 }

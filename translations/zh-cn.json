@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "锁定远程控制",
   "ALL": "全部",
   "AVAILABLE": "可用",
-  "MODULE_FILTER": "模块筛选"
+  "MODULE_FILTER": "模块筛选",
+  "ADD_TO_CONFIG": "添加到配置",
+  "INSTALL": "安装"
 }

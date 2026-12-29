@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Remote Control sperren",
   "ALL": "Alle",
   "AVAILABLE": "Verfügbar",
-  "MODULE_FILTER": "Modulfilter"
+  "MODULE_FILTER": "Modulfilter",
+  "ADD_TO_CONFIG": "Hinzufügen",
+  "INSTALL": "Installieren"
 }

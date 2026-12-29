@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Uzaktan kontrolü kilitle",
   "ALL": "Tümü",
   "AVAILABLE": "Kullanılabilir",
-  "MODULE_FILTER": "Modül filtresi"
+  "MODULE_FILTER": "Modül filtresi",
+  "ADD_TO_CONFIG": "Yapılandırmaya ekle",
+  "INSTALL": "Yükle"
 }

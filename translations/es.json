@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Bloquear control remoto",
   "ALL": "Todos",
   "AVAILABLE": "Disponible",
-  "MODULE_FILTER": "Filtro de módulos"
+  "MODULE_FILTER": "Filtro de módulos",
+  "ADD_TO_CONFIG": "Añadir a la configuración",
+  "INSTALL": "Instalar"
 }

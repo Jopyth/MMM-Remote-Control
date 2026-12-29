@@ -98,5 +98,7 @@
   "AUTH_LOCK_ARIA": "Afstandsbediening vergrendelen",
   "ALL": "Alle",
   "AVAILABLE": "Beschikbaar",
-  "MODULE_FILTER": "Modulefilter"
+  "MODULE_FILTER": "Modulefilter",
+  "ADD_TO_CONFIG": "Toevoegen aan configuratie",
+  "INSTALL": "Installeren"
 }

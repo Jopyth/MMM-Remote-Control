@@ -480,12 +480,12 @@ Object.assign(
             buttonsContainer.append(repositoryButton)
           }
 
-          const symbol = module.installed
-              ? 'fa fa-fw fa-check-circle'
-              : 'fa fa-fw fa-cloud',
-            buttonText = module.installed
-              ? 'Installed'
-              : 'Install',
+          const addToConfigText = this.translate('ADD_TO_CONFIG'),
+            installText = this.translate('INSTALL'),
+            symbol = module.installed
+              ? 'fa fa-fw fa-plus-circle'
+              : 'fa fa-fw fa-cloud-download',
+            buttonText = module.installed ? addToConfigText : installText,
             installButton = this.createSymbolText(
               symbol,
               buttonText,
