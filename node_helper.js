@@ -156,18 +156,6 @@ module.exports = NodeHelper.create({
 
       this.answerConfigHelp(query, response)
     })
-
-    this.expressApp.get('/remote', (request, response) => {
-      const { query } = request
-
-      if (query.action && !['COMMAND'].includes(query.action)) {
-        const result = this.executeQuery(query, response)
-        if (result === true) {
-          return
-        }
-      }
-      response.send({ status: 'error', reason: 'unknown_command', info: `original input: ${JSON.stringify(query)}` })
-    })
   },
 
   /**

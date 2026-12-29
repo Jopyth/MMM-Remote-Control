@@ -1306,35 +1306,6 @@
         }
       }
     },
-    "/remote": {
-      "get": {
-        "tags": ["Legacy"],
-        "summary": "Send generic notifications to the API",
-        "parameters": [
-          {
-            "name": "p",
-            "in": "query",
-            "required": true,
-            "description": "The query parameter",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully executed",
-            "content": {
-              "application/json": {
-                "example": {
-                  "success": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/get": {
       "get": {
         "tags": ["Legacy"],

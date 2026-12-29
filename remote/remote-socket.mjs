@@ -195,34 +195,6 @@ Object.assign(
       }
     },
 
-    async getWithStatus(parameters) {
-      this.setStatus('loading')
-      const response = await this.get(
-        'remote',
-        parameters,
-      )
-
-      try {
-        const result = JSON.parse(response)
-        if (result.success) {
-          this.setStatus(
-            'success',
-            result.info || null,
-          )
-        }
-        else {
-          this.setStatus('error')
-        }
-      }
-      catch (error) {
-        console.error(
-          'Error parsing response:',
-          error,
-        )
-        this.setStatus('error')
-      }
-    },
-
     async get(route, parameters, timeout) {
       const url = `${route}?${parameters}`,
         controller = new AbortController(),
