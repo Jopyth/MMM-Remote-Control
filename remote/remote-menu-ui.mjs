@@ -135,7 +135,7 @@ function registerFormAndInputListeners(remote) {
 
     applyModuleFilters() {
       const input = document.querySelector('#add-module-search')
-      this.filterModules(input?.value ?? '', 'available')
+      this.filterModules(input?.value ?? '', 'all')
     },
 
     setupNotificationForm() {

@@ -157,6 +157,10 @@ describe('config schema helpers', () => {
 
     Remote.filterModules('weather', 'available')
     assert.deepEqual([...document.querySelectorAll('.module-line')].map(element => element.classList.contains('hidden')), [true, false, true])
+
+    document.body.insertAdjacentHTML('afterbegin', '<input id="add-module-search" value="">')
+    Remote.applyModuleFilters()
+    assert.deepEqual([...document.querySelectorAll('.module-line')].map(element => element.classList.contains('hidden')), [false, false, false])
   })
 
   test('loads module defaults through the module API', async () => {
