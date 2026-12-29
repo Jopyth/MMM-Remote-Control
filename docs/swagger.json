@@ -1363,36 +1363,6 @@
           }
         }
       }
-    },
-    "/post": {
-      "post": {
-        "tags": ["Legacy"],
-        "summary": "Send generic notifications to the API",
-        "parameters": [
-          {
-            "name": ":p",
-            "in": "query",
-            "required": true,
-            "allowEmptyValue": true,
-            "description": "The query parameter",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Successfully executed",
-            "content": {
-              "application/json": {
-                "example": {
-                  "success": true
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components": {

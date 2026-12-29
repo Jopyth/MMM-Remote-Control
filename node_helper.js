@@ -150,11 +150,6 @@ module.exports = NodeHelper.create({
 
       this.answerGet(query, response)
     })
-    this.expressApp.post('/post', (request, response) => {
-      const { query } = request
-
-      this.answerPost(query, request, response)
-    })
 
     this.expressApp.get('/config-help.html', (request, response) => {
       const { query } = request
