@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "Det konfigurerte fjernpassordet er for kort. Bruk minst 6 tegn. Standardpassordet 123456 er aktivt inntil da.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardpassordet 123456 er aktivt. Konfigurer ditt eget remotePassword nå.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Sikkerhetsadvarsel: standardpassordet 123456 er aktivt. Konfigurer ditt eget remotePassword.",
-  "AUTH_UNSECURE_BANNER": "Sikkerhetsadvarsel: secureEndpoints er deaktivert. Fjerntilgang er ikke godkjent.",
+  "AUTH_UNSECURE_BANNER": "Sikkerhetsadvarsel: secureEndpoints er deaktivert. Denne modusen er utdatert og usikker; fjerntilgang er ikke godkjent.",
   "AUTH_LOCK": "Lås",
   "AUTH_LOCK_ARIA": "Lås fjernkontrollen"
 }

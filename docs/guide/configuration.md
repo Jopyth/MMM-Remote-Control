@@ -65,7 +65,7 @@ When neither `remotePassword` nor `apiKey` is configured, Remote Control tempora
 
 ### secureEndpoints
 
-When enabled, API and Socket.IO actions require a valid API key or web session. Configure either `remotePassword` for the web interface or `apiKey` for external clients. Set to `false` only to intentionally allow unauthenticated access.
+When enabled, API and Socket.IO actions require a valid API key or web session. Configure either `remotePassword` for the web interface or `apiKey` for external clients. Setting `secureEndpoints: false` is deprecated and insecure because it allows unauthenticated access. It remains available temporarily for compatibility.
 
 ```js
 config: {

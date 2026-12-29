@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "Das konfigurierte Remote-Passwort ist zu kurz. Verwende mindestens 6 Zeichen. Bis dahin ist das Standardpasswort 123456 aktiv.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "Das Standardpasswort 123456 ist aktiv. Konfiguriere jetzt ein eigenes remotePassword.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Sicherheitswarnung: Das Standardpasswort 123456 ist aktiv. Konfiguriere dein eigenes remotePassword.",
-  "AUTH_UNSECURE_BANNER": "Sicherheitswarnung: secureEndpoints ist deaktiviert. Der Remote-Zugriff ist nicht authentifiziert.",
+  "AUTH_UNSECURE_BANNER": "Sicherheitswarnung: secureEndpoints ist deaktiviert. Dieser Modus ist veraltet und unsicher; der Remote-Zugriff ist nicht authentifiziert.",
   "AUTH_LOCK": "Sperren",
   "AUTH_LOCK_ARIA": "Remote Control sperren"
 }

@@ -40,7 +40,8 @@
     },
     "secureEndpoints": {
       "type": "boolean",
-      "description": "Require an API key for protected endpoints when enabled"
+      "default": true,
+      "description": "Require authentication for protected API and Socket.IO actions. Setting this to false is deprecated and insecure."
     },
     "apiKey": {
       "type": "string",

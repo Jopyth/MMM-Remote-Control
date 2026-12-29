@@ -87,7 +87,10 @@ module.exports = NodeHelper.create({
     this.thisConfig = result.thisConfig
     this.getApiKey()
     if (this.isDefaultRemotePassword) {
-      Log.warn('Default migration remote password 123456 is active. Configure your own remotePassword or apiKey now.')
+      Log.warn('Default migration remote password 123456 is active. Configure your own remotePassword now.')
+    }
+    if (this.secureEndpoints === false) {
+      Log.warn('secureEndpoints: false is deprecated and insecure. Configure remotePassword or apiKey and set secureEndpoints to true.')
     }
     this.installSocketAuthorization()
     this.updateModuleList()

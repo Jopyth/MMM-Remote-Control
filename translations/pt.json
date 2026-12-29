@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "A palavra-passe remota configurada é demasiado curta. Use pelo menos 6 caracteres. A palavra-passe padrão 123456 fica ativa até lá.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "A palavra-passe padrão 123456 está ativa. Configure agora o seu próprio remotePassword.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Aviso de segurança: a palavra-passe padrão 123456 está ativa. Configure o seu próprio remotePassword.",
-  "AUTH_UNSECURE_BANNER": "Aviso de segurança: secureEndpoints está desativado. O acesso remoto não está autenticado.",
+  "AUTH_UNSECURE_BANNER": "Aviso de segurança: secureEndpoints está desativado. Este modo está obsoleto e não é seguro; o acesso remoto não está autenticado.",
   "AUTH_LOCK": "Bloquear",
   "AUTH_LOCK_ARIA": "Bloquear controlo remoto"
 }

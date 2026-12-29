@@ -48,7 +48,7 @@ Object.assign(
         AUTH_DEFAULT_PASSWORD_INVALID: 'Configured remote password is too short. Use at least 6 characters. Default password 123456 is active until then.',
         AUTH_DEFAULT_PASSWORD_LOGIN: 'Default password 123456 is active. Configure your own remotePassword now.',
         AUTH_DEFAULT_PASSWORD_BANNER: 'Security warning: default password 123456 is active. Configure your own remotePassword.',
-        AUTH_UNSECURE_BANNER: 'Security warning: secureEndpoints is disabled. Remote access is unauthenticated.',
+        AUTH_UNSECURE_BANNER: 'Security warning: secureEndpoints is disabled. This mode is deprecated and insecure; remote access is unauthenticated.',
         AUTH_LOCK: 'Lock',
         AUTH_LOCK_ARIA: 'Lock Remote Control',
       }

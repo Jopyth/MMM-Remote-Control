@@ -109,7 +109,7 @@ describe('remote.js DOM smoke tests', () => {
 
     try {
       assert.equal(await Remote.authenticate(), true)
-      assert.match(document.querySelector('#remote-unsecure-warning').textContent, /unauthenticated/u)
+      assert.match(document.querySelector('#remote-unsecure-warning').textContent, /deprecated and insecure/u)
     }
     finally {
       Object.defineProperty(globalThis, 'fetch', {

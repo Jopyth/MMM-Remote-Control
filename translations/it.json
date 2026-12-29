@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "La password remota configurata è troppo corta. Usa almeno 6 caratteri. La password predefinita 123456 resta attiva fino ad allora.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "La password predefinita 123456 è attiva. Configura ora un tuo remotePassword.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Avviso di sicurezza: la password predefinita 123456 è attiva. Configura il tuo remotePassword.",
-  "AUTH_UNSECURE_BANNER": "Avviso di sicurezza: secureEndpoints è disattivato. L'accesso remoto non è autenticato.",
+  "AUTH_UNSECURE_BANNER": "Avviso di sicurezza: secureEndpoints è disattivato. Questa modalità è deprecata e non sicura; l’accesso remoto non è autenticato.",
   "AUTH_LOCK": "Blocca",
   "AUTH_LOCK_ARIA": "Blocca controllo remoto"
 }

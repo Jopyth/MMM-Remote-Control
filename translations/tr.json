@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "Yapılandırılan uzaktan kontrol parolası çok kısa. En az 6 karakter kullanın. O zamana kadar varsayılan 123456 parolası etkin kalır.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "Varsayılan 123456 parolası etkin. Şimdi kendi remotePassword değerinizi yapılandırın.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Güvenlik uyarısı: varsayılan 123456 parolası etkin. Kendi remotePassword değerinizi yapılandırın.",
-  "AUTH_UNSECURE_BANNER": "Güvenlik uyarısı: secureEndpoints devre dışı. Uzaktan erişim kimlik doğrulamalı değil.",
+  "AUTH_UNSECURE_BANNER": "Güvenlik uyarısı: secureEndpoints devre dışı. Bu mod kullanımdan kaldırıldı ve güvensizdir; uzaktan erişim kimlik doğrulamalı değil.",
   "AUTH_LOCK": "Kilitle",
   "AUTH_LOCK_ARIA": "Uzaktan kontrolü kilitle"
 }

@@ -93,7 +93,7 @@
   "AUTH_DEFAULT_PASSWORD_INVALID": "Det konfigurerade fjärrlösenordet är för kort. Använd minst 6 tecken. Standardlösenordet 123456 är aktivt tills dess.",
   "AUTH_DEFAULT_PASSWORD_LOGIN": "Standardlösenordet 123456 är aktivt. Konfigurera ett eget remotePassword nu.",
   "AUTH_DEFAULT_PASSWORD_BANNER": "Säkerhetsvarning: standardlösenordet 123456 är aktivt. Konfigurera ett eget remotePassword.",
-  "AUTH_UNSECURE_BANNER": "Säkerhetsvarning: secureEndpoints är avstängt. Fjärråtkomsten är inte autentiserad.",
+  "AUTH_UNSECURE_BANNER": "Säkerhetsvarning: secureEndpoints är avstängt. Det här läget är utfasat och osäkert; fjärråtkomsten är inte autentiserad.",
   "AUTH_LOCK": "Lås",
   "AUTH_LOCK_ARIA": "Lås fjärrkontrollen"
 }
