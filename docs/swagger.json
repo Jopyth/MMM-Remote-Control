@@ -232,6 +232,28 @@
         }
       }
     },
+    "/api/config/format": {
+      "post": {
+        "tags": ["Mirror Control", "API"],
+        "summary": "Normalize indentation in the saved configuration",
+        "description": "Creates a backup before writing changes. Does not modify unsaved editor inputs.",
+        "security": [{ "apikey": [] }],
+        "responses": {
+          "200": {
+            "description": "Configuration formatted or already consistently indented",
+            "content": {
+              "application/json": {
+                "example": { "success": true, "changed": true }
+              }
+            }
+          },
+          "403": { "description": "Forbidden - authentication required" },
+          "500": {
+            "description": "Formatting, validation, backup, or write failed"
+          }
+        }
+      }
+    },
     "/api/config/edit": {
       "post": {
         "tags": ["Mirror Control", "API"],
@@ -654,6 +676,7 @@
                     "HIDEALL": "Hide all",
                     "RESTORE": "Restore",
                     "BACKUPS": "Backups",
+                    "FORMAT_CONFIG": "Format config",
                     "ADD_MODULE": "Add module",
                     "SEARCH": "Search …",
                     "INSTALLED": "Installed",

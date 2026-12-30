@@ -1162,6 +1162,41 @@ Object.assign(
       container.replaceChildren(heading, warning, fields)
     },
 
+    async formatConfig() {
+      if (this.formattingConfig || this.saving) return
+      const button = document.querySelector('#format-config')
+      this.formattingConfig = true
+      if (button) {
+        button.disabled = true
+        button.setAttribute('aria-busy', 'true')
+        button.querySelector('.fa')?.classList.replace('fa-indent', 'fa-spinner')
+        button.querySelector('.fa')?.classList.add('fa-pulse')
+      }
+      try {
+        const response = await fetch('./api/config/format', { method: 'POST' })
+        if (response.status === 401 || response.status === 403) {
+          await this.authenticate()
+          throw new Error(this.authText('AUTH_FAILED'))
+        }
+        const result = await response.json()
+        if (!response.ok || !result.success) throw new Error(result.message || this.translate('ERROR'))
+        this.setStatus('success', this.translate('DONE'))
+      }
+      catch (error) {
+        console.error(error)
+        this.setStatus('error', error.message || this.translate('ERROR'))
+      }
+      finally {
+        this.formattingConfig = false
+        if (button) {
+          button.disabled = false
+          button.removeAttribute('aria-busy')
+          button.querySelector('.fa')?.classList.replace('fa-spinner', 'fa-indent')
+          button.querySelector('.fa')?.classList.remove('fa-pulse')
+        }
+      }
+    },
+
     restoreConfigMenu() {
       if (this.saving) return
       document.querySelector('#restore-config')?.classList.remove('highlight')
@@ -1539,7 +1574,7 @@ Object.assign(
 
     async saveConfig() {
       // Prevent saving before current saving is finished
-      if (this.saving) {
+      if (this.saving || this.formattingConfig) {
         return
       }
       this.startConfigSave()

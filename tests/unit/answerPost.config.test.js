@@ -170,6 +170,73 @@ describe('answerPost config persistence', () => {
     assert.equal(clearedSessions, 0)
   })
 
+  test('formats config with a backup and skips already formatted files', async () => {
+    const helper = freshHelper()
+    const configPath = configManager.getConfigPath(path.resolve(__dirname, '../..'))
+    let source = 'let config = {\n  address: "localhost",\n      port: 8080,\n  modules: []\n}\n'
+    let backup
+    let validation
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return source
+    }
+    fs.promises.stat = async (filePath) => {
+      if (filePath === configPath) return { mode: 0o640 }
+      throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+    }
+    fs.promises.copyFile = async (from, to) => { backup = { from, to } }
+    helper.validateConfigSource = async (filePath, contents) => { validation = { filePath, contents } }
+    helper.writeConfigAtomically = async (filePath, contents, mode) => {
+      assert.equal(filePath, configPath)
+      assert.equal(mode, 0o640)
+      source = contents
+    }
+
+    const result = await helper.formatConfigWithBackup()
+    assert.equal(result.changed, true)
+    assert.equal(backup.from, configPath)
+    assert.equal(backup.to, result.backup)
+    assert.equal(validation.filePath, configPath)
+    assert.equal(validation.contents, source)
+    assert.match(source, /\n {4}port: 8080,/u)
+    backup = undefined
+    assert.deepEqual(await helper.formatConfigWithBackup(), { changed: false })
+    assert.equal(backup, undefined)
+  })
+
+  test('does not write formatted config when validation or backup fails', async () => {
+    const helper = freshHelper()
+    const configPath = configManager.getConfigPath(path.resolve(__dirname, '../..'))
+    fs.promises.readFile = async (filePath) => {
+      if (filePath.endsWith('backups.json')) throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+      return 'let config = {\n  address: "localhost",\n      modules: []\n}\n'
+    }
+    fs.promises.stat = async (filePath) => {
+      if (filePath === configPath) return { mode: 0o640 }
+      throw Object.assign(new Error('missing'), { code: 'ENOENT' })
+    }
+    let writes = 0
+    helper.writeConfigAtomically = async () => { writes++ }
+    helper.validateConfigSource = async () => { throw new Error('invalid') }
+    await assert.rejects(helper.formatConfigWithBackup(), /invalid/u)
+    helper.validateConfigSource = async () => {}
+    fs.promises.copyFile = async () => { throw new Error('backup failed') }
+    await assert.rejects(helper.formatConfigWithBackup(), /backup failed/u)
+    assert.equal(writes, 0)
+  })
+
+  test('prevents a save while formatting is in progress', async () => {
+    const helper = freshHelper()
+    const { promise, reject: rejectRead } = Promise.withResolvers()
+    fs.promises.readFile = () => promise
+    const formatting = helper.formatConfigWithBackup()
+    await helper.saveConfigWithBackup({ modules: [] }, {}, { data: 'config' })
+    assert.match(helper.__responses[0].error.message, /in progress/u)
+    rejectRead(new Error('read failed'))
+    await assert.rejects(formatting, /read failed/u)
+    assert.equal(helper.configWriteInProgress, false)
+  })
+
   test('aborts when no backup slot available', async () => {
     const helper = freshHelper()
 

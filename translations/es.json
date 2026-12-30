@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Abrir ajustes",
   "AUTH_UNSECURE_SHORT": "Acceso remoto sin autenticación",
   "BACKUPS": "Copias de seguridad",
+  "FORMAT_CONFIG": "Formatear configuración",
   "SYSTEM_CONTROL_GROUP": "Sistema",
   "DISPLAY_CONTROL_GROUP": "Pantalla",
   "TOOLS_CONTROL_GROUP": "Herramientas",

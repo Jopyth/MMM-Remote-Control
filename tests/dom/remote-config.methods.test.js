@@ -20,6 +20,47 @@ function makeSlider(value) {
   }
 }
 
+test('format button preserves drafts and shows local loading state', async () => {
+  const previousFetch = fetch
+  const previousStatus = Remote.setStatus
+  const previousTranslate = Remote.translate
+  const previousSaving = Remote.saving
+  const { promise, resolve: resolveRequest } = Promise.withResolvers()
+  let request
+  let status
+  document.body.innerHTML = `${Remote.renderSettingsMenuContent()}<input class="global-config-input" value="unsaved">`
+  Remote.loadButtons(Remote.buttons)
+  Remote.saving = false
+  Remote.translate = key => key
+  Remote.setStatus = (...args) => { status = args }
+  globalThis.fetch = (url, options) => {
+    request = { url, options }
+    return promise
+  }
+  try {
+    const button = document.querySelector('#format-config')
+    button.click()
+    assert.equal(button.disabled, true)
+    assert.equal(button.getAttribute('aria-busy'), 'true')
+    assert.equal(request.url, './api/config/format')
+    assert.equal(request.options.method, 'POST')
+    assert.equal(request.options.body, undefined)
+    await Remote.saveConfig()
+    assert.equal(Remote.saving, false)
+    resolveRequest({ ok: true, status: 200, json: async () => ({ success: true }) })
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(document.querySelector('.global-config-input').value, 'unsaved')
+    assert.equal(button.disabled, false)
+    assert.deepEqual(status, ['success', 'DONE'])
+  }
+  finally {
+    globalThis.fetch = previousFetch
+    Remote.setStatus = previousStatus
+    Remote.translate = previousTranslate
+    Remote.saving = previousSaving
+  }
+})
+
 describe('hasForcedType', () => {
   test('root-level path (1 slash) -> forcedType true', () => {
     assert.equal(Remote.hasForcedType('<root>/position'), true)

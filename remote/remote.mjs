@@ -81,6 +81,10 @@ const buttons = {
     Remote.saveConfig()
   },
 
+  'format-config'() {
+    Remote.formatConfig()
+  },
+
   'restore-config'() {
     Remote.restoreConfigMenu()
   },

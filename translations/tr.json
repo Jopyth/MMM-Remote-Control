@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Ayarları aç",
   "AUTH_UNSECURE_SHORT": "Kimlik doğrulamasız uzaktan erişim",
   "BACKUPS": "Yedekler",
+  "FORMAT_CONFIG": "Yapılandırmayı biçimlendir",
   "SYSTEM_CONTROL_GROUP": "Sistem",
   "DISPLAY_CONTROL_GROUP": "Ekran",
   "TOOLS_CONTROL_GROUP": "Araçlar",

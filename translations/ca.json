@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Obre la configuració",
   "AUTH_UNSECURE_SHORT": "Accés remot sense autenticació",
   "BACKUPS": "Còpies de seguretat",
+  "FORMAT_CONFIG": "Formatar la configuració",
   "SYSTEM_CONTROL_GROUP": "Sistema",
   "DISPLAY_CONTROL_GROUP": "Pantalla",
   "TOOLS_CONTROL_GROUP": "Eines",

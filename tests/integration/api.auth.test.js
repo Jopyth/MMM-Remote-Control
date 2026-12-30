@@ -28,6 +28,9 @@ describe('API web session authentication', () => {
       answerGet(query, response) {
         response.status(200).json({ success: true, query })
       },
+      async formatConfigWithBackup() {
+        return { changed: true }
+      },
     }
 
     apiModule.createApiRoutes.call(context)
@@ -44,6 +47,8 @@ describe('API web session authentication', () => {
   test('requires a session for protected API routes', async () => {
     const response = await fetch(`${baseUrl}/config`)
     assert.equal(response.status, 403)
+    const format = await fetch(`${baseUrl}/config/format`, { method: 'POST' })
+    assert.equal(format.status, 403)
   })
 
   test('password login unlocks protected routes with an HttpOnly cookie', async () => {
@@ -61,6 +66,11 @@ describe('API web session authentication', () => {
       headers: { cookie: cookie.split(';', 1)[0] },
     })
     assert.equal(protectedResponse.status, 200)
+    const format = await fetch(`${baseUrl}/config/format`, {
+      method: 'POST',
+      headers: { cookie: cookie.split(';', 1)[0] },
+    })
+    assert.deepEqual(await format.json(), { success: true, changed: true })
   })
 
   test('invalid credentials return a stable translation code', async () => {

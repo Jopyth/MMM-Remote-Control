@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "打开设置",
   "AUTH_UNSECURE_SHORT": "未认证的远程访问",
   "BACKUPS": "备份",
+  "FORMAT_CONFIG": "格式化配置",
   "SYSTEM_CONTROL_GROUP": "系统",
   "DISPLAY_CONTROL_GROUP": "显示器",
   "TOOLS_CONTROL_GROUP": "工具",

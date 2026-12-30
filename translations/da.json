@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Åbn indstillinger",
   "AUTH_UNSECURE_SHORT": "Fjernadgang uden godkendelse",
   "BACKUPS": "Sikkerhedskopier",
+  "FORMAT_CONFIG": "Formatér konfiguration",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Skærm",
   "TOOLS_CONTROL_GROUP": "Værktøjer",

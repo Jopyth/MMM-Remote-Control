@@ -500,6 +500,10 @@ Object.assign(Remote, {
           <span class="fa fa-fw fa-save" aria-hidden="true"></span>
           <span class="text">${t('SAVE')}</span>
         </div>
+        <button id="format-config" type="button" class="button" title="${t('FORMAT_CONFIG')}">
+          <span class="fa fa-fw fa-indent" aria-hidden="true"></span>
+          <span class="text">${t('FORMAT_CONFIG')}</span>
+        </button>
         <div id="restore-config" class="button" role="button" tabindex="0" aria-label="${t('BACKUPS')}" title="${t('BACKUPS')}">
           <span class="fa fa-fw fa-archive" aria-hidden="true"></span>
           <span class="text">${t('BACKUPS')}</span>

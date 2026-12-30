@@ -21,6 +21,12 @@ function callback() {
 }
 
 describe('legacy config payload adapter', () => {
+  test('preserves unrelated uneven indentation when changing a value', () => {
+    const source = SOURCE.replace('  address:', '     address:')
+    const next = configDiff.applyConfigDiff(source, { port: 8080 }, { port: 9000 })
+    assert.equal(next, source.replace('port: 8080', 'port: 9000'))
+  })
+
   test('updates changed plain values without rewriting unrelated source', () => {
     const next = configDiff.applyConfigDiff(
       SOURCE,

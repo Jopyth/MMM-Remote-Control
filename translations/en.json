@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Open settings",
   "AUTH_UNSECURE_SHORT": "Unauthenticated remote access",
   "BACKUPS": "Backups",
+  "FORMAT_CONFIG": "Format config",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Display",
   "TOOLS_CONTROL_GROUP": "Tools",

@@ -480,6 +480,15 @@ module.exports = {
         }
       })
 
+    this.expressRouter.post('/config/format', async (_request, response) => {
+      try {
+        response.json({ success: true, ...(await this.formatConfigWithBackup()) })
+      }
+      catch (error) {
+        response.status(500).json({ success: false, message: error.message })
+      }
+    })
+
     // edit config, payload is completely new config object with your changes(edits).
     this.expressRouter.route('/config/edit')
       .get((request, response) => {

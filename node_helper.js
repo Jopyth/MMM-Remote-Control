@@ -340,7 +340,50 @@ module.exports = NodeHelper.create({
     }
   },
 
+  async formatConfigWithBackup() {
+    if (this.configWriteInProgress) throw new Error('Another config write is in progress.')
+    this.configWriteInProgress = true
+    try {
+      return await this.formatConfigWithBackupUnlocked()
+    }
+    finally {
+      this.configWriteInProgress = false
+    }
+  },
+
+  async formatConfigWithBackupUnlocked() {
+    const configPath = configManager.getConfigPath(__dirname)
+    const currentSource = await fs.promises.readFile(configPath, 'utf8')
+    const formattedSource = configSource.normalizeIndentation(currentSource)
+    if (formattedSource === currentSource) return { changed: false }
+
+    await this.validateConfigSource(configPath, formattedSource)
+    const backupSlot = await configManager.findBestBackupSlot()
+    if (!backupSlot) throw new Error('Backing up config failed, not formatting!')
+
+    const backupPath = path.resolve(`config/config.js.backup${backupSlot.slot}`)
+    const configStats = await fs.promises.stat(configPath)
+    await fs.promises.copyFile(configPath, backupPath)
+    await this.writeConfigAtomically(configPath, formattedSource, configStats.mode)
+    await backupManager.clearBackupMetadata(backupSlot.slot)
+    return { changed: true, backup: backupPath }
+  },
+
   async saveConfigWithBackup(configData, response, query, operations) {
+    if (this.configWriteInProgress) {
+      this.sendResponse(response, new Error('Another config write is in progress.'), { query: { ...query, data: 'config_update' } })
+      return
+    }
+    this.configWriteInProgress = true
+    try {
+      await this.saveConfigWithBackupUnlocked(configData, response, query, operations)
+    }
+    finally {
+      this.configWriteInProgress = false
+    }
+  },
+
+  async saveConfigWithBackupUnlocked(configData, response, query, operations) {
     const remoteControlConfig = configData?.modules?.find(module_ => module_.module === 'MMM-Remote-Control')?.config
     if (remoteControlConfig && Object.hasOwn(remoteControlConfig, 'remotePassword')
       && (typeof remoteControlConfig.remotePassword !== 'string' || remoteControlConfig.remotePassword.length < 6)) {

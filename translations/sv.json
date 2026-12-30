@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "Öppna inställningar",
   "AUTH_UNSECURE_SHORT": "Fjärråtkomst utan autentisering",
   "BACKUPS": "Säkerhetskopior",
+  "FORMAT_CONFIG": "Formatera konfiguration",
   "SYSTEM_CONTROL_GROUP": "System",
   "DISPLAY_CONTROL_GROUP": "Skärm",
   "TOOLS_CONTROL_GROUP": "Verktyg",

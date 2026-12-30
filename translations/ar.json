@@ -108,6 +108,7 @@
   "AUTH_SECURITY_OPEN_SETTINGS": "فتح الإعدادات",
   "AUTH_UNSECURE_SHORT": "وصول بعيد بلا مصادقة",
   "BACKUPS": "النسخ الاحتياطية",
+  "FORMAT_CONFIG": "تنسيق الإعدادات",
   "SYSTEM_CONTROL_GROUP": "النظام",
   "DISPLAY_CONTROL_GROUP": "العرض",
   "TOOLS_CONTROL_GROUP": "الأدوات",
