@@ -1213,6 +1213,51 @@ Object.assign(
       return button
     },
 
+    beginBackupRename(backup, nameCell) {
+      const currentName = backup.name || `Backup ${backup.id}`
+      const form = document.createElement('form')
+      form.className = 'backup-rename-form'
+      const input = document.createElement('input')
+      input.className = 'backup-rename-input'
+      input.type = 'text'
+      input.value = currentName
+      input.maxLength = 80
+      input.required = true
+      input.setAttribute('aria-label', 'Backup name')
+
+      const save = this.createBackupAction(this.translate('SAVE'), 'fa-check', () => {})
+      save.type = 'submit'
+      const cancel = this.createBackupAction(this.translate('CANCEL'), 'fa-times', () => {
+        nameCell.textContent = currentName
+      })
+      form.append(input, save, cancel)
+      nameCell.replaceChildren(form)
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault()
+        if (form.getAttribute('aria-busy') === 'true') return
+        const nextName = input.value.trim()
+        if (!nextName || nextName === currentName) {
+          nameCell.textContent = currentName
+          return
+        }
+        form.setAttribute('aria-busy', 'true')
+        for (const control of form.elements) control.disabled = true
+        const success = await this.updateBackup(backup.id, { name: nextName }, form)
+        if (success || !form.isConnected) return
+        form.removeAttribute('aria-busy')
+        for (const control of form.elements) control.disabled = false
+        input.focus()
+      })
+      form.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || form.getAttribute('aria-busy') === 'true') return
+        event.preventDefault()
+        nameCell.textContent = currentName
+      })
+      input.focus()
+      input.select()
+    },
+
     renderBackupManager(backups, target = document.querySelector('.backup-page-content')) {
       if (!target) return
       const content = document.createElement('section')
@@ -1236,10 +1281,7 @@ Object.assign(
           this.createBackupAction(backup.pinned ? 'Unpin' : 'Pin', backup.pinned ? 'fa-unlock-alt' : 'fa-thumb-tack', async () => {
             await this.updateBackup(backup.id, { pinned: !backup.pinned })
           }),
-          this.createBackupAction('Rename', 'fa-pencil', async () => {
-            const nextName = globalThis.prompt('Backup name', backup.name)
-            if (nextName !== null) await this.updateBackup(backup.id, { name: nextName })
-          }),
+          this.createBackupAction('Rename', 'fa-pencil', () => this.beginBackupRename(backup, name)),
           this.createBackupAction('View diff', 'fa-code', () => this.showBackupDiff(backup.id, backup.name || `Backup ${backup.id}`)),
           this.createBackupAction(this.translate('RESTORE'), 'fa-history', (event) => {
             this.confirmBackupRestore(backup, event.currentTarget)
@@ -1271,9 +1313,10 @@ Object.assign(
       return result
     },
 
-    async updateBackup(id, changes) {
+    async updateBackup(id, changes, trigger) {
       const target = document.querySelector('.backup-page-content')
-      target?.setAttribute('aria-busy', 'true')
+      const busyTarget = trigger?.closest('tr') || target
+      busyTarget?.setAttribute('aria-busy', 'true')
       try {
         const response = await fetch(`./api/backups/${id}`, {
           method: ['PAT', 'CH'].join(''),
@@ -1283,13 +1326,16 @@ Object.assign(
         })
         await this.parseBackupResponse(response)
         await this.loadBackupManager()
+        return true
       }
       catch (error) {
         console.error(error)
-        target && (target.textContent = error.message)
+        if (trigger) this.setStatus('error', error.message)
+        else if (target) target.textContent = error.message
+        return false
       }
       finally {
-        target?.removeAttribute('aria-busy')
+        busyTarget?.removeAttribute('aria-busy')
       }
     },
 

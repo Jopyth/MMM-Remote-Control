@@ -491,11 +491,91 @@ describe('backup manager requests', () => {
     }
   })
 
+  test('renames a backup inline and cancels without a request', async () => {
+    const originalUpdateBackup = Remote.updateBackup
+    const originalTranslations = Remote.translations
+    Remote.translations = { SAVE: 'Save', CANCEL: 'Cancel', RESTORE: 'Restore' }
+    document.body.innerHTML = '<div class="backup-page-content"></div>'
+    let update
+    Remote.updateBackup = async (id, changes, trigger) => { update = { id, changes, trigger } }
+    Remote.renderBackupManager([{
+      id: 7,
+      name: 'Before update',
+      size: 2048,
+      createdAt: '2026-12-29T00:00:00Z',
+      pinned: false,
+    }])
+
+    try {
+      document.querySelector('[aria-label="Rename"]').click()
+      let form = document.querySelector('.backup-rename-form')
+      assert.ok(form)
+      form.querySelector('[aria-label="Cancel"]').click()
+      assert.equal(document.querySelector('.backup-page-content').textContent.includes('Before update'), true)
+      assert.equal(update, undefined)
+
+      document.querySelector('[aria-label="Rename"]').click()
+      document.querySelector('.backup-rename-input').dispatchEvent(new document.defaultView.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+      assert.equal(document.querySelector('.backup-rename-form'), null)
+      assert.equal(update, undefined)
+
+      document.querySelector('[aria-label="Rename"]').click()
+      form = document.querySelector('.backup-rename-form')
+      const input = form.querySelector('input')
+      input.value = 'After update'
+      form.dispatchEvent(new document.defaultView.Event('submit', { bubbles: true, cancelable: true }))
+      assert.equal(update.id, 7)
+      assert.deepEqual(update.changes, { name: 'After update' })
+      assert.equal(form.getAttribute('aria-busy'), 'true')
+    }
+    finally {
+      Remote.updateBackup = originalUpdateBackup
+      Remote.translations = originalTranslations
+      document.body.replaceChildren()
+    }
+  })
+
   test('reports an HTTP error for an empty API response', async () => {
     await assert.rejects(
       Remote.parseBackupResponse(new Response('', { status: 405 })),
       /Backup request failed \(HTTP 405\)/u,
     )
+  })
+
+  test('keeps the rename form editable after a failed request', async () => {
+    const originalFetch = fetch
+    const originalSetStatus = Remote.setStatus
+    const originalTranslations = Remote.translations
+    const originalConsoleError = console.error
+    document.body.innerHTML = '<div class="backup-page-content"></div>'
+    Remote.translations = { SAVE: 'Save', CANCEL: 'Cancel', RESTORE: 'Restore' }
+    globalThis.fetch = async () => Response.json({ success: false, message: 'Save failed' }, { status: 500 })
+    console.error = () => {}
+    let status
+    Remote.setStatus = (type, message) => { status = { type, message } }
+
+    try {
+      Remote.renderBackupManager([{ id: 7, name: 'Before', size: 1, createdAt: '2026-12-29T00:00:00Z' }])
+      document.querySelector('[aria-label="Rename"]').click()
+      const form = document.querySelector('.backup-rename-form')
+      const input = form.querySelector('input')
+      input.value = 'After'
+      form.dispatchEvent(new document.defaultView.Event('submit', { bubbles: true, cancelable: true }))
+      await new Promise(resolve => setImmediate(resolve))
+
+      assert.equal(form.isConnected, true)
+      assert.equal(input.value, 'After')
+      assert.equal(input.disabled, false)
+      assert.equal(form.hasAttribute('aria-busy'), false)
+      assert.deepEqual(status, { type: 'error', message: 'Save failed' })
+    }
+    finally {
+      globalThis.fetch = originalFetch
+      Remote.setStatus = originalSetStatus
+      Remote.translations = originalTranslations
+      console.error = originalConsoleError
+      document.body.replaceChildren()
+    }
   })
 
   test('rechecks authentication after a forbidden backup request', async () => {

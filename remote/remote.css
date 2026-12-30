@@ -101,6 +101,33 @@
   padding: 0.35em;
 }
 
+.backup-rename-form {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  min-width: min(22rem, 100%);
+
+  &[aria-busy="true"] {
+    opacity: 0.72;
+  }
+}
+
+.backup-rename-input {
+  min-width: 0;
+  width: min(15rem, 100%);
+  min-height: 2.5em;
+  padding: 0.4em 0.55em;
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius);
+  background: var(--bg-color-back);
+  color: var(--text-color-bright);
+  font: inherit;
+}
+
+.backup-rename-form .backup-action {
+  flex: 0 0 2.5em;
+}
+
 .backup-diff-comparison {
   display: grid;
   flex: 1 1 auto;
