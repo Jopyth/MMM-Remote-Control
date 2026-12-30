@@ -2,6 +2,26 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [7.1.0](https://github.com/jopyth/MMM-Remote-Control/compare/v7.0.0...v7.1.0) (2026-12-30)
+
+### Added
+
+- add opt-in config formatting ([3c75046](https://github.com/jopyth/MMM-Remote-Control/commit/3c75046900d0cd59138a8f9716f89437a0c597a4))
+- format config with Prettier ([d505fd5](https://github.com/jopyth/MMM-Remote-Control/commit/d505fd5ef5a465f1566e77a89962d476263ccebe))
+- **ui:** add localized restore confirmation ([d72d3be](https://github.com/jopyth/MMM-Remote-Control/commit/d72d3be5afa910e7efeeeb41eaea68ad15052284))
+- **ui:** rename backups inline ([ecef80c](https://github.com/jopyth/MMM-Remote-Control/commit/ecef80c6e4f9b9857331442c9407315bfc948128))
+
+### Fixed
+
+- **remote:** preserve session after config restore ([4d49cbc](https://github.com/jopyth/MMM-Remote-Control/commit/4d49cbc8cc78b1087b8071fa13c40e985ae2cc56))
+- **ui:** allow inline password correction on save ([68ddecf](https://github.com/jopyth/MMM-Remote-Control/commit/68ddecfac749dd479c83c10b82d11c6b023832d6))
+- **ui:** contain action banner layout ([16c252a](https://github.com/jopyth/MMM-Remote-Control/commit/16c252ac150bcae84e685a3ea8443795a46287dc))
+- **ui:** show installed modules in add catalog ([5937a23](https://github.com/jopyth/MMM-Remote-Control/commit/5937a23255bb48c69c22122a69c2c2ba8d5ab3e2))
+
+### Performance Improvements
+
+- **config:** load module defaults lazily ([8c18d65](https://github.com/jopyth/MMM-Remote-Control/commit/8c18d65d3cb67c09abb4120f8577373af6bac1f5))
+
 ## [7.0.0](https://github.com/jopyth/MMM-Remote-Control/compare/v6.3.0...v7.0.0) (2026-12-29)
 
 ### ⚠ BREAKING CHANGES
