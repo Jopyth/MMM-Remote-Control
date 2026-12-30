@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Systemet lukker ned.",
   "CONFIRM_REBOOT": "Systemet genstarter.",
   "CONFIRM_RESTARTMM": "MagicMirror² genstarter.",
+  "CONFIRM_RESTORE_BACKUP": "Gendan »{name}«? Den aktuelle konfiguration bliver erstattet.",
   "LOAD_ERROR": "Hvis du ser denne meddelelse, opstod der en fejl under indlæsning af javascript-filen. Gå til følgende link og se, om dette er et kendt problem med din browser:",
   "ISSUE_LINK": "Github fejlrapportering",
   "DONE": "Færdig.",

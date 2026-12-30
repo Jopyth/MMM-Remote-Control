@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Systemet slås av.",
   "CONFIRM_REBOOT": "Systemet vil starte på nytt.",
   "CONFIRM_RESTARTMM": "MagicMirror² vil starte på nytt.",
+  "CONFIRM_RESTORE_BACKUP": "Gjenopprette «{name}»? Gjeldende konfigurasjon blir erstattet.",
   "LOAD_ERROR": "Hvis du ser denne meldingen, oppstod det en feil ved lasting av javascriptfilen. Vennligst gå til den følgende lenken og se om dette er et kjent problem med nettleseren din:",
   "ISSUE_LINK": "Github problem side",
   "DONE": "Ferdig.",

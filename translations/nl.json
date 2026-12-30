@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Het systeem wordt uitgeschakeld.",
   "CONFIRM_REBOOT": "Het systeem wordt opnieuw gestart.",
   "CONFIRM_RESTARTMM": "MagicMirror² wordt opnieuw gestart.",
+  "CONFIRM_RESTORE_BACKUP": "“{name}” herstellen? De huidige configuratie wordt vervangen.",
   "LOAD_ERROR": "Wanneer je dit bericht ziet, dan is er een fout opgetreden bij het laden van het javascript bestand. Ga naar de volgende link en controlleer of dit een bekend probleem is het de browser die je gebruikt:",
   "ISSUE_LINK": "Github issue pagina",
   "DONE": "Klaar.",

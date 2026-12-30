@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Sistem kapatılacak.",
   "CONFIRM_REBOOT": "Sistem yeniden başlatılacak.",
   "CONFIRM_RESTARTMM": "MagicMirror² yeniden başlatılacak.",
+  "CONFIRM_RESTORE_BACKUP": "“{name}” geri yüklensin mi? Geçerli yapılandırma değiştirilecek.",
   "LOAD_ERROR": "Eğer bu mesajı görüyorsanız, javascript dosyası yüklenirken bir hata oluşmuş demektir. Lütfen aşağıdaki linke gidin ve tarayıcınızla yaşadığınız problemin daha önceden farkedilip edilmediğine bakın:",
   "ISSUE_LINK": "Github Sorun Sayfası",
   "DONE": "Tamamlandı.",

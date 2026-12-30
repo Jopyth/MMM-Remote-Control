@@ -1,6 +1,23 @@
 const assert = require('node:assert/strict')
 const { describe, test } = require('node:test')
 
+function prepareGlobalConfigSave(Remote) {
+  Remote.generalConfigChanged = new Set()
+  Remote.generalConfigOriginal = {
+    address: 'localhost',
+    port: 8080,
+    ipWhitelist: ['127.0.0.1'],
+    language: 'en',
+    logLevel: ['INFO'],
+    timeFormat: 24,
+    useHttps: false,
+    electronOptions: { fullscreen: true },
+  }
+  Remote.savedData = { config: { ...Remote.generalConfigOriginal, modules: [] } }
+  Remote.configModulesOriginal = []
+  Remote.deletedModules = []
+}
+
 describe('remote config operation builder', () => {
   test('creates only changed module setting operations', async () => {
     const { Remote } = await import('../../remote/remote.mjs')
@@ -249,6 +266,46 @@ describe('remote config operation builder', () => {
     }
   })
 
+  test('requires explicit confirmation before restoring a backup', async () => {
+    const { Window } = await import('happy-dom')
+    const { Remote } = await import('../../remote/remote.mjs')
+    await import('../../remote/remote-utils.mjs')
+    await import('../../remote/remote-config.mjs')
+    const window = new Window()
+    const previousDocument = Reflect.get(globalThis, 'document')
+    Reflect.set(globalThis, 'document', window.document)
+    document.body.innerHTML = '<div id="result"><div id="result-contents"></div></div><div id="result-overlay"></div>'
+    const originalRestore = Remote.restoreConfig
+    const originalSetStatus = Remote.setStatus
+    let restoredDate
+    let dialog
+    Remote.restoreConfig = (date) => { restoredDate = date }
+    Remote.setStatus = (status, message, content) => { dialog = content }
+    Remote.translations = {
+      RESTORE: 'Wiederherstellen',
+      CANCEL: 'Abbrechen',
+      CONFIRM_RESTORE_BACKUP: '„{name}“ wiederherstellen? Die aktuelle Konfiguration wird ersetzt.',
+    }
+    const trigger = document.createElement('button')
+
+    try {
+      Remote.confirmBackupRestore({ id: 7, name: 'Before update', createdAt: '2026-12-29T00:00:00Z' }, trigger)
+      assert.equal(restoredDate, undefined)
+      assert.equal(dialog.getAttribute('role'), 'dialog')
+      assert.equal(dialog.querySelector('p').textContent, '„Before update“ wiederherstellen? Die aktuelle Konfiguration wird ersetzt.')
+      assert.equal(dialog.querySelectorAll('button').length, 2)
+      dialog.querySelector('button').click()
+      assert.equal(restoredDate, '2026-12-29T00:00:00Z')
+    }
+    finally {
+      Remote.restoreConfig = originalRestore
+      Remote.setStatus = originalSetStatus
+      if (previousDocument === undefined) Reflect.deleteProperty(globalThis, 'document')
+      else Reflect.set(globalThis, 'document', previousDocument)
+      window.happyDOM.abort()
+    }
+  })
+
   test('waits for config data before saving', async () => {
     const { Window } = await import('happy-dom')
     const { Remote } = await import('../../remote/remote.mjs')
@@ -300,20 +357,7 @@ describe('remote config operation builder', () => {
     document.body.append(container, saveButton)
     let notification
     let didSetStatus = false
-    Remote.generalConfigChanged = new Set()
-    Remote.generalConfigOriginal = {
-      address: 'localhost',
-      port: 8080,
-      ipWhitelist: ['127.0.0.1'],
-      language: 'en',
-      logLevel: ['INFO'],
-      timeFormat: 24,
-      useHttps: false,
-      electronOptions: { fullscreen: true },
-    }
-    Remote.savedData = { config: { ...Remote.generalConfigOriginal, modules: [] } }
-    Remote.configModulesOriginal = []
-    Remote.deletedModules = []
+    prepareGlobalConfigSave(Remote)
     Remote.sendSocketNotification = (name, payload) => {
       notification = { name, payload }
     }

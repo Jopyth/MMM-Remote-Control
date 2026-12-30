@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Sistem akan matikan.",
   "CONFIRM_REBOOT": "Sistem akan restart.",
   "CONFIRM_RESTARTMM": "MagicMirror² akan restart.",
+  "CONFIRM_RESTORE_BACKUP": "Pulihkan “{name}”? Konfigurasi saat ini akan diganti.",
   "LOAD_ERROR": "Jika Anda melihat pesan ini, telah terjadi kesalahan ketika memuat file javascript. Silakan kunjungi link berikut dan cek masalah ini di browser Anda:",
   "ISSUE_LINK": "Halaman isu Github",
   "DONE": "Selesai.",

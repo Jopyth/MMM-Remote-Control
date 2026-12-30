@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "O sistema irá desligar.",
   "CONFIRM_REBOOT": "O sistema irá reiniciar.",
   "CONFIRM_RESTARTMM": "O MagicMirror² irá reiniciar.",
+  "CONFIRM_RESTORE_BACKUP": "Restaurar «{name}»? A configuração atual será substituída.",
   "LOAD_ERROR": "Ocorreu um erro ao ler o seu ficheiro. Por favor, visite este website e veja se o caso aplica-se a si.",
   "ISSUE_LINK": "Página do problema no Github",
   "DONE": "Concluído.",

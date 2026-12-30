@@ -680,6 +680,7 @@
                     "CONFIRM_SHUTDOWN": "The system will shut down.",
                     "CONFIRM_REBOOT": "The system will restart.",
                     "CONFIRM_RESTARTMM": "MagicMirror² will restart.",
+                    "CONFIRM_RESTORE_BACKUP": "Restore “{name}”? Current configuration will be replaced.",
                     "LOAD_ERROR": "If you see this message, an error occurred when loading the JavaScript file. Please go to the following link and see if this is a known problem with your browser:",
                     "ISSUE_LINK": "Github issue page",
                     "DONE": "Done.",

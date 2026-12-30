@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Systemet stängs av.",
   "CONFIRM_REBOOT": "Systemet startas om.",
   "CONFIRM_RESTARTMM": "MagicMirror² startas om.",
+  "CONFIRM_RESTORE_BACKUP": "Återställa ”{name}”? Den aktuella konfigurationen ersätts.",
   "LOAD_ERROR": "Om du ser detta meddelande så har något gott fel när javascriptfilen laddades. Vänligen gå till följande länk och se om det är ett känt problem med din Webbläsare:",
   "ISSUE_LINK": "Githubs ärendesida",
   "DONE": "Klart.",

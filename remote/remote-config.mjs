@@ -1242,9 +1242,7 @@ Object.assign(
           }),
           this.createBackupAction('View diff', 'fa-code', () => this.showBackupDiff(backup.id, backup.name || `Backup ${backup.id}`)),
           this.createBackupAction(this.translate('RESTORE'), 'fa-history', (event) => {
-            if (globalThis.confirm(`Restore ${backup.name || `Backup ${backup.id}`}?`)) {
-              this.restoreConfig(backup.createdAt, event.currentTarget)
-            }
+            this.confirmBackupRestore(backup, event.currentTarget)
           }),
         )
         row.append(created, name, size, actions)
@@ -1351,6 +1349,29 @@ Object.assign(
       }
     },
 
+    confirmBackupRestore(backup, trigger) {
+      const wrapper = document.createElement('div')
+      wrapper.className = 'backup-restore-confirmation'
+      wrapper.setAttribute('role', 'dialog')
+      wrapper.setAttribute('aria-modal', 'true')
+      wrapper.setAttribute('aria-label', this.translate('RESTORE'))
+
+      const message = document.createElement('p')
+      const backupName = backup.name || `Backup ${backup.id}`
+      message.textContent = this.translate('CONFIRM_RESTORE_BACKUP').replace('{name}', () => backupName)
+
+      const restore = this.createSymbolText('fa fa-history', this.translate('RESTORE'), () => {
+        this.setStatus('none')
+        this.restoreConfig(backup.createdAt, trigger)
+      }, 'button')
+      restore.type = 'button'
+      const cancel = this.createSymbolText('fa fa-times', this.translate('CANCEL'), () => this.setStatus('none'), 'button')
+      cancel.type = 'button'
+      wrapper.append(message, restore, cancel)
+      this.setStatus(false, false, wrapper)
+      cancel.focus()
+    },
+
     restoreConfig(date, trigger) {
       // Prevent saving before current saving is finished
       if (this.saving) return
@@ -1434,15 +1455,19 @@ Object.assign(
       this.renderConfigSaveNotice('No response from MagicMirror. Check the connection and try again.', { error: true })
     },
 
+    startConfigSave() {
+      this.saving = true
+      this.setConfigSaveBusy(true)
+      clearTimeout(this.configSaveTimeout)
+      this.configSaveTimeout = setTimeout(() => this.handleConfigSaveTimeout(), 30_000)
+    },
+
     async saveConfig() {
       // Prevent saving before current saving is finished
       if (this.saving) {
         return
       }
-      this.saving = true
-      this.setConfigSaveBusy(true)
-      clearTimeout(this.configSaveTimeout)
-      this.configSaveTimeout = setTimeout(() => this.handleConfigSaveTimeout(), 30_000)
+      this.startConfigSave()
       if (!this.savedData?.config?.modules) {
         try {
           const { data } = await this.loadList('save-config-load', 'config')

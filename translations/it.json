@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "Il sistema verrà arrestato.",
   "CONFIRM_REBOOT": "Il sistema verrà riavviato.",
   "CONFIRM_RESTARTMM": "MagicMirror² verrà riavviato.",
+  "CONFIRM_RESTORE_BACKUP": "Ripristinare «{name}»? La configurazione corrente verrà sostituita.",
   "LOAD_ERROR": "Se leggi questo messaggo allora c'è stato un errore nel caricare il file javascript. Per favore vai al link seguente e verifica se sia un problema conosciuto del tuo browser:",
   "ISSUE_LINK": "Pagina Github del problema",
   "DONE": "Fatto.",

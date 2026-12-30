@@ -53,6 +53,7 @@
   "CONFIRM_SHUTDOWN": "El sistema se apagará.",
   "CONFIRM_REBOOT": "El sistema se reiniciará.",
   "CONFIRM_RESTARTMM": "El MagicMirror² se reiniciará.",
+  "CONFIRM_RESTORE_BACKUP": "¿Restaurar «{name}»? Se sustituirá la configuración actual.",
   "LOAD_ERROR": "Si ves este mensaje, un error ha ocurrido cargando el archivo javascript. Por favor, revisa este enlace para ver si es un problema con tu navegador:",
   "ISSUE_LINK": "Página de problemas de Github",
   "DONE": "Hecho.",
