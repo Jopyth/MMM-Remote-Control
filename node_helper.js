@@ -28,6 +28,7 @@ const { randomUUID } = require('node:crypto')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
+const prettier = require('prettier')
 const { simpleGit } = require('simple-git')
 
 const { WebSessionStore } = require('./lib/webSession.js')
@@ -354,7 +355,14 @@ module.exports = NodeHelper.create({
   async formatConfigWithBackupUnlocked() {
     const configPath = configManager.getConfigPath(__dirname)
     const currentSource = await fs.promises.readFile(configPath, 'utf8')
-    const formattedSource = configSource.normalizeIndentation(currentSource)
+    let formattedSource
+    try {
+      formattedSource = await prettier.format(currentSource, { parser: 'babel' })
+    }
+    catch (error) {
+      if (error instanceof SyntaxError) throw new SyntaxError(error.message.split('\n', 1)[0], { cause: error })
+      throw error
+    }
     if (formattedSource === currentSource) return { changed: false }
 
     await this.validateConfigSource(configPath, formattedSource)

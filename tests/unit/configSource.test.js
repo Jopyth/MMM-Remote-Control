@@ -126,20 +126,6 @@ describe('configSource', () => {
     assert.ok(next.indexOf('port:') < next.indexOf('modules:'))
   })
 
-  test('normalizing split config assignment does not add base indentation', () => {
-    const source = `// test //
-let config
-  = {
-      address: "localhost",
-      modules: []
-  }`
-    const next = configSource.normalizeIndentation(configSource.applyOps(source, [{ op: 'set', path: ['address'], value: '0.0.0.0' }]))
-
-    assert.match(next, /\n {4}address: "0.0.0.0",/u)
-    assert.match(next, /\n {4}modules: \[\]/u)
-    assert.match(next, /^\}/mu)
-  })
-
   test('applyOps preserves detected four-space indentation', () => {
     const source = `let config = {
     address: "localhost",
@@ -154,40 +140,5 @@ let config
     assert.match(next, /\n {4}address: "localhost",/u)
     assert.match(next, /\n {4}modules: \[/u)
     assert.match(next, /\n {8}\{\n {12}module: "clock"/u)
-  })
-
-  test('normalizes existing indentation on request', () => {
-    const source = `let config = {
-  address: "localhost",
-      port: 8080,
-  modules: [
-    {
-      module: "clock"
-    }
-  ],
-  foo: true,
-  bar: true
-}`
-
-    const next = configSource.normalizeIndentation(source)
-    assert.match(next, /\n {2}address: "localhost",/u)
-    assert.match(next, /\n {2}port: 8080,/u)
-    assert.equal(next.indexOf('address:'), source.indexOf('address:'))
-  })
-
-  test('normalization preserves multiline template contents', () => {
-    const source = [
-      'let config = {',
-      '  first: true,',
-      '    port: 8080,',
-      '    html: `<section>',
-      '      keep this indentation',
-      '    </section>`,',
-      '  last: true',
-      '}',
-    ].join('\n')
-    const next = configSource.normalizeIndentation(source)
-    assert.ok(next.includes('  port: 8080,'))
-    assert.ok(next.includes('  html: `<section>\n      keep this indentation\n    </section>`,'))
   })
 })

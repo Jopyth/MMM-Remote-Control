@@ -173,7 +173,7 @@ describe('answerPost config persistence', () => {
   test('formats config with a backup and skips already formatted files', async () => {
     const helper = freshHelper()
     const configPath = configManager.getConfigPath(path.resolve(__dirname, '../..'))
-    let source = 'let config = {\n  address: "localhost",\n      port: 8080,\n  modules: []\n}\n'
+    let source = 'let config = {\n  // keep comment\n  address: "localhost",\n      port: 8080,\n  html: `<section>\n    keep whitespace\n  </section>`,\n  modules: []\n}\n'
     let backup
     let validation
     fs.promises.readFile = async (filePath) => {
@@ -198,7 +198,7 @@ describe('answerPost config persistence', () => {
     assert.equal(backup.to, result.backup)
     assert.equal(validation.filePath, configPath)
     assert.equal(validation.contents, source)
-    assert.match(source, /\n {4}port: 8080,/u)
+    assert.equal(source, 'let config = {\n  // keep comment\n  address: "localhost",\n  port: 8080,\n  html: `<section>\n    keep whitespace\n  </section>`,\n  modules: [],\n};\n')
     backup = undefined
     assert.deepEqual(await helper.formatConfigWithBackup(), { changed: false })
     assert.equal(backup, undefined)
@@ -223,6 +223,26 @@ describe('answerPost config persistence', () => {
     fs.promises.copyFile = async () => { throw new Error('backup failed') }
     await assert.rejects(helper.formatConfigWithBackup(), /backup failed/u)
     assert.equal(writes, 0)
+  })
+
+  test('reports syntax errors without validating, backing up, or writing', async () => {
+    const helper = freshHelper()
+    fs.promises.readFile = async () => 'let config = {\n  modules: [\n};\n'
+    let wasValidated = false
+    let wasBackedUp = false
+    let wasWritten = false
+    helper.validateConfigSource = async () => { wasValidated = true }
+    fs.promises.copyFile = async () => { wasBackedUp = true }
+    helper.writeConfigAtomically = async () => { wasWritten = true }
+
+    await assert.rejects(helper.formatConfigWithBackup(), (error) => {
+      assert.equal(error.message, 'Unexpected token (3:1)')
+      return true
+    })
+    assert.equal(wasValidated, false)
+    assert.equal(wasBackedUp, false)
+    assert.equal(wasWritten, false)
+    assert.equal(helper.configWriteInProgress, false)
   })
 
   test('prevents a save while formatting is in progress', async () => {

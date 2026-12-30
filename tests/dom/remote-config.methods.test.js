@@ -61,6 +61,35 @@ test('format button preserves drafts and shows local loading state', async () =>
   }
 })
 
+test('formatting shows syntax errors and preserves drafts', async () => {
+  const previousFetch = fetch
+  const previousStatus = Remote.setStatus
+  const previousError = console.error
+  const previousSaving = Remote.saving
+  let status
+  document.body.innerHTML = `${Remote.renderSettingsMenuContent()}<input class="global-config-input" value="unsaved">`
+  Remote.saving = false
+  Remote.setStatus = (...args) => { status = args }
+  console.error = () => {}
+  globalThis.fetch = async () => ({
+    ok: false,
+    status: 500,
+    json: async () => ({ success: false, message: 'Unexpected token (3:1)' }),
+  })
+  try {
+    await Remote.formatConfig()
+    assert.deepEqual(status, ['error', 'Unexpected token (3:1)'])
+    assert.equal(document.querySelector('.global-config-input').value, 'unsaved')
+    assert.equal(document.querySelector('#format-config').disabled, false)
+  }
+  finally {
+    globalThis.fetch = previousFetch
+    Remote.setStatus = previousStatus
+    console.error = previousError
+    Remote.saving = previousSaving
+  }
+})
+
 describe('hasForcedType', () => {
   test('root-level path (1 slash) -> forcedType true', () => {
     assert.equal(Remote.hasForcedType('<root>/position'), true)
