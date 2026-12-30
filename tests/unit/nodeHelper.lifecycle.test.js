@@ -107,6 +107,7 @@ describe('node_helper lifecycle and queue', () => {
   test('readModuleData completes module loading before the lifecycle callback', async () => {
     const helper = freshHelper()
     helper.configOnHd = {}
+    helper.modulePaths = new Map()
     helper.getModuleDir = () => 'modules'
 
     const installedModules = Array.from({ length: 7 }, (_, index) => `MMM-${index}`)
@@ -115,6 +116,7 @@ describe('node_helper lifecycle and queue', () => {
     let maxActiveScans = 0
     let hasDefaultConfigLoaded = false
     let lifecycleCalls = 0
+    let lifecycleState
 
     const originalReadModuleData = moduleManager.readModuleData
     moduleManager.readModuleData = async (_baseDirectory, _modulesDirectory, onModuleLoaded) => {
@@ -139,8 +141,11 @@ describe('node_helper lifecycle and queue', () => {
     }
     helper.onModulesLoaded = () => {
       lifecycleCalls++
-      assert.equal(hasDefaultConfigLoaded, true)
-      assert.equal(loadedModules.length, installedModules.length)
+      lifecycleState = {
+        defaultPath: helper.modulePaths.get('Default'),
+        hasDefaultConfigLoaded,
+        loadedModules: [...loadedModules],
+      }
     }
 
     try {
@@ -152,6 +157,11 @@ describe('node_helper lifecycle and queue', () => {
 
     assert.equal(maxActiveScans, 1)
     assert.equal(lifecycleCalls, 1)
+    assert.deepEqual(lifecycleState, {
+      defaultPath: 'defaultmodules/Default',
+      hasDefaultConfigLoaded: false,
+      loadedModules: installedModules,
+    })
   })
 
   test('processUpdateCheckQueue starts checks up to configured parallel limit', () => {
