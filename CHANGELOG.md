@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [7.1.1](https://github.com/jopyth/MMM-Remote-Control/compare/v7.1.0...v7.1.1) (2026-12-30)
+
+### Chores
+
+- handle cspell issues ([1dbdd70](https://github.com/jopyth/MMM-Remote-Control/commit/1dbdd70aee8447fc6beaf9ca8ab69ca803fcb2e8))
+- **release:** run tests before release ([aa81d5f](https://github.com/jopyth/MMM-Remote-Control/commit/aa81d5f643dd668ed562e69bcee97616f639330c))
+
+### Tests
+
+- update module loading lifecycle expectations ([7618bc1](https://github.com/jopyth/MMM-Remote-Control/commit/7618bc1532c513aa114f164349cd26c6eb39e5d8))
+
 ## [7.1.0](https://github.com/jopyth/MMM-Remote-Control/compare/v7.0.0...v7.1.0) (2026-12-30)
 
 ### Added
