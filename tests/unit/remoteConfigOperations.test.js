@@ -163,25 +163,46 @@ describe('remote config operation builder', () => {
     const window = new Window()
     const previousDocument = Reflect.get(globalThis, 'document')
     Reflect.set(globalThis, 'document', window.document)
-    document.body.innerHTML = '<button id="save-config"></button><div class="settings-save-notice hidden"></div>'
+    document.body.innerHTML = '<button id="save-config"></button><div class="settings-save-notice hidden"></div><input class="global-config-input" data-config-key="language" data-config-type="string" value="de">'
     const originalSend = Remote.sendSocketNotification
     const originalAuthText = Remote.authText
-    let wasSent = false
-    Remote.sendSocketNotification = () => { wasSent = true }
-    Remote.authText = () => 'Please use at least 6 characters.'
-    Remote.savedData = { config: { modules: [{ module: 'MMM-Remote-Control', config: { remotePassword: '123' } }] } }
+    let notification
+    Remote.sendSocketNotification = (name, payload) => { notification = { name, payload } }
+    Remote.authText = key => ({
+      AUTH_CONFIGURE_CREDENTIAL: 'Configure remotePassword for MMM-Remote-Control.',
+      AUTH_PASSWORD_TOO_SHORT: 'Please use at least 6 characters.',
+      AUTH_REMOTE_PASSWORD_LABEL: 'Remote password (at least 6 characters)',
+    })[key]
+    Remote.savedData = { config: { language: 'en', modules: [{ module: 'MMM-Remote-Control', config: { remotePassword: '123' } }] } }
     Remote.configModulesOriginal = structuredClone(Remote.savedData.config.modules)
-    Remote.generalConfigOriginal = {}
-    Remote.generalConfigChanged = new Set()
+    Remote.generalConfigOriginal = { language: 'en' }
+    Remote.generalConfigChanged = new Set(['language'])
     Remote.deletedModules = []
     Remote.saving = false
 
     try {
       await Remote.saveConfig()
-      assert.equal(wasSent, false)
+      assert.equal(notification, undefined)
       assert.equal(Remote.saving, false)
       assert.equal(document.querySelector('#save-config').classList.contains('saving'), false)
       assert.equal(document.querySelector('.settings-save-notice').classList.contains('hidden'), false)
+      assert.equal(document.querySelector('.settings-save-notice > span').textContent, 'Configure remotePassword for MMM-Remote-Control. Please use at least 6 characters.')
+      assert.equal(document.querySelector('.settings-password-correction input').type, 'password')
+      const form = document.querySelector('.settings-password-correction')
+      const input = form.querySelector('input')
+      input.value = '12345'
+      form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))
+      assert.equal(notification, undefined)
+      input.value = 'new-password'
+      form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))
+      assert.equal(notification.name, 'NEW_CONFIG')
+      assert.deepEqual(notification.payload.operations, [
+        { op: 'set', path: ['modules', 0, 'config', 'remotePassword'], value: 'new-password' },
+        { op: 'set', path: ['language'], value: 'de' },
+      ])
+      input.value = 'another-password'
+      form.dispatchEvent(new window.Event('submit', { bubbles: true, cancelable: true }))
+      assert.equal(notification.payload.config.modules[0].config.remotePassword, 'new-password')
     }
     finally {
       clearTimeout(Remote.configSaveTimeout)

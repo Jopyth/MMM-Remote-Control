@@ -1484,6 +1484,7 @@ Object.assign(
       const text = document.createElement('span')
       text.textContent = message
       target.append(text)
+      if (options.passwordModule) this.renderPasswordCorrection(target, options.passwordModule)
       if (!options.actions) return
       const actions = document.createElement('div')
       actions.className = 'settings-save-notice-actions'
@@ -1492,6 +1493,34 @@ Object.assign(
         this.createSymbolText('fa fa-fw fa-globe', this.translate('REFRESHMM'), this.buttons['refresh-mm-button']),
       )
       target.append(actions)
+    },
+
+    renderPasswordCorrection(target, remoteModule) {
+      const form = document.createElement('form')
+      const label = document.createElement('label')
+      const input = document.createElement('input')
+      const save = document.createElement('button')
+      form.className = 'settings-password-correction'
+      label.textContent = this.authText('AUTH_REMOTE_PASSWORD_LABEL')
+      input.type = 'password'
+      input.autocomplete = 'new-password'
+      input.minLength = 6
+      input.required = true
+      label.append(input)
+      save.type = 'submit'
+      save.className = 'button'
+      save.textContent = this.translate('SAVE')
+      form.append(label, save)
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        if (this.saving || input.value.length < 6) {
+          input.reportValidity()
+          return
+        }
+        remoteModule.config.remotePassword = input.value
+        this.saveConfig()
+      })
+      target.append(form)
     },
 
     handleConfigSaveTimeout() {
@@ -1541,7 +1570,7 @@ Object.assign(
         clearTimeout(this.configSaveTimeout)
         this.saving = false
         this.setConfigSaveBusy(false)
-        this.renderConfigSaveNotice(this.authText('AUTH_PASSWORD_TOO_SHORT'), { error: true })
+        this.renderConfigSaveNotice(`${this.authText('AUTH_CONFIGURE_CREDENTIAL')} ${this.authText('AUTH_PASSWORD_TOO_SHORT')}`, { error: true, passwordModule: remoteModule })
         return
       }
       const originalModules = this.configModulesOriginal || []

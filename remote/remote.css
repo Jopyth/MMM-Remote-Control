@@ -609,6 +609,42 @@ a {
   color: #ffd8d8;
 }
 
+.settings-save-notice:has(.settings-password-correction) {
+  flex-wrap: wrap;
+}
+
+.settings-password-correction {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--spacing-sm);
+}
+
+.settings-password-correction label {
+  display: flex;
+  flex: 1 1 14rem;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.settings-password-correction input {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius);
+  background: var(--bg-color-back);
+  color: var(--text-color-bright);
+  font: inherit;
+}
+
+.settings-password-correction .button {
+  margin: 0;
+  color: var(--text-color-bright);
+  font: inherit;
+}
+
 .settings-save-notice-actions {
   display: flex;
   gap: 6px;
