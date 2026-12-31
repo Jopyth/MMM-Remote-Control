@@ -129,8 +129,11 @@ As discussed above, these methods are guessed based on your currently installed 
 | Method | URL                              | Description                                                                                                                 |
 | ------ | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | GET    | /api/module                      | Return a list of all external API actions registered.                                                                       |
+| GET    | /api/module/installed            | Return installed third-party modules and their optional `updateAvailable` status.                                           |
 | GET    | /api/module/:moduleName          | Returns registered API actions for a given module<br>`:moduleName`: Name or Identifier for an installed & activated module. |
 | GET    | /api/module/:moduleName/DEFAULTS | Return defaults and schema for installed modules. When `apiKey` is configured, only this endpoint remains public.           |
+
+`GET /api/module/installed` reports `updateAvailable: true` for modules with an available update. The field is omitted when no update was found.
 
 - _NOTE:_ Just because an action appears in this list, does not necessarily mean it is valid and the related module will do what you want. Consult each modules' README for details on what notifications can be used and how.
 

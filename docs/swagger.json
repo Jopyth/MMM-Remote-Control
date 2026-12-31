@@ -1149,7 +1149,8 @@
     "/api/module/installed": {
       "get": {
         "tags": ["Module Control", "API"],
-        "summary": "List of all modules currently installed on the machine",
+        "summary": "List installed third-party modules and their update status",
+        "description": "The optional updateAvailable field is true when an update is available. The field is omitted when no update was found.",
         "security": [
           {
             "apikey": []
@@ -1173,7 +1174,8 @@
                       "maintainer": "Jopyth",
                       "description": "Cleanly shutdown (or reboot) your mirror, edit which modules are shown on your mirror and turn your monitor off and on from a simple website, i.e. from your smartphone.",
                       "isDefaultModule": false,
-                      "installed": true
+                      "installed": true,
+                      "updateAvailable": true
                     }
                   ]
                 }
