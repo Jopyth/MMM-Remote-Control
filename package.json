@@ -57,7 +57,7 @@
     "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.1.2",
     "@eslint/markdown": "^9.1.0",
-    "@stylistic/eslint-plugin": "^6.1.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
     "c8": "^12.0.0",
     "commit-and-tag-version": "^13.6.3",
     "cspell": "^10.7.0",
